@@ -16,7 +16,7 @@ const serviceOptions = [
   { id: "security", label: "Security, VMS & access control integration" },
   { id: "maas", label: "Generative AI & MaaS deployment" },
   { id: "sysadmin", label: "Ubuntu / Docker / hybrid-cloud administration" },
-  { id: "platforms", label: "TicketOS, CondoClean, QuickKlinik and custom software" },
+  { id: "platforms", label: "TicketOS, CondoClean, QuickKlinik, DevSweep and custom software" },
   { id: "creative", label: "Creative and audio technology" },
 ] as const
 

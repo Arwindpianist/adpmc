@@ -110,13 +110,21 @@ export default function CapabilityDocPage({ content }: CapabilityDocProps) {
                       </Badge>
                     ))}
                   </div>
-                  <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <Button asChild variant="secondary" size="sm">
                       <a href={flagship.url} target="_blank" rel="noopener noreferrer">
                         Visit live product
                         <ExternalLink className="h-4 w-4" />
                       </a>
                     </Button>
+                    {flagship.secondaryUrl ? (
+                      <Button asChild variant="outline" size="sm">
+                        <a href={flagship.secondaryUrl} target="_blank" rel="noopener noreferrer">
+                          {flagship.secondaryLabel ?? "Open related link"}
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      </Button>
+                    ) : null}
                     <Button asChild variant="outline" size="sm">
                       <Link href="/contact">Request mobilization</Link>
                     </Button>

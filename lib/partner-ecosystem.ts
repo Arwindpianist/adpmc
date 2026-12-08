@@ -131,7 +131,7 @@ export const partnerEcosystemGroups: readonly PartnerEcosystemGroup[] = [
     title: "In-house platforms",
     description:
       "Proprietary products developed and operated by Arwindpianist Multimedia & Consulting, with live surfaces for evaluation.",
-    items: ["TicketOS", "CondoClean (AssetLink)", "QuickKlinik", "MyceliumLink"],
+    items: ["TicketOS", "CondoClean (AssetLink)", "QuickKlinik", "MyceliumLink", "DevSweep"],
   },
   {
     id: "creative",

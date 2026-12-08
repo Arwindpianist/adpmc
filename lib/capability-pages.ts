@@ -17,6 +17,9 @@ export type CapabilityFlagship = {
   url: string
   tags: readonly string[]
   legacyAnchorId?: string
+  /** Optional secondary CTA (e.g. GitHub for open-source tools). */
+  secondaryUrl?: string
+  secondaryLabel?: string
 }
 
 export type CapabilityDeepSection = {
@@ -81,6 +84,16 @@ const platformFlagships: CapabilityFlagship[] = [
       "Outpatient operations for clinics and group practices: appointments, live queue, OTC and inventory in one tenant-safe flow so reception, clinical, and dispensary teams share one picture.",
     url: inHouseProducts.quickklinik.url,
     tags: ["Healthcare", "Queue", "Multi-tenant"],
+  },
+  {
+    id: inHouseProducts.devsweep.anchorId,
+    title: inHouseProducts.devsweep.name,
+    description:
+      "Open-source Rust TUI and CLI that reclaims gigabytes of node_modules, target, dist, and build caches with single or parallel scan modes, age filters, and confirm-before-delete flows. Live demo and install paths on the product site.",
+    url: inHouseProducts.devsweep.url,
+    tags: ["Rust TUI", "Disk reclaim", "Open source"],
+    secondaryUrl: inHouseProducts.devsweep.githubUrl,
+    secondaryLabel: "View on GitHub",
   },
 ]
 
@@ -163,7 +176,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
     inquiryServiceId: "platforms",
     eyebrow: "Operational lane",
     heroIntro:
-      "High-velocity software factory delivery: multi-tenant, white-labeled B2B and B2C applications on Next.js, Supabase, and Prisma, plus in-house flagships TicketOS, CondoClean (AssetLink), MyceliumLink, and QuickKlinik with live product surfaces you can evaluate today.",
+      "High-velocity software factory delivery: multi-tenant, white-labeled B2B and B2C applications on Next.js, Supabase, and Prisma, plus in-house flagships TicketOS, CondoClean (AssetLink), MyceliumLink, QuickKlinik, and DevSweep with live product surfaces you can evaluate today.",
     offerings: [
       {
         title: "Multi-tenant architecture",
@@ -233,6 +246,14 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
           " for the live marketing surface and mobilization via ",
           { href: "/contact", label: "Contact" },
           ".",
+        ],
+      },
+      {
+        question: "What is DevSweep and who is it for?",
+        answer: [
+          "DevSweep is an open-source Rust TUI and CLI from ADPMC that finds and clears regenerable developer artifacts such as node_modules, target, and dist trees with confirm-before-delete controls. Try the live demo at ",
+          { href: "/platforms#devsweep", label: "DevSweep" },
+          " or install from the product site and GitHub.",
         ],
       },
     ],

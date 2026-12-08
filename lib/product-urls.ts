@@ -34,6 +34,15 @@ export const inHouseProducts = {
     anchorId: "quickklinik",
     legacyAnchorId: "quickklinik",
   },
+  devsweep: {
+    id: "devsweep",
+    name: "DevSweep",
+    shortName: "DevSweep",
+    url: "https://devsweep.arwindpianist.com/",
+    githubUrl: "https://github.com/Arwindpianist/devsweep",
+    anchorId: "devsweep",
+    legacyAnchorId: "devsweep",
+  },
 } as const
 
 export type InHouseProductKey = keyof typeof inHouseProducts

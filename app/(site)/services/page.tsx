@@ -18,9 +18,9 @@ const capabilityGroups = [
   {
     title: "Platforms & software factory",
     description:
-      "Multi-tenant, white-labeled B2B and B2C applications: TicketOS, CondoClean (AssetLink), MyceliumLink, QuickKlinik, and custom control planes on Next.js, Supabase, and Prisma.",
+      "Multi-tenant, white-labeled B2B and B2C applications: TicketOS, CondoClean (AssetLink), MyceliumLink, QuickKlinik, DevSweep, and custom control planes on Next.js, Supabase, and Prisma.",
     href: "/platforms",
-    stack: ["TicketOS", "CondoClean", "QuickKlinik", "Next.js", "Supabase", "Prisma"],
+    stack: ["TicketOS", "CondoClean", "QuickKlinik", "DevSweep", "Next.js", "Supabase", "Prisma"],
   },
   {
     title: "Networking & field systems",

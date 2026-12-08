@@ -23,7 +23,7 @@ const controlPlaneReadouts = [
   { label: inHouseProducts.condoclean.shortName, value: "Field cleaning accountability" },
   { label: inHouseProducts.quickklinik.shortName, value: "Clinic queue and OTC flow" },
   { label: inHouseProducts.myceliumlink.shortName, value: "Decentralized data layer" },
-  { label: "Software factory", value: "Next.js, Supabase, Prisma stack" },
+  { label: inHouseProducts.devsweep.shortName, value: "Rust TUI disk reclaim" },
 ] as const
 
 const buildPillars = [
@@ -70,8 +70,8 @@ export default function Hero() {
                   <p className="max-w-2xl text-base leading-relaxed text-[#c9b8e8]/90 sm:text-lg">
                     Arwindpianist Multimedia and Consulting operates as a high-velocity software factory and enterprise
                     systems integrator. We deliver managed IT and MSP programs, new and refurbished IT hardware, custom
-                    software and integration, proprietary TicketOS, CondoClean (AssetLink), QuickKlinik, and MyceliumLink
-                    flagships with live surfaces, plus construction
+                    software and integration, proprietary TicketOS, CondoClean (AssetLink), QuickKlinik, MyceliumLink, and
+                    DevSweep flagships with live surfaces, plus construction
                     and site IT, plus                     creative and audio technology when the engagement requires it, aligned with the live MSP, hardware,
                     software, and field programs we operate in Malaysia. We also architect multi-tenant, white-labeled B2B and
                     B2C applications on a hardened Next.js, Supabase, and Prisma spine, with authorized partnerships
@@ -184,8 +184,8 @@ export default function Hero() {
                 <div>
                   <p className="section-kicker">Product and integration spine</p>
                   <p className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-zinc-50 sm:text-3xl">
-                    Multi-tenant applications first: TicketOS, CondoClean (AssetLink), QuickKlinik, and MyceliumLink,
-                    provisioned beside MaaS,
+                    Multi-tenant applications first: TicketOS, CondoClean (AssetLink), QuickKlinik, MyceliumLink, and
+                    DevSweep, provisioned beside MaaS,
                     networking, and security programs under one SI and MSP chain of custody.
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-[#c9b8e8]/90 sm:text-base">

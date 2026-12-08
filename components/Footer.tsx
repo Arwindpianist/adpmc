@@ -33,7 +33,7 @@ export default function Footer() {
             <p className="max-w-xl text-sm leading-relaxed text-[#c9b8e8]/90">
               Systems integrator and managed service provider (Petaling Jaya): architected MaaS and GenAI deployments,
               provisioned enterprise networking and surveillance integrations, hardened systems administration, and
-              deployed platforms including AssetLink and TicketOS. Underwritten by deployment speed, system integrity,
+              deployed platforms including AssetLink, TicketOS, and DevSweep. Underwritten by deployment speed, system integrity,
               and scalable architecture.
             </p>
           </div>

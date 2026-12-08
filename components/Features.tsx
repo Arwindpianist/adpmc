@@ -1,4 +1,15 @@
-import { ArrowUpRight, Boxes, Building2, Cpu, HeartPulse, LayoutGrid, Network, Palette, Ticket } from "lucide-react"
+import {
+  ArrowUpRight,
+  Boxes,
+  Building2,
+  Cpu,
+  HardDrive,
+  HeartPulse,
+  LayoutGrid,
+  Network,
+  Palette,
+  Ticket,
+} from "lucide-react"
 
 import { BentoCell, BentoGrid } from "@/components/bento"
 import TransitionLink from "@/components/TransitionLink"
@@ -89,6 +100,16 @@ const features = [
     linkLabel: "QuickKlinik deep dive",
     colClassName: "col-span-full lg:col-span-4",
     tags: ["Healthcare", "Queue", "Multi-tenant"],
+  },
+  {
+    icon: <HardDrive className="h-6 w-6 text-dracula-purple" />,
+    title: inHouseProducts.devsweep.name,
+    description:
+      "Open-source Rust TUI and CLI that reclaims gigabytes of node_modules, target, and build caches with confirm-before-delete flows. Live demo at devsweep.arwindpianist.com.",
+    href: `/platforms#${inHouseProducts.devsweep.anchorId}`,
+    linkLabel: "DevSweep deep dive",
+    colClassName: "col-span-full lg:col-span-4",
+    tags: ["Rust TUI", "Disk reclaim", "Open source"],
   },
 ] as const
 
