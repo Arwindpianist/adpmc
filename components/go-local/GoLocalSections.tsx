@@ -27,7 +27,7 @@ export function OfficeStackSection() {
           {officeStackLayers.map((layer, index) => (
             <ExpandableCard
               key={layer.id}
-              id={layer.id}
+              id={`stack-${layer.id}`}
               title={layer.title}
               summary={layer.summary}
               pattern={stackPatterns[index] ?? "clouds"}

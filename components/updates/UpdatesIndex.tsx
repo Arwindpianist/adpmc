@@ -13,6 +13,13 @@ const postPatterns: DitherPattern[] = ["sunset", "aurora", "veil", "dunes", "moo
 
 const categories = ["all", "focus", "notes", "offerings"] as const
 
+function updateSecondaryCtaLabel(href: string) {
+  if (href.startsWith("/contact")) return "Book an audit"
+  if (href.includes("#packages")) return "See packages"
+  if (href.startsWith("/go-local")) return "See Go Local"
+  return "Continue"
+}
+
 export default function UpdatesIndex({
   focus,
   posts,
@@ -73,10 +80,15 @@ export default function UpdatesIndex({
                 <Link href={`/updates/${post.slug}`}>{post.title}</Link>
               </h2>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{post.summary}</p>
-              <div className="mt-5">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <Button asChild variant="secondary" size="sm">
-                  <Link href={post.cta ?? `/updates/${post.slug}`}>Read update</Link>
+                  <Link href={`/updates/${post.slug}`}>Read update</Link>
                 </Button>
+                {post.cta && post.cta !== `/updates/${post.slug}` ? (
+                  <Button asChild variant="ghost" size="sm">
+                    <Link href={post.cta}>{updateSecondaryCtaLabel(post.cta)}</Link>
+                  </Button>
+                ) : null}
               </div>
             </DitherPanel>
           ))}

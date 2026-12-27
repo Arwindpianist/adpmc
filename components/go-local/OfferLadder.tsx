@@ -24,7 +24,7 @@ export default function OfferLadder() {
           {offerPackages.map((item, index) => (
             <ExpandableCard
               key={item.id}
-              id={item.id}
+              id={`package-${item.id}`}
               eyebrow={item.priceFrom.includes("illustrative") ? item.priceFrom : `${item.priceFrom} · illustrative`}
               title={item.name}
               summary={item.summary}

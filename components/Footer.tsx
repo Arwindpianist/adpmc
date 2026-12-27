@@ -65,9 +65,15 @@ export default function Footer() {
               <ul className="grid gap-0.5 text-sm leading-snug">
                 {primaryLinks.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className={footerLinkClass}>
-                      {link.label}
-                    </Link>
+                    {link.href.endsWith(".xml") ? (
+                      <a href={link.href} className={footerLinkClass}>
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link href={link.href} className={footerLinkClass}>
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -100,15 +106,17 @@ export default function Footer() {
           <div className="flex gap-3">
             <a
               href="https://www.instagram.com/adpmnc/"
+              aria-label="Instagram"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-primary transition hover:border-primary/40"
             >
-              <Instagram size={18} />
+              <Instagram size={18} aria-hidden="true" />
             </a>
             <a
               href="https://www.linkedin.com/company/arwindpianist-multimedia-consulting/"
+              aria-label="LinkedIn"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-primary transition hover:border-primary/40"
             >
-              <Linkedin size={18} />
+              <Linkedin size={18} aria-hidden="true" />
             </a>
           </div>
         </section>

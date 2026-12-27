@@ -33,7 +33,7 @@ export default function ExpandableCard({
   const panelId = `${id ?? reactId}-details`
   const headingId = `${id ?? reactId}-heading`
   const [open, setOpen] = useState(false)
-  const Heading = headingLevel
+  const toggle = () => setOpen((current) => !current)
 
   return (
     <article id={id} className={cn("h-full scroll-mt-28", className)} aria-labelledby={headingId}>
@@ -42,17 +42,30 @@ export default function ExpandableCard({
         className="surface-card-soft flex h-full flex-col overflow-hidden rounded-[2rem] p-6"
         contentClassName="flex h-full flex-col"
       >
-        {eyebrow ? <p className="section-kicker">{eyebrow}</p> : null}
-        <Heading id={headingId} className={cn("font-semibold text-heading", eyebrow ? "mt-3 text-xl" : "text-xl")}>
-          {title}
-        </Heading>
-        <p className="mt-3 text-sm leading-7 text-muted-foreground">{summary}</p>
+        <button
+          type="button"
+          className="w-full cursor-pointer rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={toggle}
+        >
+          {eyebrow ? <p className="section-kicker">{eyebrow}</p> : null}
+          <span
+            id={headingId}
+            role="heading"
+            aria-level={headingLevel === "h2" ? 2 : 3}
+            className={cn("block font-semibold text-heading", eyebrow ? "mt-3 text-xl" : "text-xl")}
+          >
+            {title}
+          </span>
+          <span className="mt-3 block text-sm leading-7 text-muted-foreground">{summary}</span>
+        </button>
         <button
           type="button"
           className="mt-5 inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-border bg-card px-4 text-sm font-medium text-heading transition hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-expanded={open}
           aria-controls={panelId}
-          onClick={() => setOpen((current) => !current)}
+          onClick={toggle}
         >
           {open ? "Close ▴" : "View details ▾"}
         </button>
