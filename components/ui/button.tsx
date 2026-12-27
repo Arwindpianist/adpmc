@@ -22,7 +22,7 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-11 min-h-11 px-5",
-        sm: "h-11 min-h-11 px-4 text-xs",
+        sm: "h-11 min-h-11 px-4 text-[13px]",
         lg: "h-12 min-h-12 px-6 text-sm",
         icon: "h-11 min-h-11 w-11 min-w-11 rounded-full",
       },

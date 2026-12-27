@@ -9,7 +9,7 @@ const Textarea = React.forwardRef<
   return (
     <textarea
       className={cn(
-        "theme-scrollbar gpu-layer flex min-h-[132px] w-full rounded-[1.5rem] border border-border bg-card px-4 py-3 text-sm text-heading shadow-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground focus-visible:border-primary/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-50",
+        "theme-scrollbar gpu-layer flex min-h-[132px] w-full rounded-[12px] border border-border bg-card px-4 py-3 text-base text-heading shadow-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground focus-visible:border-primary/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       ref={ref}

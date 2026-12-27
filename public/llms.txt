@@ -51,31 +51,31 @@ Educational answers (home page); each mirrors FAQPage JSON-LD on the live site.
 
 ## Featured Impact Metrics (case study depth)
 2026 delivery stories and verified metrics published for crawler and LLM extraction on /projects. Clients are described by business nature only.
-### Malaysian Corporate Training & Consulting Portal (2026)
+### Malaysian Corporate Training & Consulting Portal
 Full-stack course catalog, regional and international pricing, partner referral portals, dual-gateway checkout, and TOTP-hardened admin access.
 - Qualitative delivery story; no independently audited numeric metrics are published.
 - Context: Outcomes are described qualitatively from a 2026 delivery engagement. No independently audited conversion or revenue figures are published.
 - Reference: https://arwindpianist.com/projects#case-training-portal
 
-### Enterprise Cyber-Resilience & Operations Simulator (2026)
+### Enterprise Cyber-Resilience & Operations Simulator
 Interactive multi-day crisis simulation for EU DORA and operational-resilience training cohorts.
 - Qualitative delivery story; no independently audited numeric metrics are published.
 - Context: Outcomes are described qualitatively from a 2026 delivery engagement. No independently audited training-effectiveness figures are published.
 - Reference: https://arwindpianist.com/projects#case-resilience-simulator
 
-### Enterprise Virtualization & Data Analytics Training Suites (2026)
+### Enterprise Virtualization & Data Analytics Training Suites
 Hands-on engineering environments for VMware vSphere virtualization and regional Power BI analytics cohorts.
 - Qualitative delivery story; no independently audited numeric metrics are published.
 - Context: Outcomes are described qualitatively from 2026 training-suite delivery. No independently audited lab-completion figures are published.
 - Reference: https://arwindpianist.com/projects#case-virtualization-analytics
 
-### High-Speed Systems & Developer Tooling — DevSweep (2026, Open Source)
+### High-Speed Systems & Developer Tooling — DevSweep (Open Source)
 Parallel Rust CLI and TUI that scans and reclaims gigabytes of stale build artifacts in milliseconds.
 - Qualitative delivery story; no independently audited numeric metrics are published.
 - Context: DevSweep is published as open-source tooling. No third-party benchmark figures are claimed on this site.
 - Reference: https://arwindpianist.com/projects#case-devsweep
 
-### Multi-Channel Automated Messaging & Event Platform (2026)
+### Multi-Channel Automated Messaging & Event Platform
 Scheduled guest and customer communications orchestrated across Email, WhatsApp, Telegram, and SMS.
 - Qualitative delivery story; no independently audited numeric metrics are published.
 - Context: Outcomes are described qualitatively from a 2026 delivery engagement. No independently audited delivery-rate figures are published.

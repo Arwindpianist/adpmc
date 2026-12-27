@@ -393,3 +393,11 @@ export function getAlphabeticalPartnerIndex(): string[] {
 }
 
 export const partnerEcosystemPartnerCount = getAlphabeticalPartnerIndex().length
+
+const inHouseGroup = partnerEcosystemGroups.find((group) => group.id === "in-house")
+export const inHouseProductCount = inHouseGroup?.items.length ?? 0
+export const externalVendorCount = partnerEcosystemPartnerCount - inHouseProductCount
+
+export function partnerCatalogueCountLabel(): string {
+  return `${externalVendorCount} external vendors plus ${inHouseProductCount} in-house products`
+}

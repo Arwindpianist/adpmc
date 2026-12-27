@@ -405,7 +405,7 @@ export type FeaturedImpactCaseStudy = {
 export const featuredImpactCaseStudies: readonly FeaturedImpactCaseStudy[] = [
   {
     anchorId: "case-training-portal",
-    title: "Malaysian Corporate Training & Consulting Portal (2026)",
+    title: "Malaysian Corporate Training & Consulting Portal",
     description:
       "Full-stack course catalog, regional and international pricing, partner referral portals, dual-gateway checkout, and TOTP-hardened admin access.",
     keyResults: [],
@@ -415,7 +415,7 @@ export const featuredImpactCaseStudies: readonly FeaturedImpactCaseStudy[] = [
   },
   {
     anchorId: "case-resilience-simulator",
-    title: "Enterprise Cyber-Resilience & Operations Simulator (2026)",
+    title: "Enterprise Cyber-Resilience & Operations Simulator",
     description:
       "Interactive multi-day crisis simulation for EU DORA and operational-resilience training cohorts.",
     keyResults: [],
@@ -425,7 +425,7 @@ export const featuredImpactCaseStudies: readonly FeaturedImpactCaseStudy[] = [
   },
   {
     anchorId: "case-virtualization-analytics",
-    title: "Enterprise Virtualization & Data Analytics Training Suites (2026)",
+    title: "Enterprise Virtualization & Data Analytics Training Suites",
     description:
       "Hands-on engineering environments for VMware vSphere virtualization and regional Power BI analytics cohorts.",
     keyResults: [],
@@ -435,7 +435,7 @@ export const featuredImpactCaseStudies: readonly FeaturedImpactCaseStudy[] = [
   },
   {
     anchorId: "case-devsweep",
-    title: "High-Speed Systems & Developer Tooling — DevSweep (2026, Open Source)",
+    title: "High-Speed Systems & Developer Tooling — DevSweep (Open Source)",
     description:
       "Parallel Rust CLI and TUI that scans and reclaims gigabytes of stale build artifacts in milliseconds.",
     keyResults: [],
@@ -444,7 +444,7 @@ export const featuredImpactCaseStudies: readonly FeaturedImpactCaseStudy[] = [
   },
   {
     anchorId: "case-messaging-platform",
-    title: "Multi-Channel Automated Messaging & Event Platform (2026)",
+    title: "Multi-Channel Automated Messaging & Event Platform",
     description: "Scheduled guest and customer communications orchestrated across Email, WhatsApp, Telegram, and SMS.",
     keyResults: [],
     metricsContext:

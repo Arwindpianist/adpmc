@@ -49,7 +49,7 @@ export type CapabilityPageContent = {
   caseStudyAnchors?: readonly string[]
 }
 
-const hubLink: CapabilityRelatedRoute = { href: "/services", label: "Operational capabilities hub" }
+const hubLink: CapabilityRelatedRoute = { href: "/services", label: "All services" }
 
 const platformFlagships: CapabilityFlagship[] = [
   {
@@ -101,7 +101,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
   "/msp": {
     path: "/msp",
     inquiryServiceId: "msp",
-    eyebrow: "Operational lane",
+    eyebrow: "Managed IT",
     heroIntro:
       "Managed service provider coverage and procurement for offices that want monitored backups, lifecycle planning, and a person to call. If you are deciding what belongs back in the office, start with Go Local. Cloud tools can remain optional beside a local setup.",
     offerings: [
@@ -140,7 +140,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
       "MSP operating cadence with monitored baselines, ticketed change control, and defined response windows under written scopes of work.",
       "Authorized and refurbished procurement paths with warranty-forward documentation for procurement review.",
       "Lifecycle planning that pairs refresh cycles with vendor programs so opex stays predictable.",
-      "Single chain of custody from quote to rack or closet install, including staging checklists and operational handover.",
+      "One documented path from quote to rack or closet install, including staging checklists and operational handover.",
       "Optional pairing with in-house platforms when service delivery and contracts must share one system of record.",
     ],
     stack: ["Extreme Networks", "Aruba", "Cisco", "Huawei", "Dell", "HPE", "Fortinet", "TicketOS"],
@@ -174,7 +174,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
   "/platforms": {
     path: "/platforms",
     inquiryServiceId: "platforms",
-    eyebrow: "Operational lane",
+    eyebrow: "Business apps",
     heroIntro:
       "Business apps for offices and operators: multi-tenant, white-labeled B2B and B2C applications on Next.js, Supabase, and Prisma, plus in-house flagships TicketOS, CondoClean (AssetLink), MyceliumLink, QuickKlinik, and DevSweep with live product surfaces you can evaluate today.",
     offerings: [
@@ -261,7 +261,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
   "/networking": {
     path: "/networking",
     inquiryServiceId: "networking",
-    eyebrow: "Operational lane",
+    eyebrow: "Networking",
     heroIntro:
       "Enterprise networking and field systems integration: multi-WAN and SD-WAN programs, campus and branch switching, construction and site IT, and hybrid cloud connectivity with hardened handover documentation.",
     offerings: [
@@ -339,7 +339,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
   "/security": {
     path: "/security",
     inquiryServiceId: "security",
-    eyebrow: "Operational lane",
+    eyebrow: "Security",
     heroIntro:
       "Security and surveillance integration for enterprise and GLC sites: IP CCTV supply and design, VMS-class operator workflows, access control, and surveillance network segmentation with procurement-ready documentation.",
     offerings: [
@@ -403,7 +403,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
   "/ai": {
     path: "/ai",
     inquiryServiceId: "maas",
-    eyebrow: "Operational lane",
+    eyebrow: "Private AI",
     heroIntro:
       "Private AI in the office when documents should stay in-house, with metered cloud models and MaaS kept as optional fallbacks. See Go Local for the office stack. Local hosting is not a PDPA certificate.",
     offerings: [
@@ -462,7 +462,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
   "/creative": {
     path: "/creative",
     inquiryServiceId: "creative",
-    eyebrow: "Operational lane",
+    eyebrow: "Creative technology",
     heroIntro:
       "Creative and audio technology for production teams: studio infrastructure, Dante-class networking, signal paths, and production IT bundled with MSP discipline when the engagement spans both creative workflow and enterprise operations.",
     offerings: [
@@ -487,7 +487,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
       {
         title: "Production IT bundling",
         description:
-          "When creative sites need the same MSP chain of custody as the rest of the enterprise, we align studio VLANs, backup, and support windows with the MSP program.",
+          "When creative sites need the same documented MSP support as the rest of the office, we align studio VLANs, backup, and support windows with the MSP program.",
         tags: ["MSP alignment"],
       },
     ],

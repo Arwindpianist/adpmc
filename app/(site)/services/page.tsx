@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 
 import FAQ from "@/components/FAQ"
+import AuditCta from "@/components/site/AuditCta"
 import { DitherPanel } from "@/components/site/site-dither"
 import { SectionIntro } from "@/components/site/section-intro"
 import type { DitherPattern } from "@/components/ui/dither"
@@ -59,13 +60,14 @@ const capabilityGroups = [
 export default function ServicesPage() {
   return (
     <>
-      <div className="px-4 py-14 sm:px-6 lg:px-10 xl:px-12 lg:py-18">
+      <div className="page-pad section-space">
         <div className="mx-auto w-full site-width space-y-12">
-          <DitherPanel pattern="contour" interactive className="surface-card rounded-[2.5rem] px-6 py-8 sm:px-8 sm:py-10">
+          <DitherPanel pattern="contour" interactive className="surface-card px-5 py-8 md:px-6">
             <SectionIntro
-              eyebrow="Operational capabilities hub"
-              title="Six dedicated lanes. One SI and MSP chain of custody."
-              description="Each group has its own page with scope, stack tags, and contact paths. Use this hub to compare lanes or jump directly into the discipline that matches your brief."
+              headingLevel="h1"
+              eyebrow="Services"
+              title="Six specialist services, one office-first practice."
+              description="Each group has its own page with scope, stack tags, and contact paths. Use this page to compare services or jump into the work that matches your brief."
             />
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button asChild>
@@ -75,27 +77,18 @@ export default function ServicesPage() {
                 </Link>
               </Button>
               <Button asChild variant="secondary">
-                <Link
-                  href="/projects"
-                  title="Case Studies in Infrastructure"
-                  aria-label="Case Studies in Infrastructure"
-                >
+                <Link href="/projects" title="Case Studies in Infrastructure" aria-label="Case Studies in Infrastructure">
                   Case studies
                 </Link>
               </Button>
             </div>
           </DitherPanel>
 
-          <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <section className="card-grid md:grid-cols-2 xl:grid-cols-3">
             {capabilityGroups.map((group, index) => (
-              <DitherPanel
-                key={group.href}
-                pattern={servicePatterns[index] ?? "clouds"}
-                className="surface-card-soft flex flex-col rounded-[2rem] p-6"
-                contentClassName="flex h-full flex-col"
-              >
-                <h2 className="text-2xl font-semibold tracking-[-0.03em] text-heading">{group.title}</h2>
-                <p className="mt-4 flex-1 text-sm leading-7 text-muted-foreground">{group.description}</p>
+              <DitherPanel key={group.href} pattern={servicePatterns[index] ?? "clouds"} className="surface-card-soft flex flex-col p-5 md:p-6">
+                <h2 className="card-title">{group.title}</h2>
+                <p className="mt-4 flex-1 text-base leading-[1.6] text-muted-foreground">{group.description}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {group.stack.map((item) => (
                     <Badge key={item} variant="secondary" className="normal-case tracking-[0.08em]">
@@ -113,22 +106,18 @@ export default function ServicesPage() {
             ))}
           </section>
 
-          <DitherPanel pattern="waves" className="surface-card rounded-[2.5rem] px-6 py-8 sm:px-8">
+          <DitherPanel pattern="waves" className="surface-card px-5 py-8 md:px-6">
             <SectionIntro
               eyebrow="How we engage"
               title="From first brief to a documented handover."
-              description="Software, networking, and security integrations follow the same chain of custody so procurement, engineering, and operations see one coordinated deployment."
+              description="Software, networking, and security integrations follow the same documented path so procurement, engineering, and operations see one coordinated deployment."
             />
-            <div className="mt-8 grid gap-4 lg:grid-cols-4">
+            <div className="card-grid mt-8 lg:grid-cols-4">
               {servicesEngagementSteps.map((step, index) => (
-                <DitherPanel
-                  key={step.name}
-                  pattern={(["glow", "aurora", "dunes", "veil"] as const)[index] ?? "clouds"}
-                  className="surface-card-soft rounded-[2rem] p-5"
-                >
+                <DitherPanel key={step.name} pattern={(["glow", "aurora", "dunes", "veil"] as const)[index] ?? "clouds"} className="surface-card-soft p-5">
                   <p className="text-sm text-muted-foreground">0{index + 1}</p>
-                  <h3 className="mt-4 text-lg font-semibold text-heading">{step.name}</h3>
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground">{step.text}</p>
+                  <h3 className="card-title mt-4">{step.name}</h3>
+                  <p className="mt-3 text-base leading-[1.6] text-muted-foreground">{step.text}</p>
                 </DitherPanel>
               ))}
             </div>
@@ -136,36 +125,9 @@ export default function ServicesPage() {
         </div>
       </div>
 
-      <FAQ
-        items={servicesFaqItems}
-        jsonLdPath="/services#knowledge-base"
-        heading="Knowledge base"
-        id="knowledge-base"
-      />
+      <FAQ items={servicesFaqItems} jsonLdPath="/services#knowledge-base" heading="Questions about our services" id="knowledge-base" />
 
-      <section className="px-4 pb-8 sm:px-6 lg:px-10 xl:px-12">
-        <DitherPanel
-          pattern="horizon"
-          className="surface-card mx-auto flex w-full site-width flex-col gap-6 rounded-[2.5rem] px-6 py-8 sm:px-8 lg:flex-row lg:items-end lg:justify-between"
-        >
-          <div className="max-w-3xl">
-            <p className="section-kicker">Delivery fit</p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-heading sm:text-4xl">
-              Select the engagement shape that matches your constraint.
-            </h2>
-            <p className="mt-4 text-base leading-8 text-muted-foreground">
-              We scope office IT, platform delivery, MSP coverage, mixed hardware and systems programs, or field work.
-              Each lane has explicit checkpoints and operational transfer criteria.
-            </p>
-          </div>
-          <Button asChild size="lg">
-            <Link href="/contact">
-              Contact
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </DitherPanel>
-      </section>
+      <AuditCta />
     </>
   )
 }

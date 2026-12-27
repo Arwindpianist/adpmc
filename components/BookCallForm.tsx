@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useState } from "react"
+import Link from "next/link"
 import { CalendarClock, Loader2 } from "lucide-react"
 
 import { DitherPanel } from "@/components/site/site-dither"
@@ -33,13 +34,13 @@ export default function BookCallForm() {
   const [selectedTime, setSelectedTime] = useState("")
   const [slots, setSlots] = useState<AvailabilitySlot[]>([])
   const [slotsLoading, setSlotsLoading] = useState(false)
-  const [slotsError, setSlotsError] = useState<string | null>(null)
+  const [slotsUnavailable, setSlotsUnavailable] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
   const loadSlots = useCallback(async (date: string) => {
     setSlotsLoading(true)
-    setSlotsError(null)
+    setSlotsUnavailable(false)
     setSelectedTime("")
 
     try {
@@ -47,14 +48,13 @@ export default function BookCallForm() {
       const data = await response.json()
 
       if (!response.ok) {
-        const hint = typeof data.hint === "string" ? ` ${data.hint}` : ""
-        throw new Error(`${data.error || "Unable to load availability."}${hint}`)
+        throw new Error("unavailable")
       }
 
       setSlots(Array.isArray(data.slots) ? data.slots : [])
-    } catch (error: unknown) {
+    } catch {
       setSlots([])
-      setSlotsError(error instanceof Error ? error.message : "Unable to load availability.")
+      setSlotsUnavailable(true)
     } finally {
       setSlotsLoading(false)
     }
@@ -97,7 +97,7 @@ export default function BookCallForm() {
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error || "Unable to start checkout.")
+        throw new Error("checkout")
       }
 
       await openRazorpayCheckout({
@@ -110,133 +110,145 @@ export default function BookCallForm() {
         callbackUrl: data.callbackUrl,
         prefill: { name, email, contact: phone },
       })
-    } catch (error: unknown) {
-      setFormError(error instanceof Error ? error.message : "Unable to start checkout.")
+    } catch {
+      setFormError("Online booking is temporarily unavailable. Retry, or send a brief on the contact page.")
     } finally {
       setSubmitting(false)
     }
   }
 
   return (
-    <DitherPanel
-      pattern="sunset"
-      className="surface-card theme-scrollbar rounded-[2rem] p-6 sm:p-8"
-      contentClassName="space-y-6"
-    >
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="space-y-2">
-        <p className="section-kicker">Schedule</p>
-        <h2 className="text-2xl font-semibold tracking-[-0.03em] text-heading">{CALL_BOOKING_TITLE}</h2>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          Pick a slot in {CALL_BOOKING_TIMEZONE_LABEL}, share your agenda, then complete secure payment (
-          {CALL_BOOKING_AMOUNT_LABEL}) via Razorpay Curlec.
-        </p>
-      </div>
+    <DitherPanel pattern="sunset" className="surface-card theme-scrollbar p-5 md:p-6">
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="space-y-2">
+          <p className="section-kicker">Schedule</p>
+          <h2 className="text-2xl font-semibold tracking-[-0.03em] text-heading">{CALL_BOOKING_TITLE}</h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Pick a slot in {CALL_BOOKING_TIMEZONE_LABEL}, share your agenda, then complete secure payment (
+            {CALL_BOOKING_AMOUNT_LABEL}) via Razorpay Curlec.
+          </p>
+        </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="space-y-2 text-sm">
-          <span className="text-muted-foreground">Date</span>
-          <Input
-            type="date"
-            required
-            min={todayIsoDate()}
-            value={selectedDate}
-            onChange={(event) => setSelectedDate(event.target.value)}
-          />
-        </label>
-        <label className="space-y-2 text-sm sm:col-span-2">
-          <span className="text-muted-foreground">Available times ({CALL_BOOKING_TIMEZONE_LABEL})</span>
-          <div className="theme-scrollbar max-h-48 overflow-y-auto rounded-2xl border border-border bg-secondary/80 p-3">
-            {slotsLoading ? (
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                Loading slots...
-              </div>
-            ) : null}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="space-y-2 text-sm">
+            <span className="font-medium text-heading">Date</span>
+            <Input
+              type="date"
+              required
+              min={todayIsoDate()}
+              value={selectedDate}
+              onChange={(event) => setSelectedDate(event.target.value)}
+            />
+          </label>
+          <div className="space-y-2 text-sm sm:col-span-2">
+            <p className="font-medium text-heading">Available times ({CALL_BOOKING_TIMEZONE_LABEL})</p>
+            <div className="theme-scrollbar max-h-56 overflow-y-auto rounded-[12px] border border-border bg-secondary/80 p-3">
+              {slotsLoading ? (
+                <div className="grid gap-2 sm:grid-cols-2" aria-busy="true" aria-live="polite">
+                  {Array.from({ length: 6 }).map((_, index) => (
+                    <div key={index} className="h-11 animate-pulse rounded-[12px] bg-card" />
+                  ))}
+                </div>
+              ) : null}
 
-            {!slotsLoading && slotsError ? (
-              <p className="text-sm text-red-700">{slotsError}</p>
-            ) : null}
+              {!slotsLoading && slotsUnavailable ? (
+                <div className="space-y-3">
+                  <p className="text-sm text-heading">Online booking is temporarily unavailable</p>
+                  <div className="flex flex-wrap gap-3">
+                    <Button type="button" variant="secondary" onClick={() => void loadSlots(selectedDate)}>
+                      Retry
+                    </Button>
+                    <Button asChild variant="outline">
+                      <Link href="/contact">Contact us</Link>
+                    </Button>
+                  </div>
+                </div>
+              ) : null}
 
-            {!slotsLoading && !slotsError && slots.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No open slots on this date. Try another day.</p>
-            ) : null}
+              {!slotsLoading && !slotsUnavailable && slots.length === 0 ? (
+                <p className="text-sm text-muted-foreground">No open slots on this date. Try another day.</p>
+              ) : null}
 
-            {!slotsLoading && !slotsError && slots.length > 0 ? (
-              <div className="grid gap-2 sm:grid-cols-2">
-                {slots.map((slot) => (
-                  <button
-                    key={`${slot.date}-${slot.time}`}
-                    type="button"
-                    onClick={() => setSelectedTime(slot.time)}
-                    className={cn(
-                      "rounded-xl border px-3 py-2.5 text-left text-sm transition",
-                      selectedTime === slot.time
-                        ? "border-primary/35 bg-secondary text-heading"
-                        : "border-border text-muted-foreground hover:border-[rgba(15,107,102,0.28)]"
-                    )}
-                  >
-                    {slot.label}
-                  </button>
-                ))}
-              </div>
-            ) : null}
+              {!slotsLoading && !slotsUnavailable && slots.length > 0 ? (
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {slots.map((slot) => (
+                    <button
+                      key={`${slot.date}-${slot.time}`}
+                      type="button"
+                      onClick={() => setSelectedTime(slot.time)}
+                      className={cn(
+                        "min-h-11 rounded-[12px] border px-3 py-2.5 text-left text-sm transition",
+                        selectedTime === slot.time
+                          ? "border-primary/35 bg-secondary text-heading"
+                          : "border-border text-muted-foreground hover:border-[rgba(15,107,102,0.28)]"
+                      )}
+                    >
+                      {slot.label}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           </div>
-        </label>
-      </div>
+        </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="space-y-2 text-sm">
-          <span className="text-muted-foreground">Name</span>
-          <Input required value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" />
-        </label>
-        <label className="space-y-2 text-sm">
-          <span className="text-muted-foreground">Email</span>
-          <Input
-            required
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            autoComplete="email"
-          />
-        </label>
-        <label className="space-y-2 text-sm sm:col-span-2">
-          <span className="text-muted-foreground">Phone (WhatsApp preferred)</span>
-          <Input
-            required
-            type="tel"
-            value={phone}
-            onChange={(event) => setPhone(event.target.value)}
-            autoComplete="tel"
-          />
-        </label>
-        <label className="space-y-2 text-sm sm:col-span-2">
-          <span className="text-muted-foreground">Agenda</span>
-          <Textarea
-            required
-            value={agenda}
-            onChange={(event) => setAgenda(event.target.value)}
-            placeholder="What should we prepare for? Scope, systems, timeline, constraints."
-          />
-        </label>
-      </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="space-y-2 text-sm">
+            <span className="font-medium text-heading">Name</span>
+            <Input required value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" />
+          </label>
+          <label className="space-y-2 text-sm">
+            <span className="font-medium text-heading">Email</span>
+            <Input
+              required
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              autoComplete="email"
+            />
+          </label>
+          <label className="space-y-2 text-sm sm:col-span-2">
+            <span className="font-medium text-heading">Phone (WhatsApp preferred)</span>
+            <Input
+              required
+              type="tel"
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              autoComplete="tel"
+            />
+          </label>
+          <label className="space-y-2 text-sm sm:col-span-2">
+            <span className="font-medium text-heading">Agenda</span>
+            <Textarea
+              required
+              value={agenda}
+              onChange={(event) => setAgenda(event.target.value)}
+              placeholder="What should we prepare for? Scope, systems, timeline, constraints."
+            />
+          </label>
+        </div>
 
-      {formError ? <p className="text-sm text-red-700">{formError}</p> : null}
+        {formError ? <p className="text-sm text-heading">{formError}</p> : null}
 
-      <Button type="submit" size="lg" className="w-full justify-center gap-2" disabled={submitting || slotsLoading}>
-        {submitting ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Opening checkout...
-          </>
-        ) : (
-          <>
-            <CalendarClock className="h-4 w-4" />
-            Pay {CALL_BOOKING_AMOUNT_LABEL} and confirm slot
-          </>
-        )}
-      </Button>
-    </form>
+        <Button
+          type="submit"
+          size="lg"
+          className="w-full justify-center gap-2"
+          disabled={submitting || slotsLoading || !selectedSlot || slotsUnavailable}
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Opening checkout...
+            </>
+          ) : (
+            <>
+              <CalendarClock className="h-4 w-4" />
+              Pay {CALL_BOOKING_AMOUNT_LABEL} and confirm slot
+            </>
+          )}
+        </Button>
+      </form>
     </DitherPanel>
   )
 }

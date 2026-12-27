@@ -13,20 +13,20 @@ export default function PartnerEcosystemSection({
   showIndexLink?: boolean
 }) {
   return (
-    <section className="px-4 py-14 sm:px-6 lg:px-10 xl:px-12" aria-labelledby="partner-ecosystem-heading">
+    <section className="page-pad section-space" aria-labelledby="partner-ecosystem-heading">
       <div className="mx-auto w-full site-width">
         <p className="section-kicker">Partner & Vendor Ecosystem</p>
-        <h2 id="partner-ecosystem-heading" className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-heading sm:text-4xl">
+        <h2 id="partner-ecosystem-heading" className="section-title mt-3">
           Authorized Vendor Designations & Technology Ecosystem
         </h2>
-        <p className="mt-4 max-w-4xl text-base leading-7 text-muted-foreground">
+        <p className="lead-copy mt-4">
           Formal partner status is about genuine sourcing, a warranty path, and a support route the buyer can use. The
           remaining catalogue is grouped by the work the office actually needs.
         </p>
 
         <div className="mt-8">
-          <h3 className="text-xl font-semibold text-heading">Authorized & Registered Designations</h3>
-          <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <h3 className="card-title">Authorized & Registered Designations</h3>
+          <div className="card-grid mt-4 md:grid-cols-2 xl:grid-cols-4">
             {authorizedPartnerCards.map((card, index) => (
               <ExpandableCard
                 key={card.id}
@@ -43,8 +43,8 @@ export default function PartnerEcosystemSection({
         </div>
 
         <div className="mt-10">
-          <h3 className="text-xl font-semibold text-heading">Browse the catalogue by category</h3>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
+          <h3 className="card-title">Browse the catalogue by category</h3>
+          <p className="mt-3 max-w-[65ch] text-sm leading-7 text-muted-foreground">
             Hardware, networking, local and hybrid AI, surveillance, and cloud tools we actually integrate.
           </p>
           <div className="mt-5">

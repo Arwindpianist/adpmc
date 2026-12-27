@@ -3,16 +3,17 @@
 import { Suspense, useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { CheckCircle2, Loader2, XCircle } from "lucide-react"
+import { CheckCircle2, Loader2 } from "lucide-react"
 
 import { DitherPanel } from "@/components/site/site-dither"
+import { Button } from "@/components/ui/button"
 import { markProjectAccessPaidFromRedirect } from "@/lib/payment"
 
 function PaymentSuccessContent() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const status = searchParams.get("status")
-  const [view, setView] = useState<"loading" | "success" | "error">("loading")
+  const [view, setView] = useState<"loading" | "success" | "missing" | "error">("loading")
 
   useEffect(() => {
     if (status === "success") {
@@ -29,12 +30,12 @@ function PaymentSuccessContent() {
       return
     }
 
-    setView("error")
+    setView("missing")
   }, [router, status])
 
   return (
-    <main className="site-shell flex min-h-screen items-center justify-center px-4 py-16">
-      <DitherPanel pattern="glow" className="surface-card w-full max-w-xl rounded-[2rem] p-8 text-center sm:p-10">
+    <div className="page-pad flex min-h-[60vh] items-center justify-center py-16">
+      <DitherPanel pattern="glow" className="surface-card w-full max-w-xl p-8 text-center md:p-10">
         {view === "loading" ? (
           <>
             <Loader2 className="mx-auto h-14 w-14 animate-spin text-primary" />
@@ -47,37 +48,52 @@ function PaymentSuccessContent() {
 
         {view === "success" ? (
           <>
-            <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-300" />
+            <CheckCircle2 className="mx-auto h-14 w-14 text-primary" />
             <h1 className="mt-6 text-3xl font-semibold tracking-[-0.04em] text-heading">Access unlocked</h1>
             <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
               Payment was verified successfully. You will be redirected to the projects page shortly.
             </p>
-            <Link
-              href="/projects"
-              className="mt-8 inline-flex rounded-full border border-border bg-[rgba(15,107,102,0.08)] px-5 py-3 text-sm font-medium text-heading transition hover:border-[rgba(15,107,102,0.28)]"
-            >
-              Go to projects now
-            </Link>
+            <Button asChild className="mt-8">
+              <Link href="/projects">Go to projects now</Link>
+            </Button>
+          </>
+        ) : null}
+
+        {view === "missing" ? (
+          <>
+            <h1 className="text-3xl font-semibold tracking-[-0.04em] text-heading">No payment details to show</h1>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
+              This page opens after a completed checkout. If you were expecting a confirmation, contact us or return home.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button asChild>
+                <Link href="/contact">Contact</Link>
+              </Button>
+              <Button asChild variant="secondary">
+                <Link href="/">Home</Link>
+              </Button>
+            </div>
           </>
         ) : null}
 
         {view === "error" ? (
           <>
-            <XCircle className="mx-auto h-14 w-14 text-red-700" />
-            <h1 className="mt-6 text-3xl font-semibold tracking-[-0.04em] text-heading">Verification failed</h1>
+            <h1 className="text-3xl font-semibold tracking-[-0.04em] text-heading">Payment could not be confirmed</h1>
             <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-              We could not confirm the payment. If you have already paid, contact us and we will verify it manually.
+              If you have already paid, contact us and we will verify it manually.
             </p>
-            <Link
-              href="/projects"
-              className="mt-8 inline-flex rounded-full border border-border bg-[rgba(15,107,102,0.08)] px-5 py-3 text-sm font-medium text-heading transition hover:border-[rgba(15,107,102,0.28)]"
-            >
-              Back to projects
-            </Link>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button asChild>
+                <Link href="/contact">Contact</Link>
+              </Button>
+              <Button asChild variant="secondary">
+                <Link href="/projects">Back to projects</Link>
+              </Button>
+            </div>
           </>
         ) : null}
       </DitherPanel>
-    </main>
+    </div>
   )
 }
 
@@ -85,13 +101,13 @@ export default function PaymentSuccessPage() {
   return (
     <Suspense
       fallback={
-        <main className="site-shell flex min-h-screen items-center justify-center px-4 py-16">
-          <DitherPanel pattern="clouds" className="surface-card w-full max-w-xl rounded-[2rem] p-8 text-center sm:p-10">
+        <div className="page-pad flex min-h-[60vh] items-center justify-center py-16">
+          <DitherPanel pattern="clouds" className="surface-card w-full max-w-xl p-8 text-center md:p-10">
             <Loader2 className="mx-auto h-14 w-14 animate-spin text-primary" />
-            <h2 className="mt-6 text-3xl font-semibold tracking-[-0.04em] text-heading">Loading</h2>
+            <h1 className="mt-6 text-3xl font-semibold tracking-[-0.04em] text-heading">Loading</h1>
             <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">Preparing verification details...</p>
           </DitherPanel>
-        </main>
+        </div>
       }
     >
       <PaymentSuccessContent />

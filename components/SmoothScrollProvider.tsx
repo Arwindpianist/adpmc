@@ -24,7 +24,7 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
     let lenis: Lenis | null = null
 
     const start = () => {
-      if (!window.matchMedia(mq).matches) {
+      if (!window.matchMedia(mq).matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         lenis?.destroy()
         lenis = null
         return

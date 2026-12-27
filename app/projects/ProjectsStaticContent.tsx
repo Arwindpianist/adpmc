@@ -10,17 +10,14 @@ import { Button } from "@/components/ui/button"
 export default function ProjectsStaticContent() {
   return (
     <>
-      <section className="px-4 py-14 sm:px-6 lg:px-10 xl:px-12 lg:py-18" aria-labelledby="projects-page-heading">
+      <section className="page-pad section-space" aria-labelledby="projects-page-heading">
         <div className="mx-auto w-full site-width">
-          <DitherPanel pattern="planet" interactive className="surface-card rounded-[2.5rem] px-6 py-8 sm:px-8 sm:py-10">
+          <DitherPanel pattern="planet" interactive className="surface-card px-5 py-8 md:px-6">
             <p className="section-kicker">Recent delivery</p>
-            <h1
-              id="projects-page-heading"
-              className="mt-4 text-4xl font-semibold tracking-[-0.05em] text-heading sm:text-5xl lg:text-6xl"
-            >
+            <h1 id="projects-page-heading" className="page-title mt-4">
               2026 case studies, described by the work, not by a client name.
             </h1>
-            <p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
+            <p className="lead-copy mt-5">
               Training portals, resilience simulation, virtualization labs, open-source systems tooling, messaging, and
               two verified field metrics. Open a card for the challenge, what we built, and the business impact.
             </p>

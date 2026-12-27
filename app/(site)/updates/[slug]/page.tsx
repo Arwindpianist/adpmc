@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 
 import { DitherPanel } from "@/components/site/site-dither"
 import { Button } from "@/components/ui/button"
+import { formatDisplayDate } from "@/lib/format"
 import { getBlogPostingJsonLd } from "@/lib/site-seo"
 import { getPublishedUpdateSlugs, getRelatedUpdate, getUpdateBySlug } from "@/lib/updates"
 
@@ -30,21 +31,18 @@ export default async function UpdatePostPage({ params }: UpdatePageProps) {
   })
 
   return (
-    <article className="px-4 py-14 sm:px-6 lg:px-10 xl:px-12">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <DitherPanel pattern="aurora" className="surface-card mx-auto w-full site-width rounded-[2.5rem] px-6 py-8 sm:px-10 lg:px-12">
+    <article className="page-pad section-space">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <DitherPanel pattern="aurora" className="surface-card mx-auto w-full site-width px-5 py-8 md:px-6" contentClassName="reading-column">
         <p className="section-kicker">
-          {post.category} · {post.status}
+          {post.category === "focus" ? "Focus" : post.category === "notes" ? "Notes" : "Offerings"} · {post.readingMinutes} min read
         </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-heading">{post.title}</h1>
+        <h1 className="page-title mt-3">{post.title}</h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          Published {post.date}
-          {post.updated !== post.date ? ` · Updated ${post.updated}` : ""}
+          Published {formatDisplayDate(post.date)}
+          {post.updated !== post.date ? ` · Updated ${formatDisplayDate(post.updated)}` : ""}
         </p>
-        <p className="mt-4 text-base leading-8 text-muted-foreground">{post.summary}</p>
+        <p className="reading-body mt-4 text-muted-foreground">{post.summary}</p>
         <div className="prose-office mt-8" dangerouslySetInnerHTML={{ __html: post.html }} />
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild>
@@ -57,7 +55,7 @@ export default async function UpdatePostPage({ params }: UpdatePageProps) {
         {related ? (
           <p className="mt-8 text-sm text-muted-foreground">
             Related:{" "}
-            <Link href={`/updates/${related.slug}`} className="text-primary underline">
+            <Link href={`/updates/${related.slug}`} className="inline-flex min-h-11 items-center text-primary underline">
               {related.title}
             </Link>
           </p>

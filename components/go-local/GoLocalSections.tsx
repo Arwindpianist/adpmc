@@ -13,17 +13,17 @@ const industryPatterns: DitherPattern[] = ["horizon", "planet", "eclipse", "moon
 
 export function OfficeStackSection() {
   return (
-    <section className="px-4 py-14 sm:px-6 lg:px-10 xl:px-12">
+    <section id="stack" className="page-pad section-space scroll-mt-28">
       <div className="mx-auto w-full site-width">
         <p className="section-kicker">One office stack</p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-heading sm:text-4xl">
+        <h2 className="section-title mt-3">
           Local AI, private files, virtual servers, then backup you can restore
         </h2>
-        <p className="mt-4 max-w-4xl text-base leading-7 text-muted-foreground">
+        <p className="lead-copy mt-4">
           Four pillars, not a pile of boxes. Open a card to see which monthly bills it replaces, how staff use it, and
           the usual hardware and software.
         </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
+        <div className="card-grid mt-8 md:grid-cols-2">
           {officeStackLayers.map((layer, index) => (
             <ExpandableCard
               key={layer.id}
@@ -38,7 +38,7 @@ export function OfficeStackSection() {
                 <p className="mt-2 text-sm leading-7 text-muted-foreground">{layer.dayToDay}</p>
               </div>
               <DetailList title="Security and backup protections" items={layer.protections} />
-              <DetailList title="Typical hardware and software" items={layer.stack} />
+              <DetailList title="Typical hardware and software" items={layer.stack} chips />
             </ExpandableCard>
           ))}
         </div>
@@ -49,22 +49,16 @@ export function OfficeStackSection() {
 
 export function MoveStepsSection() {
   return (
-    <section className="px-4 py-14 sm:px-6 lg:px-10 xl:px-12">
+    <section className="page-pad section-space">
       <div className="mx-auto w-full site-width">
         <p className="section-kicker">Five-step move</p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-heading sm:text-4xl">
-          Email and specialist SaaS can stay in the cloud
-        </h2>
-        <div className="mt-8 grid gap-4 lg:grid-cols-5">
+        <h2 className="section-title mt-3">Email and specialist SaaS can stay in the cloud</h2>
+        <div className="card-grid mt-8 lg:grid-cols-5">
           {moveSteps.map((step, index) => (
-            <DitherPanel
-              key={step.title}
-              pattern={stepPatterns[index] ?? "waves"}
-              className="surface-card-soft rounded-[2rem] p-5"
-            >
+            <DitherPanel key={step.title} pattern={stepPatterns[index] ?? "waves"} className="surface-card-soft p-5 md:p-6">
               <p className="text-sm text-muted-foreground">0{index + 1}</p>
-              <h3 className="mt-3 text-lg font-semibold text-heading">{step.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">{step.body}</p>
+              <h3 className="card-title mt-3">{step.title}</h3>
+              <p className="mt-3 text-base leading-[1.6] text-muted-foreground">{step.body}</p>
             </DitherPanel>
           ))}
         </div>
@@ -73,39 +67,47 @@ export function MoveStepsSection() {
   )
 }
 
-export function IndustriesSection() {
+export function IndustriesSection({ compact = false }: { compact?: boolean }) {
   return (
-    <section className="px-4 py-14 sm:px-6 lg:px-10 xl:px-12">
+    <section className="page-pad section-space">
       <div className="mx-auto w-full site-width">
         <p className="section-kicker">Who this is for</p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-heading sm:text-4xl">
+        <h2 className="section-title mt-3">
           Clinics, practices, trainers, property offices, and engineering SMEs
         </h2>
-        <p className="mt-4 max-w-4xl text-base leading-7 text-muted-foreground">
-          Open a card for the monthly cost leaks in that office, a day-in-the-life local setup, and what local hosting
-          does and does not mean for PDPA.
+        <p className="lead-copy mt-4">
+          {compact
+            ? "Short notes for each office type. Open Go Local for the monthly cost leaks, a day-in-the-life setup, and PDPA notes."
+            : "Open a card for the monthly cost leaks in that office, a day-in-the-life local setup, and what local hosting does and does not mean for PDPA."}
         </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {industries.map((item, index) => (
-            <ExpandableCard
-              key={item.id}
-              id={item.id}
-              title={item.title}
-              summary={item.summary}
-              pattern={industryPatterns[index] ?? "clouds"}
-            >
-              <DetailList title="Monthly cost leaks" items={item.costLeaks} />
-              <div>
-                <h4 className="text-sm font-semibold text-heading">A day in the local setup</h4>
-                <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.dayInLife}</p>
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-heading">PDPA and privacy</h4>
-                <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.privacy}</p>
-              </div>
-            </ExpandableCard>
-          ))}
-        </div>
+        {compact ? (
+          <div className="card-grid mt-8 grid-cols-2 xl:grid-cols-5">
+            {industries.map((item, index) => (
+              <Link key={item.id} href={`/go-local#${item.id}`} className="block">
+                <DitherPanel pattern={industryPatterns[index] ?? "clouds"} className="surface-card-soft h-full p-5 md:p-6">
+                  <h3 className="card-title">{item.title}</h3>
+                  <p className="mt-3 line-clamp-3 text-sm leading-[1.5] text-muted-foreground md:text-base md:leading-[1.6]">{item.summary}</p>
+                </DitherPanel>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <div className="card-grid mt-8 md:grid-cols-2 xl:grid-cols-3">
+            {industries.map((item, index) => (
+              <ExpandableCard key={item.id} id={item.id} title={item.title} summary={item.summary} pattern={industryPatterns[index] ?? "clouds"}>
+                <DetailList title="Monthly cost leaks" items={item.costLeaks} />
+                <div>
+                  <h4 className="text-sm font-semibold text-heading">A day in the local setup</h4>
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.dayInLife}</p>
+                </div>
+                <div>
+                  <h4 className="text-sm font-semibold text-heading">PDPA and privacy</h4>
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.privacy}</p>
+                </div>
+              </ExpandableCard>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )
@@ -120,11 +122,11 @@ export function EarlierPlatformsSection() {
   ]
 
   return (
-    <section className="px-4 py-10 sm:px-6 lg:px-10 xl:px-12">
-      <div className="mx-auto w-full site-width rounded-[2rem] border border-border bg-card/70 px-6 py-6 sm:px-8">
+    <section className="page-pad pb-12">
+      <div className="surface-card mx-auto w-full site-width px-5 py-6 md:px-6">
         <p className="section-kicker">Earlier & Specialized Platforms</p>
-        <h2 className="mt-3 text-2xl font-semibold text-heading">Earlier & Specialized Platforms</h2>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
+        <h2 className="section-title mt-3">Earlier & Specialized Platforms</h2>
+        <p className="lead-copy mt-3">
           MyceliumLink, CondoClean (AssetLink), QuickKlinik, and TicketOS remain available when an office needs a
           specialist workflow tool. Current delivery focus is office IT, private AI, and the 2026 project work above.
         </p>

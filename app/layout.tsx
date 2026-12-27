@@ -6,6 +6,7 @@ import Script from "next/script"
 import { ThemeProvider } from "@/components/theme-provider"
 import { buildRootMetadata, getRootJsonLdGraph } from "@/lib/site-seo"
 import { THEME_INIT_SCRIPT } from "@/lib/theme"
+import { VIEW_TRANSITION_GUARD_SCRIPT } from "@/lib/view-transition"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -26,6 +27,7 @@ export default function RootLayout({
         {/* Canonical: emitted per URL from metadata.alternates.canonical (see lib/site-seo routeSeo.canonical, apex siteUrl). */}
         <link rel="alternate" type="application/rss+xml" title="Focus & Updates" href="/updates/rss.xml" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: VIEW_TRANSITION_GUARD_SCRIPT }} />
       </head>
       <body className="bg-background text-foreground antialiased">
         <ThemeProvider>

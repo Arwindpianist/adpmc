@@ -43,7 +43,7 @@ export const deliverySnapshotStats = [
 export const deliveryCaseStudies: readonly DeliveryCaseStudy[] = [
   {
     anchorId: "case-training-portal",
-    title: "Malaysian Corporate Training & Consulting Portal (2026)",
+    title: "Malaysian Corporate Training & Consulting Portal",
     year: "2026",
     summary:
       "Full-stack course catalog, regional and international pricing, partner referral portals, dual-gateway checkout, and TOTP-hardened admin access.",
@@ -59,7 +59,7 @@ export const deliveryCaseStudies: readonly DeliveryCaseStudy[] = [
   },
   {
     anchorId: "case-resilience-simulator",
-    title: "Enterprise Cyber-Resilience & Operations Simulator (2026)",
+    title: "Enterprise Cyber-Resilience & Operations Simulator",
     year: "2026",
     summary:
       "Interactive multi-day crisis simulation for EU DORA and operational-resilience training cohorts.",
@@ -75,7 +75,7 @@ export const deliveryCaseStudies: readonly DeliveryCaseStudy[] = [
   },
   {
     anchorId: "case-virtualization-analytics",
-    title: "Enterprise Virtualization & Data Analytics Training Suites (2026)",
+    title: "Enterprise Virtualization & Data Analytics Training Suites",
     year: "2026",
     summary:
       "Hands-on engineering environments for VMware vSphere virtualization and regional Power BI analytics cohorts.",
@@ -91,7 +91,7 @@ export const deliveryCaseStudies: readonly DeliveryCaseStudy[] = [
   },
   {
     anchorId: "case-devsweep",
-    title: "High-Speed Systems & Developer Tooling — DevSweep (2026, Open Source)",
+    title: "High-Speed Systems & Developer Tooling — DevSweep (Open Source)",
     year: "2026",
     summary:
       "Parallel Rust CLI and TUI that scans and reclaims gigabytes of stale build artifacts in milliseconds.",
@@ -107,7 +107,7 @@ export const deliveryCaseStudies: readonly DeliveryCaseStudy[] = [
   },
   {
     anchorId: "case-messaging-platform",
-    title: "Multi-Channel Automated Messaging & Event Platform (2026)",
+    title: "Multi-Channel Automated Messaging & Event Platform",
     year: "2026",
     summary:
       "Scheduled guest and customer communications orchestrated across Email, WhatsApp, Telegram, and SMS.",

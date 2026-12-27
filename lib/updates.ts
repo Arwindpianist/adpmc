@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import matter from "gray-matter"
 
+import { estimateReadingMinutes } from "@/lib/format"
 import { escapeXml, markdownToSafeHtml } from "@/lib/markdown"
 import { siteName, siteUrl } from "@/lib/site-seo"
 
@@ -24,6 +25,7 @@ export type UpdatePost = UpdateFrontmatter & {
   slug: string
   body: string
   html: string
+  readingMinutes: number
 }
 
 const updatesDir = join(process.cwd(), "content", "updates")
@@ -70,7 +72,8 @@ function readPostFile(filename: string): UpdatePost | null {
     related: asString(data.related) || undefined,
     cta: asString(data.cta) || undefined,
     body: parsed.content.trim(),
-    html: markdownToSafeHtml(parsed.content),
+    html: markdownToSafeHtml(parsed.content).replace(/^\s*<h1>[\s\S]*?<\/h1>/, ""),
+    readingMinutes: estimateReadingMinutes(parsed.content),
   }
   return post
 }

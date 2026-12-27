@@ -10,17 +10,17 @@ const packagePatterns: DitherPattern[] = ["meridian", "dunes", "contour", "sunse
 
 export default function OfferLadder() {
   return (
-    <section id="packages" className="scroll-mt-28 px-4 py-14 sm:px-6 lg:px-10 xl:px-12">
+    <section id="packages" className="page-pad section-space scroll-mt-28">
       <div className="mx-auto w-full site-width">
         <p className="section-kicker">Packages</p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-heading sm:text-4xl">Four office starting points</h2>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
+        <h2 className="section-title mt-3">Four office starting points</h2>
+        <p className="lead-copy mt-3">
           Audit, Storage & VM Box, and Local AI Full Stack are illustrative project starting ranges. Managed Care is an
           illustrative monthly retainer. Final scope follows an audit. Open a card for deliverables, timeline, and what
           is out of scope.
         </p>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+        <div className="card-grid mt-8 lg:grid-cols-2">
           {offerPackages.map((item, index) => (
             <ExpandableCard
               key={item.id}

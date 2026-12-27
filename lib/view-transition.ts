@@ -1,0 +1,2 @@
+/** Skip MPA view transitions for non-HTML destinations such as RSS and Markdown. */
+export const VIEW_TRANSITION_GUARD_SCRIPT = `(function(){window.addEventListener("pageswap",function(event){var dest=event.activation&&event.activation.entry&&event.activation.entry.url;try{if(dest){var path=new URL(dest,location.href).pathname;if(path==="/updates/rss.xml"||path.slice(-3)===".md"){event.viewTransition&&event.viewTransition.skipTransition();}}}catch(e){}if(event.viewTransition&&event.viewTransition.ready){event.viewTransition.ready.catch(function(){});}});})();`
