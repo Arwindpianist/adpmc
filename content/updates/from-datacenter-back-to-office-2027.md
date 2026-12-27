@@ -1,7 +1,7 @@
 ---
 title: "From Datacenter Back to Office"
-date: "2026-12-28"
-updated: "2027-01-06"
+date: "2026-12-27"
+updated: "2026-12-27"
 category: focus
 summary: "January 2027 focus for Klang Valley SMEs. Decide what should live in the office again, what can stay in the cloud, and how to start with an audit rather than a rip-and-replace."
 status: available

@@ -123,7 +123,7 @@ export function EarlierPlatformsSection() {
     <section className="px-4 py-10 sm:px-6 lg:px-10 xl:px-12">
       <div className="mx-auto w-full site-width rounded-[2rem] border border-border bg-card/70 px-6 py-6 sm:px-8">
         <p className="section-kicker">Earlier & Specialized Platforms</p>
-        <h2 className="mt-3 text-2xl font-semibold text-heading">Older products, kept available without leading the site</h2>
+        <h2 className="mt-3 text-2xl font-semibold text-heading">Earlier & Specialized Platforms</h2>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
           MyceliumLink, CondoClean (AssetLink), QuickKlinik, and TicketOS remain available when an office needs a
           specialist workflow tool. Current delivery focus is office IT, private AI, and the 2026 project work above.

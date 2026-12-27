@@ -49,7 +49,13 @@ export default function InquiryForm({
       ? `I would like to book ${
           bookedPackage ? `the ${bookedPackage.name} package` : "an office audit"
         } for Go Local (From Datacenter Back to Office).${
-          bookedPackage ? `\nIllustrative starting range: ${bookedPackage.priceFrom}.` : ""
+          bookedPackage
+            ? `\n${
+                bookedPackage.priceFrom.toLowerCase().includes("illustrative")
+                  ? "Starting range"
+                  : "Illustrative starting range"
+              }: ${bookedPackage.priceFrom}.`
+            : ""
         }${estimate ? `\n\nIllustrative calculator estimate: ${estimate}` : ""}`
       : ""
   )

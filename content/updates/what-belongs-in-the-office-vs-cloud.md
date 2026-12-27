@@ -1,7 +1,7 @@
 ---
 title: "What belongs in the office versus the cloud"
-date: "2027-01-04"
-updated: "2027-01-04"
+date: "2026-12-27"
+updated: "2026-12-27"
 category: notes
 summary: "A plain split for SME owners. Keep specialist cloud tools where they earn their keep. Bring shared files, backups, and some private AI work back to office hardware you can see."
 status: available

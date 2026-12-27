@@ -1,6 +1,6 @@
 ---
 title: "Local office AI and storage stack overview"
-date: "2027-01-08"
+date: "2026-12-27"
 updated: "2026-12-27"
 category: offerings
 summary: "Four office-stack pillars: local AI, private file storage, local virtual servers, and a security/backup foundation. Package figures remain illustrative until an audit."

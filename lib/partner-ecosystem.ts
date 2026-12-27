@@ -103,7 +103,6 @@ export const authorizedPartnerCards: readonly AuthorizedPartnerCard[] = [
     buyerMeaning: [
       "Paid calls and scoped checkout can settle in MYR through Razorpay Curlec.",
       "The MYR 100 discovery-call fee can be credited toward a full infrastructure audit.",
-      "Payment vendor status is not a client relationship; it is the checkout path this site already uses.",
     ],
   },
 ] as const

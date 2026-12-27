@@ -114,7 +114,7 @@ export const routeSeo: Record<string, RouteSeo> = {
       "Flagship guide for Malaysian SMEs: what belongs in the office, what can stay in the cloud, an illustrative savings calculator, and package starting ranges. Book an audit before treating any figure as a quote.",
     keywords: ["go local", "office IT", "private AI", "SME backup", "Petaling Jaya"],
     lastUpdated: "2026-12-27",
-    datePublished: "2026-12-28",
+    datePublished: "2026-12-27",
     openGraphTitle: "Go Local - From Datacenter Back to Office",
     openGraphDescription: "Office storage, backup, optional private AI, and an illustrative 3-year comparison for SMEs.",
     twitterTitle: "Go Local - From Datacenter Back to Office",
@@ -127,8 +127,8 @@ export const routeSeo: Record<string, RouteSeo> = {
     description:
       "Current monthly focus and published notes from Arwindpianist: office IT, private AI, and practical SME guidance. RSS is available at /updates/rss.xml.",
     keywords: ["updates", "focus", "office IT notes", "SME guidance"],
-    lastUpdated: "2027-01-08",
-    datePublished: "2026-12-28",
+    lastUpdated: "2026-12-27",
+    datePublished: "2026-12-27",
     openGraphTitle: "Focus & Updates - Arwindpianist",
     openGraphDescription: "Monthly focus and published notes for Malaysian SME offices.",
     twitterTitle: "Focus & Updates",
@@ -466,7 +466,7 @@ export const featuredImpactCaseStudies: readonly FeaturedImpactCaseStudy[] = [
     title: "Large-Scale Asset & Fleet Telemetry",
     description:
       "Authoritative ICT-style inventory telemetry for large fleets, with real-time tracking used as an operational control, not a slide metric.",
-    keyResults: ["Scaled to manage over 10,000+ ICT assets with 99.9% real-time tracking accuracy."],
+    keyResults: ["Scaled to manage 10,000+ ICT assets with 99.9% real-time tracking accuracy."],
     metricsContext:
       "Metrics reflect program design targets and operational telemetry from the referenced engagement, not a public benchmark report.",
     sourceUrl: `${siteUrl}/projects#case-fleet-telemetry`,

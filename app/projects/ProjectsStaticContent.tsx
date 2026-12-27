@@ -42,7 +42,7 @@ export default function ProjectsStaticContent() {
       <DeliverySnapshot />
       <DeliveryCaseStudies
         heading="Recent Delivery & Project Metrics"
-        intro="Every card is NDA-safe. Verified figures stay attached to the LiDAR pipeline and fleet telemetry engagements, with the original internal-engagement caveats."
+        intro="Client names are withheld under confidentiality; engagements are described by industry. Verified figures stay attached to the LiDAR pipeline and fleet telemetry engagements, with the original internal-engagement caveats."
       />
       <EarlierPlatformsSection />
     </>

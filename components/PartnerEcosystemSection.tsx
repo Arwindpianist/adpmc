@@ -5,7 +5,7 @@ import ExpandableCard, { DetailList } from "@/components/ExpandableCard"
 import PartnerCategoryTabs from "@/components/PartnerCategoryTabs"
 import { siteCardPattern } from "@/components/site/dither-patterns"
 import { Button } from "@/components/ui/button"
-import { authorizedPartnerCards, partnerEcosystemPartnerCount } from "@/lib/partner-ecosystem"
+import { authorizedPartnerCards } from "@/lib/partner-ecosystem"
 
 export default function PartnerEcosystemSection({
   showIndexLink = true,
@@ -17,7 +17,7 @@ export default function PartnerEcosystemSection({
       <div className="mx-auto w-full site-width">
         <p className="section-kicker">Partner & Vendor Ecosystem</p>
         <h2 id="partner-ecosystem-heading" className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-heading sm:text-4xl">
-          {`Authorized designations first, then the rest of the ${partnerEcosystemPartnerCount}-name catalogue`}
+          Authorized Vendor Designations & Technology Ecosystem
         </h2>
         <p className="mt-4 max-w-4xl text-base leading-7 text-muted-foreground">
           Formal partner status is about genuine sourcing, a warranty path, and a support route the buyer can use. The

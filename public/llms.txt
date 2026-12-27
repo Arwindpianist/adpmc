@@ -12,12 +12,12 @@
 
 ## Current monthly focus
 - January 2027: From Datacenter Back to Office
-- This month we are helping Klang Valley SMEs decide which files, backups, and private AI tools belong back in the office, and which email or specialist SaaS can stay in the cloud. Every figure on the site is an illustrative planning estimate until an on-site audit.
+- This month we are helping Klang Valley SMEs decide which files, backups, and private AI tools belong back in the office, and which email or specialist SaaS can stay in the cloud. Pricing and savings calculator figures are illustrative planning estimates until an on-site audit.
 
 ## Latest published updates
+- /updates/from-datacenter-back-to-office-2027 | From Datacenter Back to Office | January 2027 focus for Klang Valley SMEs. Decide what should live in the office again, what can stay in the cloud, and how to start with an audit rather than a rip-and-replace.
 - /updates/local-office-ai-and-storage-stack-overview | Local office AI and storage stack overview | Four office-stack pillars: local AI, private file storage, local virtual servers, and a security/backup foundation. Package figures remain illustrative until an audit.
 - /updates/what-belongs-in-the-office-vs-cloud | What belongs in the office versus the cloud | A plain split for SME owners. Keep specialist cloud tools where they earn their keep. Bring shared files, backups, and some private AI work back to office hardware you can see.
-- /updates/from-datacenter-back-to-office-2027 | From Datacenter Back to Office | January 2027 focus for Klang Valley SMEs. Decide what should live in the office again, what can stay in the cloud, and how to start with an audit rather than a rip-and-replace.
 
 ## Company Snapshot
 - Petaling Jaya team for private AI and IT for SME offices, with specialist MSP, networking, security, and platform lanes.
@@ -89,7 +89,7 @@ Capture-to-insight pipeline for a Commercial Field & Geospatial Operator: faster
 
 ### Large-Scale Asset & Fleet Telemetry
 Authoritative ICT-style inventory telemetry for large fleets, with real-time tracking used as an operational control, not a slide metric.
-- Scaled to manage over 10,000+ ICT assets with 99.9% real-time tracking accuracy.
+- Scaled to manage 10,000+ ICT assets with 99.9% real-time tracking accuracy.
 - Context: Metrics reflect program design targets and operational telemetry from the referenced engagement, not a public benchmark report.
 - Reference: https://arwindpianist.com/projects#case-fleet-telemetry
 
@@ -190,9 +190,9 @@ Authoritative ICT-style inventory telemetry for large fleets, with real-time tra
 - /projects | lastUpdated: 2026-12-27
 - /security | lastUpdated: 2026-12-29
 - /services | lastUpdated: 2027-01-04
-- /updates | lastUpdated: 2027-01-08
-- /updates/from-datacenter-back-to-office-2027 | lastUpdated: 2026-12-28
-- /updates/local-office-ai-and-storage-stack-overview | lastUpdated: 2027-01-08
-- /updates/what-belongs-in-the-office-vs-cloud | lastUpdated: 2027-01-04
+- /updates | lastUpdated: 2026-12-27
+- /updates/from-datacenter-back-to-office-2027 | lastUpdated: 2026-12-27
+- /updates/local-office-ai-and-storage-stack-overview | lastUpdated: 2026-12-27
+- /updates/what-belongs-in-the-office-vs-cloud | lastUpdated: 2026-12-27
 - /contact | lastUpdated: 2027-01-08
 

@@ -14,8 +14,8 @@ export type DeliveryCaseStudy = {
 
 export const deliverySnapshotStats = [
   {
-    value: "68+",
-    label: "Partner Platforms",
+    value: "60+",
+    label: "Technology Partners",
     context: "Vendor catalogue",
   },
   {
@@ -25,7 +25,7 @@ export const deliverySnapshotStats = [
   },
   {
     value: "60%",
-    label: "Faster Processing",
+    label: "Less Processing Time",
     context: "LiDAR data pipeline",
   },
   {
@@ -152,7 +152,7 @@ export const deliveryCaseStudies: readonly DeliveryCaseStudy[] = [
     impact:
       "The estate scaled past ten thousand assets with high real-time tracking accuracy. Figures below reflect program telemetry from the referenced engagement, not a public benchmark report.",
     keyResults: [
-      "Scaled to manage over 10,000+ ICT assets with 99.9% real-time tracking accuracy.",
+      "Scaled to manage 10,000+ ICT assets with 99.9% real-time tracking accuracy.",
     ],
     metricsContext:
       "Metrics reflect program design targets and operational telemetry from the referenced engagement, not a public benchmark report.",

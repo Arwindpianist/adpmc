@@ -44,7 +44,7 @@ export default function ExpandableCard({
       >
         <button
           type="button"
-          className="w-full cursor-pointer rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="-mx-6 -mt-6 w-[calc(100%+3rem)] cursor-pointer rounded-t-[2rem] px-6 pb-1 pt-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={toggle}
@@ -59,15 +59,9 @@ export default function ExpandableCard({
             {title}
           </span>
           <span className="mt-3 block text-sm leading-7 text-muted-foreground">{summary}</span>
-        </button>
-        <button
-          type="button"
-          className="mt-5 inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-border bg-card px-4 text-sm font-medium text-heading transition hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={toggle}
-        >
-          {open ? "Close ▴" : "View details ▾"}
+          <span className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-heading">
+            {open ? "Close ▴" : "View details ▾"}
+          </span>
         </button>
         <div
           id={panelId}

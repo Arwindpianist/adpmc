@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 import { DitherPanel } from "@/components/site/site-dither"
-import { companyEmail, companyTelephoneDisplay, legalName, siteName } from "@/lib/site-seo"
+import { companyEmail, companyRegistrationDisplay, companyTelephoneDisplay, siteName } from "@/lib/site-seo"
 
 export default function PrivacyPage() {
   return (
@@ -14,7 +14,7 @@ export default function PrivacyPage() {
         <p className="section-kicker">Privacy</p>
         <h1 className="text-4xl font-semibold tracking-[-0.04em] text-heading">Privacy notice</h1>
         <p className="text-base leading-8 text-muted-foreground">
-          This notice explains how {siteName} ({legalName}) handles personal data when you use arwindpianist.com, send an
+          This notice explains how {siteName} ({companyRegistrationDisplay}) handles personal data when you use arwindpianist.com, send an
           enquiry, book a consultation, or pay for a scoped service. We operate from Petaling Jaya, Malaysia.
         </p>
         <section className="space-y-3">
