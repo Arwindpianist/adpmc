@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 import { RefreshCw } from "lucide-react"
 
 import ProjectCard from "@/components/ProjectCard"
+import { DitherPanel } from "@/components/site/site-dither"
 import { SectionIntro } from "@/components/site/section-intro"
 import { Button } from "@/components/ui/button"
 import { isFeaturedImpactDeployedTitle } from "@/lib/site-seo"
@@ -104,8 +105,8 @@ export default function ProjectsDynamicContent() {
 
   return (
     <>
-      <section className="px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-7xl space-y-8">
+      <section className="px-4 py-10 sm:px-6 lg:px-10 xl:px-12">
+        <div className="mx-auto w-full site-width space-y-8">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <SectionIntro
               eyebrow="Detected live deployments"
@@ -114,7 +115,7 @@ export default function ProjectsDynamicContent() {
             />
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               {lastRefresh ? (
-                <p className="text-sm text-zinc-500">Last updated {lastRefresh.toLocaleTimeString()}</p>
+                <p className="text-sm text-muted-foreground">Last updated {lastRefresh.toLocaleTimeString()}</p>
               ) : null}
               <Button
                 type="button"
@@ -137,27 +138,28 @@ export default function ProjectsDynamicContent() {
                 isDeployed
               />
             ))}
-            {deployedProjectsFiltered.length === 0 && !detecting ? (
-              <div className="surface-card-soft col-span-full rounded-[2rem] p-8 text-center text-zinc-400">
-                No deployed projects found right now. Live deployments will appear automatically when available.
-              </div>
+            {deployedProjectsFiltered.length === 0 ? (
+              <DitherPanel pattern="clouds" className="surface-card-soft col-span-full rounded-[2rem] p-8 text-center text-muted-foreground">
+                Published platform summaries are listed above. Additional live deployments appear here when detection
+                finds them.
+              </DitherPanel>
             ) : null}
           </div>
         </div>
       </section>
 
-      <section className="px-4 py-10 sm:px-6 lg:px-8 lg:pb-20">
-        <div className="mx-auto w-full max-w-7xl space-y-8">
+      <section className="px-4 py-10 sm:px-6 lg:px-10 xl:px-12 lg:pb-20">
+        <div className="mx-auto w-full site-width space-y-8">
           <SectionIntro
             eyebrow="Repository access"
             title={`Source repositories (${repositories.length})`}
             description="Repository viewing is gated through a secure checkout flow, so you can browse implementation work without exposing URLs directly in the UI."
           />
           {loading ? (
-            <div className="surface-card-soft rounded-[2rem] p-10 text-center">
-              <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-white" />
-              <p className="mt-4 text-sm text-zinc-400">Loading repositories...</p>
-            </div>
+            <DitherPanel pattern="veil" className="surface-card-soft rounded-[2rem] p-8 text-sm leading-7 text-muted-foreground">
+              Repository listings load after the published summaries above. If this list stays empty, the published
+              platforms and case studies remain available.
+            </DitherPanel>
           ) : (
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {repositories.map((repo) => (

@@ -103,7 +103,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
     inquiryServiceId: "msp",
     eyebrow: "Operational lane",
     heroIntro:
-      "Managed service provider coverage and procurement under one chain of custody: monitored operations, authorized and refurbished hardware, lifecycle planning, and systems administration sized for agencies, GLCs, and procurement-led enterprises in Malaysia.",
+      "Managed service provider coverage and procurement for offices that want monitored backups, lifecycle planning, and a person to call. If you are deciding what belongs back in the office, start with Go Local. Cloud tools can remain optional beside a local setup.",
     offerings: [
       {
         title: "Managed IT services",
@@ -176,7 +176,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
     inquiryServiceId: "platforms",
     eyebrow: "Operational lane",
     heroIntro:
-      "High-velocity software factory delivery: multi-tenant, white-labeled B2B and B2C applications on Next.js, Supabase, and Prisma, plus in-house flagships TicketOS, CondoClean (AssetLink), MyceliumLink, QuickKlinik, and DevSweep with live product surfaces you can evaluate today.",
+      "Business apps for offices and operators: multi-tenant, white-labeled B2B and B2C applications on Next.js, Supabase, and Prisma, plus in-house flagships TicketOS, CondoClean (AssetLink), MyceliumLink, QuickKlinik, and DevSweep with live product surfaces you can evaluate today.",
     offerings: [
       {
         title: "Multi-tenant architecture",
@@ -191,7 +191,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
         tags: ["Branding", "Custom domains"],
       },
       {
-        title: "Custom software factory",
+        title: "Custom business apps",
         description:
           "Portals, internal systems, and integrations on Next.js, TypeScript, Supabase, and Prisma with typed contracts and observability hooks.",
         tags: ["Next.js", "Supabase", "Prisma"],
@@ -206,7 +206,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
     outcomes: [
       "Strict instance isolation and tenant scoping from first commit through production operations.",
       "White-label readiness provisioned out of the box: domains, brand injection, and theme overrides per organization.",
-      "High-velocity shipping with migrations discipline, typed contracts, and audit-friendly change history.",
+      "Staged shipping with migrations discipline, typed contracts, and audit-friendly change history.",
       "In-house flagships deployed and operated by Arwindpianist, with live URLs for procurement and technical review.",
       "Integration with MSP and networking programs when platforms must sit on hardened infrastructure.",
     ],
@@ -218,7 +218,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
       { href: "/msp", label: "MSP and procurement" },
       { href: "/ai", label: "GenAI and MaaS" },
     ],
-    caseStudyAnchors: ["case-assetlink"],
+    caseStudyAnchors: ["case-fleet-telemetry"],
     faqItems: [
       {
         question: "What are the ROI benefits of implementing TicketOS for contract management?",
@@ -243,7 +243,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
         answer: [
           "QuickKlinik is architected for tenant-safe outpatient workflows: appointments, queue, OTC, and inventory in one flow. See ",
           { href: "/platforms#quickklinik", label: "QuickKlinik" },
-          " for the live marketing surface and mobilization via ",
+          " for the live marketing surface, or book an audit via ",
           { href: "/contact", label: "Contact" },
           ".",
         ],
@@ -405,7 +405,7 @@ const pages: Record<CapabilityPath, CapabilityPageContent> = {
     inquiryServiceId: "maas",
     eyebrow: "Operational lane",
     heroIntro:
-      "GenAI and Model-as-a-Service programs for regulated buyers: inference governance, residency-aware deployment, metered inference when GPU fleets are not the constraint, and architecture that ties models to identity, networking, and storage already in production.",
+      "Private AI in the office when documents should stay in-house, with metered cloud models and MaaS kept as optional fallbacks. See Go Local for the office stack. Local hosting is not a PDPA certificate.",
     offerings: [
       {
         title: "Model-as-a-Service packaging",

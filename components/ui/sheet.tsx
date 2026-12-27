@@ -18,7 +18,7 @@ const SheetOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
     ref={ref}
-    className={cn("fixed inset-0 z-50 bg-black/80 backdrop-blur-md", className)}
+    className={cn("theme-overlay fixed inset-0 z-50 backdrop-blur-md", className)}
     {...props}
   />
 ))
@@ -55,7 +55,7 @@ const SheetContent = React.forwardRef<
     <SheetOverlay />
     <DialogPrimitive.Content ref={ref} className={cn(sheetVariants({ side }), className)} {...props}>
       {children}
-      <DialogPrimitive.Close className="absolute right-5 top-5 rounded-full border border-[rgba(189,147,249,0.15)] p-2 text-[#c9b8e8]/70 transition hover:border-[rgba(189,147,249,0.35)] hover:bg-[rgba(189,147,249,0.1)] hover:text-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dracula-purple/40">
+      <DialogPrimitive.Close className="absolute right-5 top-5 rounded-full border border-border p-2 text-muted-foreground transition hover:border-primary/35 hover:bg-primary/10 hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
         <X className="h-4 w-4" />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>

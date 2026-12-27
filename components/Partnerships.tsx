@@ -11,8 +11,8 @@ import {
 
 export default function Partnerships() {
   return (
-    <section className="min-w-0 px-4 py-16 sm:px-6 lg:px-8" aria-labelledby="partnerships-heading">
-      <div className="mx-auto w-full max-w-7xl min-w-0 space-y-8 lg:space-y-10">
+    <section className="min-w-0 px-4 py-16 sm:px-6 lg:px-10 xl:px-12" aria-labelledby="partnerships-heading">
+      <div className="mx-auto w-full site-width min-w-0 space-y-8 lg:space-y-10">
         <div id="partnerships-heading">
           <SectionIntro
             eyebrow="Partner ecosystem"
@@ -24,12 +24,12 @@ export default function Partnerships() {
             {homePartnerEcosystemGroups.map((group) => (
               <BentoCell key={group.id} colClassName="col-span-full lg:col-span-4">
                 <div className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="text-xl font-semibold text-zinc-50 sm:text-2xl">{group.title}</h3>
+                  <h3 className="text-xl font-semibold text-heading sm:text-2xl">{group.title}</h3>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {group.items.map((item) => (
                       <span
                         key={item}
-                        className="rounded-full border border-[rgba(189,147,249,0.15)] bg-[#050208] px-4 py-2 text-sm text-[#e9ddff] transition-[border-color] duration-150 hover:border-[rgba(189,147,249,0.45)]"
+                        className="rounded-full border border-border bg-secondary px-4 py-2 text-sm text-heading transition-[border-color] duration-150 hover:border-[rgba(15,107,102,0.35)]"
                       >
                         {item}
                       </span>
@@ -42,14 +42,14 @@ export default function Partnerships() {
               <div className="flex min-w-0 flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-7">
                 <div className="min-w-0 max-w-3xl">
                   <p className="section-kicker">Partnership design principle</p>
-                  <p className="mt-3 text-base leading-relaxed text-[#c9b8e8]/90 sm:text-lg">
+                  <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
                     Use the right vendor for the right constraint, then integrate it cleanly so your team gets one calm
                     operating experience instead of five disconnected tools.
                   </p>
                 </div>
                 <TransitionLink
                   href="/partners"
-                  className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-medium text-dracula-purple transition hover:text-dracula-pink"
+                  className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-medium text-primary transition hover:text-primary"
                 >
                   Explore full partner index ({partnerEcosystemPartnerCount})
                   <ArrowRight className="h-4 w-4" />

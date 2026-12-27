@@ -8,15 +8,15 @@ import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 
 const popoverPanelClass =
-  "popover-surface theme-scrollbar z-50 text-[#c9b8e8] shadow-[0_24px_80px_rgba(0,0,0,0.55)]"
+  "popover-surface theme-scrollbar z-50 text-foreground shadow-[0_16px_40px_rgba(var(--shadow-color),0.12)]"
 
 const menuItemClass =
-  "relative flex cursor-default select-none items-center rounded-xl px-3 py-2 text-sm text-[#c9b8e8]/90 outline-none transition hover:bg-[rgba(189,147,249,0.12)] hover:text-zinc-50 focus:bg-[rgba(189,147,249,0.14)] focus:text-zinc-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-[rgba(189,147,249,0.12)] data-[highlighted]:text-zinc-50"
+  "relative flex cursor-default select-none items-center rounded-xl px-3 py-2 text-sm text-foreground outline-none transition hover:bg-primary/10 hover:text-heading focus:bg-primary/10 focus:text-heading data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-primary/10 data-[highlighted]:text-heading"
 
 const menuLabelClass =
-  "px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-dracula-purple/75"
+  "px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary/80"
 
-const menuSeparatorClass = "-mx-1 my-1 h-px bg-[rgba(189,147,249,0.12)]"
+const menuSeparatorClass = "-mx-1 my-1 h-px bg-border"
 
 const DropdownMenu = DropdownMenuPrimitive.Root
 const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger
@@ -37,7 +37,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
     {...props}
   >
     {children}
-    <ChevronRight className="ml-auto h-4 w-4 text-dracula-purple/70" />
+    <ChevronRight className="ml-auto h-4 w-4 text-primary/70" />
   </DropdownMenuPrimitive.SubTrigger>
 ))
 DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName
@@ -100,7 +100,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
   >
     <span className="absolute left-3 flex h-3.5 w-3.5 items-center justify-center">
       <DropdownMenuPrimitive.ItemIndicator>
-        <Check className="h-4 w-4 text-dracula-purple" />
+        <Check className="h-4 w-4 text-primary" />
       </DropdownMenuPrimitive.ItemIndicator>
     </span>
     {children}
@@ -119,7 +119,7 @@ const DropdownMenuRadioItem = React.forwardRef<
   >
     <span className="absolute left-3 flex h-3.5 w-3.5 items-center justify-center">
       <DropdownMenuPrimitive.ItemIndicator>
-        <Circle className="h-2 w-2 fill-dracula-purple text-dracula-purple" />
+        <Circle className="h-2 w-2 fill-primary text-primary" />
       </DropdownMenuPrimitive.ItemIndicator>
     </span>
     {children}
@@ -150,7 +150,7 @@ const DropdownMenuSeparator = React.forwardRef<
 DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName
 
 const DropdownMenuShortcut = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => (
-  <span className={cn("ml-auto text-xs uppercase tracking-[0.18em] text-[#c9b8e8]/55", className)} {...props} />
+  <span className={cn("ml-auto text-xs uppercase tracking-[0.18em] text-muted-foreground", className)} {...props} />
 )
 DropdownMenuShortcut.displayName = "DropdownMenuShortcut"
 

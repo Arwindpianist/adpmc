@@ -4,8 +4,8 @@ import { SectionIntro } from "@/components/site/section-intro"
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="min-w-0 px-4 py-16 sm:px-6 lg:px-8" aria-labelledby="pricing-heading">
-      <div className="mx-auto w-full max-w-7xl min-w-0">
+    <section id="pricing" className="min-w-0 px-4 py-16 sm:px-6 lg:px-10 xl:px-12" aria-labelledby="pricing-heading">
+      <div className="mx-auto w-full site-width min-w-0">
         <BentoGrid>
             <BentoCell colClassName="col-span-full lg:col-span-4">
               <div className="p-6 sm:p-8 lg:sticky lg:top-28">

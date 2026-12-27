@@ -16,7 +16,7 @@ const lineVariants = {
     transition: {
       duration: 0.72,
       delay: 0.16 * index,
-      ease: [0.22, 1, 0.36, 1],
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   }),
 }

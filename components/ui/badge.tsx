@@ -8,9 +8,9 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-[rgba(189,147,249,0.2)] bg-dracula-purple/12 text-dracula-purple",
-        secondary: "border-[rgba(189,147,249,0.15)] bg-transparent text-[#c9b8e8]",
-        success: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
+        default: "border-primary/20 bg-primary/10 text-primary",
+        secondary: "border-border bg-transparent text-muted-foreground",
+        success: "border-emerald-700/20 bg-emerald-700/10 text-emerald-800 dark:border-emerald-300/25 dark:bg-emerald-300/10 dark:text-emerald-200",
       },
     },
     defaultVariants: {

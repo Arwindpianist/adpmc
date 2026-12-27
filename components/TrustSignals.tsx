@@ -40,23 +40,23 @@ const partnerAuthorizations = partnerAuthorizationPrograms
 
 const advantages = [
   {
-    icon: <ShieldCheck className="h-5 w-5 text-dracula-purple" />,
+    icon: <ShieldCheck className="h-5 w-5 text-primary" />,
     title: "Verified sourcing",
     description:
       "Partner-backed procurement, warranties, and integration context instead of generic reseller guesswork.",
   },
   {
-    icon: <Sparkles className="h-5 w-5 text-dracula-purple" />,
+    icon: <Sparkles className="h-5 w-5 text-primary" />,
     title: "Modern delivery",
     description: "App Router, TypeScript, Supabase, Prisma, and cloud infrastructure shaped into practical systems.",
   },
   {
-    icon: <Clock3 className="h-5 w-5 text-dracula-purple" />,
+    icon: <Clock3 className="h-5 w-5 text-primary" />,
     title: "Operational continuity",
     description: "Architecture, deployment, and ongoing managed support live inside one operating model.",
   },
   {
-    icon: <TrendingUp className="h-5 w-5 text-dracula-purple" />,
+    icon: <TrendingUp className="h-5 w-5 text-primary" />,
     title: "Higher leverage",
     description: "Teams get one partner for systems, software, support, and decision-making discipline.",
   },
@@ -64,8 +64,8 @@ const advantages = [
 
 export default function TrustSignals() {
   return (
-    <section className="min-w-0 px-4 py-16 sm:px-6 lg:px-8" aria-labelledby="trust-signals-heading">
-      <div className="mx-auto w-full max-w-7xl min-w-0 space-y-8 lg:space-y-10">
+    <section className="min-w-0 px-4 py-16 sm:px-6 lg:px-10 xl:px-12" aria-labelledby="trust-signals-heading">
+      <div className="mx-auto w-full site-width min-w-0 space-y-8 lg:space-y-10">
         <div id="trust-signals-heading">
           <SectionIntro
             eyebrow="Proof over posturing"
@@ -76,22 +76,22 @@ export default function TrustSignals() {
         <BentoGrid>
             <BentoCell colClassName="col-span-full lg:col-span-8">
               <div className="min-w-0 overflow-hidden">
-                <div className="grid grid-cols-1 gap-2 border-b border-[rgba(189,147,249,0.12)] px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-dracula-purple/80 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_minmax(0,0.7fr)]">
+                <div className="grid grid-cols-1 gap-2 border-b border-border px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-primary sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_minmax(0,0.7fr)]">
                   <span>Fact</span>
                   <span className="hidden sm:block">Detail</span>
                   <span className="hidden sm:block">Source</span>
                 </div>
-                <div className="divide-y divide-[rgba(189,147,249,0.1)]">
+                <div className="divide-y divide-border">
                   {verifiableFacts.map((row) => (
                     <div
                       key={row.fact}
                       className="grid grid-cols-1 gap-3 px-5 py-4 text-sm sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_minmax(0,0.7fr)] sm:items-start"
                     >
-                      <div className="font-medium text-zinc-50">{row.fact}</div>
-                      <div className="min-w-0 leading-relaxed text-[#c9b8e8]/90">{row.detail}</div>
+                      <div className="font-medium text-heading">{row.fact}</div>
+                      <div className="min-w-0 leading-relaxed text-muted-foreground">{row.detail}</div>
                       <Link
                         href={row.sourceHref}
-                        className="inline-flex min-h-11 items-center text-sm text-dracula-purple transition hover:text-dracula-pink sm:min-h-0"
+                        className="inline-flex min-h-11 items-center text-sm text-primary transition hover:text-primary sm:min-h-0"
                       >
                         {row.sourceLabel}
                       </Link>
@@ -108,7 +108,7 @@ export default function TrustSignals() {
                   {partnerAuthorizations.map((cert) => (
                     <Badge
                       key={cert}
-                      className="border-[rgba(189,147,249,0.2)] bg-dracula-purple/10 normal-case tracking-[0.06em] text-dracula-purple"
+                      className="border-[rgba(15,107,102,0.2)] bg-primary/10 normal-case tracking-[0.06em] text-primary"
                     >
                       {cert}
                     </Badge>
@@ -116,7 +116,7 @@ export default function TrustSignals() {
                 </div>
                 <Link
                   href="/partners"
-                  className="mt-6 inline-flex min-h-11 items-center text-sm font-medium text-dracula-purple transition hover:text-dracula-pink"
+                  className="mt-6 inline-flex min-h-11 items-center text-sm font-medium text-primary transition hover:text-primary"
                 >
                   View full partner index
                 </Link>
@@ -126,11 +126,11 @@ export default function TrustSignals() {
             {advantages.map((advantage) => (
               <BentoCell key={advantage.title} colClassName="col-span-full sm:col-span-full lg:col-span-3">
                 <div className="flex h-full flex-col p-6 sm:p-8">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(189,147,249,0.2)] bg-[#050208] text-white">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(15,107,102,0.2)] bg-secondary text-heading">
                     {advantage.icon}
                   </div>
-                  <h3 className="mt-6 text-lg font-semibold text-zinc-50 sm:text-xl">{advantage.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#c9b8e8]/90">{advantage.description}</p>
+                  <h3 className="mt-6 text-lg font-semibold text-heading sm:text-xl">{advantage.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{advantage.description}</p>
                 </div>
               </BentoCell>
             ))}
@@ -139,12 +139,12 @@ export default function TrustSignals() {
               <div className="grid gap-6 p-6 sm:grid-cols-2 sm:p-8">
                 <div>
                   <p className="section-kicker">Entity details</p>
-                  <p className="mt-3 text-sm text-[#c9b8e8]/80">Registration</p>
-                  <p className="mt-1 text-base font-medium text-zinc-50">{companyRegistrationDisplay}</p>
+                  <p className="mt-3 text-sm text-muted-foreground">Registration</p>
+                  <p className="mt-1 text-base font-medium text-heading">{companyRegistrationDisplay}</p>
                 </div>
                 <div>
-                  <p className="mt-8 text-sm text-[#c9b8e8]/80 sm:mt-3">Established</p>
-                  <p className="mt-1 text-base font-medium text-zinc-50">{companyEstablishedDisplay}</p>
+                  <p className="mt-8 text-sm text-muted-foreground sm:mt-3">Established</p>
+                  <p className="mt-1 text-base font-medium text-heading">{companyEstablishedDisplay}</p>
                 </div>
               </div>
             </BentoCell>

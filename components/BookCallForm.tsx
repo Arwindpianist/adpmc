@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { CalendarClock, Loader2 } from "lucide-react"
 
+import { DitherPanel } from "@/components/site/site-dither"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -117,11 +118,16 @@ export default function BookCallForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="surface-card theme-scrollbar space-y-6 rounded-[2rem] p-6 sm:p-8">
+    <DitherPanel
+      pattern="sunset"
+      className="surface-card theme-scrollbar rounded-[2rem] p-6 sm:p-8"
+      contentClassName="space-y-6"
+    >
+    <form onSubmit={handleSubmit} className="space-y-6">
       <div className="space-y-2">
         <p className="section-kicker">Schedule</p>
-        <h2 className="text-2xl font-semibold tracking-[-0.03em] text-zinc-50">{CALL_BOOKING_TITLE}</h2>
-        <p className="text-sm leading-relaxed text-[#c9b8e8]/90">
+        <h2 className="text-2xl font-semibold tracking-[-0.03em] text-heading">{CALL_BOOKING_TITLE}</h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">
           Pick a slot in {CALL_BOOKING_TIMEZONE_LABEL}, share your agenda, then complete secure payment (
           {CALL_BOOKING_AMOUNT_LABEL}) via Razorpay Curlec.
         </p>
@@ -129,7 +135,7 @@ export default function BookCallForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="space-y-2 text-sm">
-          <span className="text-[#c9b8e8]/80">Date</span>
+          <span className="text-muted-foreground">Date</span>
           <Input
             type="date"
             required
@@ -139,21 +145,21 @@ export default function BookCallForm() {
           />
         </label>
         <label className="space-y-2 text-sm sm:col-span-2">
-          <span className="text-[#c9b8e8]/80">Available times ({CALL_BOOKING_TIMEZONE_LABEL})</span>
-          <div className="theme-scrollbar max-h-48 overflow-y-auto rounded-2xl border border-[rgba(189,147,249,0.15)] bg-[#050208]/80 p-3">
+          <span className="text-muted-foreground">Available times ({CALL_BOOKING_TIMEZONE_LABEL})</span>
+          <div className="theme-scrollbar max-h-48 overflow-y-auto rounded-2xl border border-border bg-secondary/80 p-3">
             {slotsLoading ? (
-              <div className="flex items-center gap-2 text-sm text-[#c9b8e8]/70">
-                <Loader2 className="h-4 w-4 animate-spin text-dracula-purple" />
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Loader2 className="h-4 w-4 animate-spin text-primary" />
                 Loading slots...
               </div>
             ) : null}
 
             {!slotsLoading && slotsError ? (
-              <p className="text-sm text-red-300/90">{slotsError}</p>
+              <p className="text-sm text-red-700">{slotsError}</p>
             ) : null}
 
             {!slotsLoading && !slotsError && slots.length === 0 ? (
-              <p className="text-sm text-[#c9b8e8]/70">No open slots on this date. Try another day.</p>
+              <p className="text-sm text-muted-foreground">No open slots on this date. Try another day.</p>
             ) : null}
 
             {!slotsLoading && !slotsError && slots.length > 0 ? (
@@ -166,8 +172,8 @@ export default function BookCallForm() {
                     className={cn(
                       "rounded-xl border px-3 py-2.5 text-left text-sm transition",
                       selectedTime === slot.time
-                        ? "border-[rgba(189,147,249,0.45)] bg-[rgba(189,147,249,0.12)] text-zinc-50"
-                        : "border-[rgba(189,147,249,0.12)] text-[#c9b8e8]/90 hover:border-[rgba(189,147,249,0.35)]"
+                        ? "border-primary/35 bg-secondary text-heading"
+                        : "border-border text-muted-foreground hover:border-[rgba(15,107,102,0.28)]"
                     )}
                   >
                     {slot.label}
@@ -181,11 +187,11 @@ export default function BookCallForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="space-y-2 text-sm">
-          <span className="text-[#c9b8e8]/80">Name</span>
+          <span className="text-muted-foreground">Name</span>
           <Input required value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" />
         </label>
         <label className="space-y-2 text-sm">
-          <span className="text-[#c9b8e8]/80">Email</span>
+          <span className="text-muted-foreground">Email</span>
           <Input
             required
             type="email"
@@ -195,7 +201,7 @@ export default function BookCallForm() {
           />
         </label>
         <label className="space-y-2 text-sm sm:col-span-2">
-          <span className="text-[#c9b8e8]/80">Phone (WhatsApp preferred)</span>
+          <span className="text-muted-foreground">Phone (WhatsApp preferred)</span>
           <Input
             required
             type="tel"
@@ -205,7 +211,7 @@ export default function BookCallForm() {
           />
         </label>
         <label className="space-y-2 text-sm sm:col-span-2">
-          <span className="text-[#c9b8e8]/80">Agenda</span>
+          <span className="text-muted-foreground">Agenda</span>
           <Textarea
             required
             value={agenda}
@@ -215,7 +221,7 @@ export default function BookCallForm() {
         </label>
       </div>
 
-      {formError ? <p className="text-sm text-red-300/90">{formError}</p> : null}
+      {formError ? <p className="text-sm text-red-700">{formError}</p> : null}
 
       <Button type="submit" size="lg" className="w-full justify-center gap-2" disabled={submitting || slotsLoading}>
         {submitting ? (
@@ -231,5 +237,6 @@ export default function BookCallForm() {
         )}
       </Button>
     </form>
+    </DitherPanel>
   )
 }

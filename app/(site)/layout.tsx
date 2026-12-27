@@ -2,19 +2,23 @@ import type { ReactNode } from "react"
 
 import Footer from "@/components/Footer"
 import Header from "@/components/Header"
+import { SiteDither } from "@/components/site/site-dither"
 import SmoothScrollProvider from "@/components/SmoothScrollProvider"
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <SmoothScrollProvider>
       <div className="site-shell">
+        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
+          <SiteDither pattern="clouds" intensity={0.22} dotSize={2} speed={0.4} fps={18} />
+        </div>
         <div
           aria-hidden
-          className="pointer-events-none fixed inset-0 -z-10 opacity-45 [background-image:linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] [background-size:200px_200px]"
+          className="site-grid-overlay pointer-events-none fixed inset-0 -z-10 opacity-35"
         />
         <div
           aria-hidden
-          className="pointer-events-none fixed inset-0 -z-10 opacity-[0.035] [background-image:radial-gradient(circle_at_center,white_1px,transparent_1px)] [background-size:22px_22px] mix-blend-screen"
+          className="site-dot-overlay pointer-events-none fixed inset-0 -z-10 opacity-[0.12]"
         />
         <Header />
         <main className="min-w-0 overflow-x-hidden pb-6">{children}</main>

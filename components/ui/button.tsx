@@ -10,15 +10,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "min-h-11 border border-[rgba(189,147,249,0.2)] bg-dracula-purple text-primary-foreground shadow-[0_20px_60px_rgba(189,147,249,0.35)] hover:bg-[#d4b5ff] hover:shadow-[0_24px_72px_rgba(189,147,249,0.45)]",
+          "min-h-11 border border-primary/20 bg-primary text-primary-foreground shadow-[0_10px_24px_rgba(15,107,102,0.22)] hover:bg-primary-hover",
         destructive:
-          "min-h-11 bg-destructive text-destructive-foreground shadow-[0_16px_40px_rgba(128,24,24,0.32)] hover:bg-destructive/90",
+          "min-h-11 bg-destructive text-destructive-foreground shadow-[0_16px_40px_rgba(128,24,24,0.18)] hover:bg-destructive/90",
         outline:
-          "min-h-11 border border-[rgba(189,147,249,0.15)] bg-[#0a0a0a] text-zinc-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-xl transition-[border-color] duration-150 hover:border-[rgba(189,147,249,0.45)] hover:bg-[#0f0f0f]",
+          "min-h-11 border border-border bg-card text-heading shadow-sm transition-[border-color] duration-150 hover:border-primary/40 hover:bg-secondary",
         secondary:
-          "min-h-11 border border-[rgba(189,147,249,0.15)] bg-[#0a0a0a] text-[#e9ddff] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-xl transition-[border-color] duration-150 hover:border-[rgba(189,147,249,0.4)] hover:bg-[#0f0f0f]",
-        ghost: "min-h-11 text-foreground hover:bg-dracula-purple/10 hover:text-dracula-purple",
-        link: "min-h-11 text-dracula-purple underline-offset-4 hover:text-dracula-pink hover:underline",
+          "min-h-11 border border-border bg-secondary text-heading shadow-sm transition-[border-color] duration-150 hover:border-primary/35 hover:bg-secondary-hover",
+        ghost: "min-h-11 text-foreground hover:bg-primary/10 hover:text-primary",
+        link: "min-h-11 text-primary underline-offset-4 hover:text-primary-hover hover:underline",
       },
       size: {
         default: "h-11 min-h-11 px-5",

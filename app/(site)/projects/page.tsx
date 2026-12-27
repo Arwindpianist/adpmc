@@ -1,5 +1,4 @@
 import FeaturedCaseStudiesJsonLd from "@/components/FeaturedCaseStudiesJsonLd"
-import ProjectsDynamicContent from "@/app/projects/ProjectsDynamicContent"
 import ProjectsStaticContent from "@/app/projects/ProjectsStaticContent"
 
 export default function ProjectsPage() {
@@ -7,7 +6,6 @@ export default function ProjectsPage() {
     <>
       <FeaturedCaseStudiesJsonLd />
       <ProjectsStaticContent />
-      <ProjectsDynamicContent />
     </>
   )
 }

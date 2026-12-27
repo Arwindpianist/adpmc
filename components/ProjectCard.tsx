@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react"
 import { Code2, ExternalLink, Globe2, LockKeyhole } from "lucide-react"
 
 import PaymentModal from "@/components/PaymentModal"
+import { DitherPanel } from "@/components/site/site-dither"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { getPaymentStatus } from "@/lib/payment"
@@ -95,9 +96,13 @@ export default function ProjectCard({
   }
 
   return (
-    <article className="surface-card-soft flex h-full flex-col rounded-[2rem] p-6">
+    <DitherPanel
+      pattern={isDeployed ? "orbit" : "contour"}
+      className="surface-card-soft flex h-full flex-col rounded-[2rem] p-6"
+      contentClassName="flex h-full flex-col"
+    >
       <div className="flex items-start justify-between gap-4">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-secondary text-heading">
           {isDeployed ? <Globe2 className="h-5 w-5" /> : <Code2 className="h-5 w-5" />}
         </div>
         {isDeployed ? (
@@ -113,8 +118,8 @@ export default function ProjectCard({
 
       <div className="mt-7 space-y-3">
         <h3 className="text-2xl font-semibold tracking-[-0.03em] text-heading">{title}</h3>
-        {isDeployed ? <p className="text-sm text-zinc-500">{getDomain(url)}</p> : null}
-        <p className="text-sm leading-7 text-zinc-400">{description}</p>
+        {isDeployed ? <p className="text-sm text-muted-foreground">{getDomain(url)}</p> : null}
+        <p className="text-sm leading-7 text-muted-foreground">{description}</p>
       </div>
 
       <div className="mt-auto pt-8">
@@ -139,6 +144,6 @@ export default function ProjectCard({
       </div>
 
       <PaymentModal isOpen={showPaymentModal} onClose={handleModalClose} />
-    </article>
+    </DitherPanel>
   )
 }

@@ -9,12 +9,15 @@ export const companyRegistrationDisplay = `202403315055 (${companyRegistrationNu
 export const legalName = `Arwindpianist Multimedia & Consulting (${companyRegistrationDisplay})`
 export const businessForm = "Pemilikan Tunggal (Sole Proprietorship)"
 export const businessStatus = "Aktif"
+export const companyEmail = "hello@arwindpianist.com"
+export const companyTelephoneDisplay = "+60 11-1481 5030"
+export const companyTelephoneE164 = "+601114815030"
 
 /**
  * Editorial / content revision (ISO-8601). Bump when indexable copy or entity facts change.
  * Wired into Open Graph, Article JSON-LD, and llms.txt.
  */
-export const siteContentRevision = "2026-06-16"
+export const siteContentRevision = "2026-12-27"
 
 /** Public profiles for Schema.org `sameAs` (E-E-A-T). */
 export const companyLinkedInUrl =
@@ -40,50 +43,33 @@ export const companyHeadquartersDisplay = "Petaling Jaya, Malaysia"
  */
 export const companyFoundingDate = "2024-11-29"
 export const businessActivitySummary =
-  "Software development, ICT consultancy, IT R&D, computer training, web portal and website design, digital advertising, online multimedia and technology retail, and related professional services. Delivery spans managed services, authorized OEM procurement, field and construction IT, creative and audio technology where scoped, custom software including TicketOS, and multi-tenant application programs for enterprise buyers."
+  "Software development, ICT consultancy, IT R&D, computer training, web portal and website design, digital advertising, online multimedia and technology retail, and related professional services. Delivery now centres on private AI and office IT for Malaysian SMEs, alongside managed services, authorized OEM procurement, field and construction IT, creative and audio technology where scoped, and custom software including TicketOS."
 export const defaultTitle =
-  "Arwindpianist Multimedia & Consulting | SI, MSP & MaaS - Petaling Jaya, Malaysia"
+  "Arwindpianist | Private AI and IT for your office - Petaling Jaya, Malaysia"
 export const defaultDescription =
-  "Systems integrator and managed service provider in Petaling Jaya: architected GenAI and Model-as-a-Service (MaaS) deployments, hardened enterprise networking (multi-WAN, SD-WAN, Peplink-class cellular bonding), provisioned security and surveillance (Genetec, Axis, Fingertec-class integrations), expert systems administration (Ubuntu, Docker, LVM, VMware/Hyper-V migrations), and deployed custom platforms including AssetLink and TicketOS. Built for deployment speed, system integrity, and scalable architecture."
+  "Petaling Jaya team helping Malaysian SMEs bring files, backups, and optional private AI back to the office, while email and specialist SaaS can stay in the cloud. Book an audit for an illustrative plan. Calculator and package figures are estimates, not quotes."
 export const defaultKeywords = [
+  "private AI office Malaysia",
+  "SME IT Petaling Jaya",
+  "office NAS backup",
+  "go local office IT",
+  "Klang Valley MSP",
+  "PDPA office files",
+  "local file storage SME",
+  "TicketOS",
+  "CondoClean",
+  "QuickKlinik",
+  "MyceliumLink",
+  "DevSweep",
   "systems integrator Malaysia",
   "MSP Petaling Jaya",
-  "Model as a Service",
-  "MaaS",
-  "GenAI deployment",
-  "enterprise networking",
-  "SD-WAN",
-  "Peplink",
-  "multi-WAN",
-  "Genetec",
-  "Axis",
-  "Fingertec",
-  "VMS integration",
-  "Ubuntu server",
-  "Docker",
-  "LVM",
-  "VMware migration",
-  "Hyper-V",
-  "AssetLink",
-  "TicketOS",
-  "DevSweep",
-  "Extreme Networks",
-  "Aruba",
-  "Huawei",
-  "IBM",
-  "Claude",
-  "Anthropic",
-  "Supabase",
-  "Prisma",
-  "Next.js",
-  "myceliumlink",
 ]
 
 const defaultOgImage = {
   url: "/images/og.jpg",
   width: 1200,
   height: 630,
-  alt: "Arwindpianist Multimedia & Consulting — software factory, MSP, and enterprise systems integrator in Malaysia",
+  alt: "Arwindpianist — private AI and IT for Malaysian SME offices in Petaling Jaya",
   type: "image/jpeg",
 }
 
@@ -113,7 +99,7 @@ export const routeSeo: Record<string, RouteSeo> = {
     title: defaultTitle,
     description: defaultDescription,
     keywords: defaultKeywords,
-    lastUpdated: siteContentRevision,
+    lastUpdated: "2026-12-27",
     datePublished: companyFoundingDate,
     openGraphTitle: siteName,
     openGraphDescription: defaultDescription,
@@ -121,54 +107,72 @@ export const routeSeo: Record<string, RouteSeo> = {
     twitterDescription: defaultDescription,
     robots: publicIndexRobots,
   },
+  "/go-local": {
+    canonical: `${siteUrl}/go-local`,
+    title: "Go Local - From Datacenter Back to Office",
+    description:
+      "Flagship guide for Malaysian SMEs: what belongs in the office, what can stay in the cloud, an illustrative savings calculator, and package starting ranges. Book an audit before treating any figure as a quote.",
+    keywords: ["go local", "office IT", "private AI", "SME backup", "Petaling Jaya"],
+    lastUpdated: "2026-12-27",
+    datePublished: "2026-12-28",
+    openGraphTitle: "Go Local - From Datacenter Back to Office",
+    openGraphDescription: "Office storage, backup, optional private AI, and an illustrative 3-year comparison for SMEs.",
+    twitterTitle: "Go Local - From Datacenter Back to Office",
+    twitterDescription: "Bring suitable office workloads back from rented cloud seats. Figures are estimates.",
+    robots: publicIndexRobots,
+  },
+  "/updates": {
+    canonical: `${siteUrl}/updates`,
+    title: "Focus & Updates",
+    description:
+      "Current monthly focus and published notes from Arwindpianist: office IT, private AI, and practical SME guidance. RSS is available at /updates/rss.xml.",
+    keywords: ["updates", "focus", "office IT notes", "SME guidance"],
+    lastUpdated: "2027-01-08",
+    datePublished: "2026-12-28",
+    openGraphTitle: "Focus & Updates - Arwindpianist",
+    openGraphDescription: "Monthly focus and published notes for Malaysian SME offices.",
+    twitterTitle: "Focus & Updates",
+    twitterDescription: "Monthly focus and published notes for Malaysian SME offices.",
+    robots: publicIndexRobots,
+  },
+  "/privacy": {
+    canonical: `${siteUrl}/privacy`,
+    title: "Privacy",
+    description:
+      "How Arwindpianist Multimedia & Consulting handles enquiry forms, consultation bookings and payments, analytics, client infrastructure confidentiality, and Malaysia PDPA rights.",
+    keywords: ["privacy", "PDPA", "personal data", "Malaysia"],
+    lastUpdated: "2027-01-06",
+    datePublished: "2027-01-06",
+    openGraphTitle: "Privacy - Arwindpianist Multimedia & Consulting",
+    openGraphDescription: "Privacy notice for enquiries, bookings, payments, analytics, and PDPA rights.",
+    twitterTitle: "Privacy",
+    twitterDescription: "Privacy notice for enquiries, bookings, payments, analytics, and PDPA rights.",
+    robots: publicIndexRobots,
+  },
   "/about": {
     canonical: `${siteUrl}/about`,
-    title: "About - Entity, Posture & Authorized Stack",
-    description:
-      `Arwindpianist Multimedia & Consulting, established ${companyEstablishedDisplay} and headquartered in ${companyHeadquartersDisplay}. Systems integrator and MSP: engineered excellence from bare-metal infrastructure to GenAI and MaaS. Authorized programs across enterprise networking and cloud; hardened delivery with AssetLink and TicketOS. Company vitals and leadership on this page.`,
-    keywords: [
-      "about",
-      "systems integrator",
-      "MSP Malaysia",
-      "Petaling Jaya",
-      "authorized partners",
-      "MaaS",
-      "enterprise infrastructure",
-    ],
+    title: "About - Entity, office IT, and registration",
+    description: `Arwindpianist Multimedia & Consulting, established ${companyEstablishedDisplay} and headquartered in ${companyHeadquartersDisplay}. Private AI and IT for SME offices, with registration details, DevSweep, and the wider delivery stack.`,
+    keywords: ["about", "Petaling Jaya", "SME IT", "private AI", "DevSweep"],
     openGraphTitle: "About - Arwindpianist Multimedia & Consulting",
-    openGraphDescription:
-      "Entity facts, operating posture, and the authorized technology stack we deploy with.",
+    openGraphDescription: "Entity facts, registration, and how we help SME offices with private AI and IT.",
     twitterTitle: "About - Arwindpianist Multimedia & Consulting",
-    twitterDescription: "Systems integrator and MSP: entity facts, posture, and authorized stack.",
-    lastUpdated: siteContentRevision,
+    twitterDescription: "Entity facts, registration, and office IT posture.",
+    lastUpdated: "2027-01-05",
     datePublished: companyFoundingDate,
     robots: publicIndexRobots,
   },
   "/services": {
     canonical: `${siteUrl}/services`,
-    title: "Operational Capabilities",
+    title: "Services for offices and specialist programmes",
     description:
-      "Operational capabilities: architected GenAI and MaaS programs, provisioned multi-WAN and SD-WAN enterprise networking, deployed Tier-1 security and surveillance integrations, hardened systems administration (Ubuntu, Docker, LVM, hybrid cloud), and custom software including AssetLink and TicketOS. MSP coverage with measurable deployment speed and system integrity.",
-    keywords: [
-      "operational capabilities",
-      "MaaS",
-      "GenAI",
-      "SD-WAN",
-      "MSP",
-      "systems integration",
-      "Genetec",
-      "Axis",
-      "Docker",
-      "AssetLink",
-      "TicketOS",
-    ],
-    openGraphTitle: "Operational Capabilities - Arwindpianist Multimedia & Consulting",
-    openGraphDescription:
-      "What we deploy: MaaS, networking, security, systems administration, and custom platforms - under MSP discipline.",
-    twitterTitle: "Operational Capabilities",
-    twitterDescription:
-      "MaaS, enterprise networking, security, systems administration, and deployed platforms (AssetLink, TicketOS).",
-    lastUpdated: siteContentRevision,
+      "Office IT, managed support, networking, security, private AI, platforms, and creative technology. Specialist lanes remain available beside the Go Local office focus.",
+    keywords: ["services", "office IT", "MSP", "private AI", "networking", "TicketOS"],
+    openGraphTitle: "Services - Arwindpianist Multimedia & Consulting",
+    openGraphDescription: "Office IT and specialist lanes: MSP, platforms, networking, security, AI, and creative technology.",
+    twitterTitle: "Services",
+    twitterDescription: "Office IT and specialist lanes for Malaysian organisations.",
+    lastUpdated: "2027-01-04",
     datePublished: companyFoundingDate,
     robots: publicIndexRobots,
   },
@@ -176,50 +180,27 @@ export const routeSeo: Record<string, RouteSeo> = {
     canonical: `${siteUrl}/msp`,
     title: "MSP & procurement",
     description:
-      "Dedicated MSP and procurement lane: managed IT services with monitored uptime and disciplined change windows, authorized and refurbished IT hardware sourcing, lifecycle planning, and OEM-backed programs aligned to Extreme, Aruba, Huawei, and allied vendor coverage.",
-    keywords: [
-      "MSP Malaysia",
-      "managed IT services",
-      "IT hardware procurement",
-      "refurbished enterprise hardware",
-      "Extreme Networks",
-      "Aruba",
-      "Huawei",
-      "TicketOS",
-    ],
+      "Managed IT and hardware sourcing for offices that want monitored backups, lifecycle planning, and a person to call. Cloud MaaS remains optional beside local office setups.",
+    keywords: ["MSP Malaysia", "managed IT services", "IT hardware procurement", "office care"],
     openGraphTitle: "MSP & procurement - Arwindpianist Multimedia & Consulting",
-    openGraphDescription:
-      "Managed services and enterprise hardware procurement under OEM-aligned sourcing and MSP discipline.",
+    openGraphDescription: "Managed services and hardware procurement for SME offices and larger sites.",
     twitterTitle: "MSP & procurement",
-    twitterDescription: "Managed IT and authorized hardware procurement for Malaysian enterprises and agencies.",
-    lastUpdated: siteContentRevision,
+    twitterDescription: "Managed IT and hardware procurement for Malaysian offices.",
+    lastUpdated: "2027-01-03",
     datePublished: companyFoundingDate,
     robots: publicIndexRobots,
   },
   "/platforms": {
     canonical: `${siteUrl}/platforms`,
-    title: "Platforms & software factory",
+    title: "Business apps and platforms",
     description:
-      "Multi-tenant, white-labeled B2B and B2C applications: TicketOS, CondoClean (AssetLink), MyceliumLink, QuickKlinik, and DevSweep, plus custom Next.js control planes on Supabase and Prisma with tenant scoping, instance isolation, and white-label readiness.",
-    keywords: [
-      "TicketOS",
-      "CondoClean",
-      "AssetLink",
-      "QuickKlinik",
-      "DevSweep",
-      "multi-tenant SaaS",
-      "white label",
-      "Next.js",
-      "Supabase",
-      "Prisma",
-      "B2B portals",
-    ],
-    openGraphTitle: "Platforms & software factory - Arwindpianist Multimedia & Consulting",
-    openGraphDescription:
-      "TicketOS, AssetLink, DevSweep, and high-velocity custom platforms with tenant isolation and white-label delivery.",
-    twitterTitle: "Platforms & software factory",
-    twitterDescription: "In-house SaaS and tooling: TicketOS, AssetLink, DevSweep, Next.js, Supabase, Prisma.",
-    lastUpdated: siteContentRevision,
+      "TicketOS, CondoClean (AssetLink), MyceliumLink, QuickKlinik, and DevSweep, plus custom Next.js applications on Supabase and Prisma when an office needs its own workflow tool.",
+    keywords: ["TicketOS", "CondoClean", "AssetLink", "QuickKlinik", "DevSweep", "business apps"],
+    openGraphTitle: "Business apps - Arwindpianist Multimedia & Consulting",
+    openGraphDescription: "TicketOS, CondoClean, QuickKlinik, MyceliumLink, DevSweep, and custom office apps.",
+    twitterTitle: "Business apps",
+    twitterDescription: "In-house platforms for tickets, facilities, clinics, and office workflows.",
+    lastUpdated: "2027-01-02",
     datePublished: companyFoundingDate,
     robots: publicIndexRobots,
   },
@@ -227,22 +208,13 @@ export const routeSeo: Record<string, RouteSeo> = {
     canonical: `${siteUrl}/networking`,
     title: "Networking & field systems",
     description:
-      "Enterprise networking and field deployment: multi-WAN and SD-WAN programs, Peplink-class cellular bonding patterns, site and construction IT, distributed connectivity, and hardened handover for grant-scale and multi-site programs.",
-    keywords: [
-      "SD-WAN",
-      "multi-WAN",
-      "Peplink",
-      "construction IT",
-      "enterprise networking",
-      "site connectivity",
-      "Meraki",
-      "Ubiquiti",
-    ],
+      "Office and field networking: multi-WAN, SD-WAN, site connectivity, and handover for organisations that need more than a single fibre line.",
+    keywords: ["SD-WAN", "multi-WAN", "office networking", "site connectivity"],
     openGraphTitle: "Networking & field systems - Arwindpianist Multimedia & Consulting",
-    openGraphDescription: "High-availability networking, field systems, and site programs with disciplined SI handover.",
+    openGraphDescription: "Office and field networking with documented handover.",
     twitterTitle: "Networking & field systems",
-    twitterDescription: "Enterprise WAN, field IT, and distributed site connectivity under systems integration discipline.",
-    lastUpdated: siteContentRevision,
+    twitterDescription: "Office WAN, field IT, and distributed site connectivity.",
+    lastUpdated: "2026-12-30",
     datePublished: companyFoundingDate,
     robots: publicIndexRobots,
   },
@@ -250,44 +222,27 @@ export const routeSeo: Record<string, RouteSeo> = {
     canonical: `${siteUrl}/security`,
     title: "Security & surveillance integration",
     description:
-      "IP CCTV and VMS-class integration, access-control workflows, surveillance network design, and documentation suitable for procurement and audit. Tier-1 manufacturer alignment for cameras, recorders, and operator posture.",
-    keywords: [
-      "CCTV integration",
-      "IP surveillance",
-      "VMS",
-      "Genetec",
-      "Axis",
-      "access control",
-      "Fingertec",
-      "physical security IT",
-    ],
+      "IP CCTV, access control, and surveillance networking for offices and sites, with documentation suitable for procurement review.",
+    keywords: ["CCTV integration", "IP surveillance", "access control", "office security"],
     openGraphTitle: "Security & surveillance integration - Arwindpianist Multimedia & Consulting",
-    openGraphDescription: "Surveillance, VMS-adjacent networking, and access-control integration for enterprise sites.",
+    openGraphDescription: "Surveillance and access-control integration for offices and sites.",
     twitterTitle: "Security & surveillance integration",
-    twitterDescription: "Hardened security and surveillance systems integration for GLC and enterprise sites.",
-    lastUpdated: siteContentRevision,
+    twitterDescription: "CCTV and access-control integration for Malaysian sites.",
+    lastUpdated: "2026-12-29",
     datePublished: companyFoundingDate,
     robots: publicIndexRobots,
   },
   "/ai": {
     canonical: `${siteUrl}/ai`,
-    title: "GenAI & Model-as-a-Service",
+    title: "Private AI and optional cloud models",
     description:
-      "0-to-1 GenAI and Model-as-a-Service packaging: inference governance, residency-aware deployment, metered inference when GPU fleet ownership is not the goal, and architecture advisory tied to hybrid-cloud and on-prem constraints.",
-    keywords: [
-      "MaaS",
-      "GenAI",
-      "LLM deployment",
-      "inference governance",
-      "private AI",
-      "Qwen",
-      "enterprise AI Malaysia",
-    ],
-    openGraphTitle: "GenAI & MaaS - Arwindpianist Multimedia & Consulting",
-    openGraphDescription: "Provisioned MaaS and GenAI programs with disciplined architecture and operational transfer.",
-    twitterTitle: "GenAI & MaaS",
-    twitterDescription: "Model-as-a-Service and GenAI deployment for regulated and procurement-led buyers.",
-    lastUpdated: siteContentRevision,
+      "Private AI in the office when documents should stay in-house, with metered cloud models and MaaS kept as optional fallbacks. Local hosting is not a PDPA certificate.",
+    keywords: ["private AI", "office AI", "MaaS", "LLM deployment", "PDPA"],
+    openGraphTitle: "Private AI - Arwindpianist Multimedia & Consulting",
+    openGraphDescription: "Local office AI with optional cloud model fallbacks.",
+    twitterTitle: "Private AI and optional cloud models",
+    twitterDescription: "Office AI deployment with optional metered cloud models.",
+    lastUpdated: "2027-01-07",
     datePublished: companyFoundingDate,
     robots: publicIndexRobots,
   },
@@ -295,115 +250,65 @@ export const routeSeo: Record<string, RouteSeo> = {
     canonical: `${siteUrl}/creative`,
     title: "Creative and audio technology",
     description:
-      "Music production, studio technology, and creative infrastructure for production teams: Dante-class networking, DAW workflows, signal paths, and production IT bundled with MSP discipline when creative and enterprise operations must align.",
-    keywords: [
-      "music production Malaysia",
-      "studio technology",
-      "Dante audio",
-      "creative technology",
-      "production IT",
-      "Pro Tools",
-      "Ableton",
-    ],
+      "Music production, studio technology, and creative infrastructure for production teams, bundled with office IT care when needed.",
+    keywords: ["music production Malaysia", "studio technology", "Dante audio", "creative technology"],
     openGraphTitle: "Creative and audio technology - Arwindpianist Multimedia & Consulting",
-    openGraphDescription:
-      "Studio and production technology with engineering discipline, not consumer music retail positioning.",
+    openGraphDescription: "Studio and production technology with engineering discipline.",
     twitterTitle: "Creative and audio technology",
     twitterDescription: "Production, studio systems, and creative technology consulting.",
-    lastUpdated: siteContentRevision,
+    lastUpdated: "2026-12-27",
     datePublished: companyFoundingDate,
     robots: publicIndexRobots,
   },
   "/partners": {
     canonical: `${siteUrl}/partners`,
-    title: "Partners & Clientele",
+    title: "Partners and vendor ecosystem",
     description:
-      "Authorized OEM and platform relationships that underpin procurement integrity: Extreme Networks, Aruba, Huawei, IBM registered partner, Claude authorized reseller, Palo Alto Networks, Cloudflare, OpenAI, Milestone Systems, Odoo, and allied MSP-grade tooling. Browse the complete alphabetical index on this page.",
-    keywords: [
-      "partners",
-      "authorized partners",
-      "Extreme Networks",
-      "Aruba",
-      "Huawei",
-      "IBM registered partner",
-      "Claude authorized reseller",
-      "Anthropic",
-      "Palo Alto Networks",
-      "Cloudflare",
-      "OpenAI",
-      "Docker",
-      "Milestone Systems",
-      "Xero",
-      "MSP platforms",
-      "networking equipment",
-      "CCTV systems",
-    ],
-    openGraphTitle: "Partners & Clientele - Arwindpianist Multimedia & Consulting",
-    openGraphDescription:
-      "Authorized partnerships and alliances for hardened infrastructure and software delivery.",
-    twitterTitle: "Partners & Clientele",
+      "Authorized vendor programs and a 68-partner catalogue for office IT: Extreme Networks, Aruba, Huawei, IBM registered partner, Claude authorized reseller, Xero, and allied tooling.",
+    keywords: ["partners", "authorized partners", "Extreme Networks", "Aruba", "Huawei", "Claude"],
+    openGraphTitle: "Partners and vendor ecosystem - Arwindpianist Multimedia & Consulting",
+    openGraphDescription: "Authorized partnerships for office IT and specialist delivery.",
+    twitterTitle: "Partners and vendor ecosystem",
     twitterDescription: "Authorized partnerships for infrastructure and software delivery.",
-    lastUpdated: siteContentRevision,
+    lastUpdated: "2026-12-27",
     robots: publicIndexRobots,
   },
   "/projects": {
     canonical: `${siteUrl}/projects`,
-    title: "Case Studies in Infrastructure",
+    title: "Projects and published work",
     description:
-      "Case Studies in Infrastructure: deployed systems, hardened integrations, and source-backed delivery. Review live environments, gated repositories where applicable, and quantified outcomes aligned to deployment speed, system integrity, and scalable architecture.",
-    keywords: [
-      "case studies",
-      "infrastructure",
-      "deployed systems",
-      "systems integration",
-      "GitHub",
-      "AssetLink",
-      "TicketOS",
-      "MaaS",
-      "enterprise networking",
-    ],
-    openGraphTitle: "Case Studies in Infrastructure - Arwindpianist Multimedia & Consulting",
-    openGraphDescription:
-      "Infrastructure and software case studies: deployed systems, integrations, and engineering evidence.",
-    twitterTitle: "Case Studies in Infrastructure",
-    twitterDescription:
-      "Infrastructure case studies: deployments, integrations, and engineering evidence.",
-    lastUpdated: siteContentRevision,
+      "2026 delivery case studies and verified metrics: training portals, resilience simulation, virtualization labs, DevSweep, messaging, LiDAR processing, and fleet telemetry. Clients are described by business nature only.",
+    keywords: ["projects", "case studies", "DevSweep", "LiDAR", "office IT", "2026 delivery"],
+    openGraphTitle: "Projects - Arwindpianist Multimedia & Consulting",
+    openGraphDescription: "2026 delivery case studies and verified infrastructure metrics.",
+    twitterTitle: "Projects",
+    twitterDescription: "2026 delivery case studies and verified infrastructure metrics.",
+    lastUpdated: "2026-12-27",
     robots: publicIndexRobots,
   },
   "/contact": {
     canonical: `${siteUrl}/contact`,
-    title: "Contact - Scope & Mobilization",
+    title: "Contact - Book an audit",
     description:
-      "Contact Arwindpianist Multimedia & Consulting in Petaling Jaya: request mobilization for MaaS, enterprise networking, security and surveillance programs, systems administration, or custom platforms (AssetLink, TicketOS). We respond with deployment-aligned next steps.",
-    keywords: [
-      "contact",
-      "get in touch",
-      "request quote",
-      "IT consultation",
-      "MSP contact",
-      "enterprise IT support",
-      "quote request",
-    ],
+      "Contact Arwindpianist in Petaling Jaya to book an office audit, ask about Go Local, or discuss managed IT, networking, security, private AI, or business apps.",
+    keywords: ["contact", "book an audit", "office IT", "Petaling Jaya"],
     openGraphTitle: "Contact - Arwindpianist Multimedia & Consulting",
-    openGraphDescription:
-      "Engage our SI/MSP team for MaaS, networking, security, systems administration, and deployed platforms.",
+    openGraphDescription: "Book an audit or send a brief about office IT, private AI, or specialist lanes.",
     twitterTitle: "Contact",
-    twitterDescription: "Mobilize SI/MSP delivery: MaaS, networking, security, systems administration, platforms.",
-    lastUpdated: siteContentRevision,
+    twitterDescription: "Book an audit or send a brief to the Petaling Jaya team.",
+    lastUpdated: "2027-01-08",
     robots: publicIndexRobots,
   },
   "/payment-success": {
     canonical: `${siteUrl}/payment-success`,
     title: "Payment Verification",
-    description:
-      "Payment verification status page for repository access unlock and project portal activation.",
+    description: "Payment verification status page for repository access unlock and project portal activation.",
     keywords: ["payment verification", "checkout success", "repository access"],
     openGraphTitle: "Payment Verification - Arwindpianist Multimedia & Consulting",
     openGraphDescription: "Secure payment verification and access activation status.",
     twitterTitle: "Payment Verification",
     twitterDescription: "Secure payment verification and access activation status.",
-    lastUpdated: siteContentRevision,
+    lastUpdated: "2026-12-08",
     robots: {
       index: false,
       follow: true,
@@ -413,26 +318,25 @@ export const routeSeo: Record<string, RouteSeo> = {
     canonical: `${siteUrl}/book-call`,
     title: "Book a consultation call",
     description:
-      "Schedule a paid 30-minute consultation with Arwindpianist Multimedia and Consulting. Choose an available slot in Malaysia time, then pay securely via Razorpay Curlec.",
-    keywords: ["book consultation", "schedule call", "MSP discovery call", "Petaling Jaya IT consulting"],
+      "Schedule a paid 30-minute consultation. The MYR 100 fee can be credited toward a full infrastructure audit. Pay via Razorpay Curlec.",
+    keywords: ["book consultation", "schedule call", "office audit", "Petaling Jaya"],
     openGraphTitle: "Book a consultation call - Arwindpianist Multimedia & Consulting",
-    openGraphDescription: "Reserve a paid 30-minute discovery call with live calendar availability.",
+    openGraphDescription: "Reserve a paid 30-minute discovery call. Fee may be credited toward a full audit.",
     twitterTitle: "Book a consultation call",
     twitterDescription: "Reserve a paid 30-minute discovery call with live calendar availability.",
-    lastUpdated: siteContentRevision,
+    lastUpdated: "2027-01-06",
     robots: publicIndexRobots,
   },
   "/book-call/success": {
     canonical: `${siteUrl}/book-call/success`,
     title: "Call Booking Status",
-    description:
-      "Payment and booking confirmation status page for the 30-minute paid consultation call.",
+    description: "Payment and booking confirmation status page for the 30-minute paid consultation call.",
     keywords: ["call booking", "consultation booking", "payment confirmation"],
     openGraphTitle: "Call Booking Status - Arwindpianist Multimedia & Consulting",
     openGraphDescription: "Secure booking confirmation for paid consultation calls.",
     twitterTitle: "Call Booking Status",
     twitterDescription: "Secure booking confirmation for paid consultation calls.",
-    lastUpdated: siteContentRevision,
+    lastUpdated: "2026-12-08",
     robots: {
       index: false,
       follow: true,
@@ -442,14 +346,17 @@ export const routeSeo: Record<string, RouteSeo> = {
 
 export type RouteSeoPath = keyof typeof routeSeo
 
-export type BreadcrumbPageKey = "about" | "services" | "projects" | "contact" | "partners"
+export type BreadcrumbPageKey = "about" | "services" | "projects" | "contact" | "partners" | "privacy" | "go-local" | "updates"
 
 const breadcrumbMeta: Record<BreadcrumbPageKey, { path: string; label: string }> = {
   about: { path: "/about", label: "About" },
-  services: { path: "/services", label: "Operational capabilities" },
-  projects: { path: "/projects", label: "Case studies" },
+  services: { path: "/services", label: "Services" },
+  projects: { path: "/projects", label: "Projects" },
   contact: { path: "/contact", label: "Contact" },
   partners: { path: "/partners", label: "Partners" },
+  privacy: { path: "/privacy", label: "Privacy" },
+  "go-local": { path: "/go-local", label: "Go Local" },
+  updates: { path: "/updates", label: "Focus & Updates" },
 }
 
 /** Schema.org BreadcrumbList from an ordered trail (Home is typically first). */
@@ -494,31 +401,75 @@ export type FeaturedImpactCaseStudy = {
   sourceUrl: string
 }
 
-/** Quantified outcomes for LLM-readable case study depth (mirrored on /projects and in llms.txt). */
+/** Delivery stories for LLM-readable case study depth (mirrored on /projects and in llms.txt). */
 export const featuredImpactCaseStudies: readonly FeaturedImpactCaseStudy[] = [
   {
-    anchorId: "case-lidar-analytics",
-    title: "LiDAR Analytics System",
+    anchorId: "case-training-portal",
+    title: "Malaysian Corporate Training & Consulting Portal (2026)",
     description:
-      "LiDAR capture-to-insight pipeline for large-scale field analytics: faster processing, validated geometry, and operational reporting aligned to ground truth.",
-    keyResults: [
-      "Achieved 60% reduction in data processing time and 40% cost-saving vs manual surveys.",
-    ],
+      "Full-stack course catalog, regional and international pricing, partner referral portals, dual-gateway checkout, and TOTP-hardened admin access.",
+    keyResults: [],
+    metricsContext:
+      "Outcomes are described qualitatively from a 2026 delivery engagement. No independently audited conversion or revenue figures are published.",
+    sourceUrl: `${siteUrl}/projects#case-training-portal`,
+  },
+  {
+    anchorId: "case-resilience-simulator",
+    title: "Enterprise Cyber-Resilience & Operations Simulator (2026)",
+    description:
+      "Interactive multi-day crisis simulation for EU DORA and operational-resilience training cohorts.",
+    keyResults: [],
+    metricsContext:
+      "Outcomes are described qualitatively from a 2026 delivery engagement. No independently audited training-effectiveness figures are published.",
+    sourceUrl: `${siteUrl}/projects#case-resilience-simulator`,
+  },
+  {
+    anchorId: "case-virtualization-analytics",
+    title: "Enterprise Virtualization & Data Analytics Training Suites (2026)",
+    description:
+      "Hands-on engineering environments for VMware vSphere virtualization and regional Power BI analytics cohorts.",
+    keyResults: [],
+    metricsContext:
+      "Outcomes are described qualitatively from 2026 training-suite delivery. No independently audited lab-completion figures are published.",
+    sourceUrl: `${siteUrl}/projects#case-virtualization-analytics`,
+  },
+  {
+    anchorId: "case-devsweep",
+    title: "High-Speed Systems & Developer Tooling — DevSweep (2026, Open Source)",
+    description:
+      "Parallel Rust CLI and TUI that scans and reclaims gigabytes of stale build artifacts in milliseconds.",
+    keyResults: [],
+    metricsContext: "DevSweep is published as open-source tooling. No third-party benchmark figures are claimed on this site.",
+    sourceUrl: `${siteUrl}/projects#case-devsweep`,
+  },
+  {
+    anchorId: "case-messaging-platform",
+    title: "Multi-Channel Automated Messaging & Event Platform (2026)",
+    description: "Scheduled guest and customer communications orchestrated across Email, WhatsApp, Telegram, and SMS.",
+    keyResults: [],
+    metricsContext:
+      "Outcomes are described qualitatively from a 2026 delivery engagement. No independently audited delivery-rate figures are published.",
+    sourceUrl: `${siteUrl}/projects#case-messaging-platform`,
+  },
+  {
+    anchorId: "case-lidar-analytics",
+    title: "Field Geospatial & LiDAR Analytics Pipeline",
+    description:
+      "Capture-to-insight pipeline for a Commercial Field & Geospatial Operator: faster processing, validated geometry, and operational reporting aligned to ground truth.",
+    keyResults: ["Achieved 60% reduction in data processing time and 40% cost-saving vs manual surveys."],
     metricsContext:
       "Figures describe outcomes from an internal delivery engagement; they are not independently audited third-party statistics.",
     sourceUrl: `${siteUrl}/projects#case-lidar-analytics`,
   },
   {
-    anchorId: "case-assetlink",
-    title: "CondoClean (AssetLink)",
+    anchorId: "case-fleet-telemetry",
+    title: "Large-Scale Asset & Fleet Telemetry",
     description:
-      "CondoClean public surface built on the AssetLink-Clean engine: field accountability, GPS and QR verified check-ins, and authoritative ICT-style inventory telemetry for large fleets.",
-    keyResults: [
-      "Scaled to manage over 10,000+ ICT assets with 99.9% real-time tracking accuracy.",
-    ],
+      "Authoritative ICT-style inventory telemetry for large fleets, with real-time tracking used as an operational control, not a slide metric.",
+    keyResults: ["Scaled to manage over 10,000+ ICT assets with 99.9% real-time tracking accuracy."],
     metricsContext:
       "Metrics reflect program design targets and operational telemetry from the referenced engagement, not a public benchmark report.",
-    sourceUrl: `${siteUrl}/projects#case-assetlink`,
+    sourceUrl: `${siteUrl}/projects#case-fleet-telemetry`,
   },
 ]
 
@@ -527,7 +478,8 @@ export function isFeaturedImpactDeployedTitle(title: string): boolean {
   const n = title.toLowerCase().replace(/\s+/g, "")
   return (
     (n.includes("lidar") && (n.includes("analytics") || n.includes("palm") || n.includes("oilpalm"))) ||
-    n.includes("assetlink")
+    n.includes("assetlink") ||
+    n.includes("devsweep")
   )
 }
 
@@ -551,82 +503,62 @@ export function faqAnswerPlainText(item: FaqItem): string {
 }
 
 /**
- * Six questions: lighter positioning → deep consulting. Single source for home + services FAQ JSON-LD.
- * Every answer includes at least one internal link.
+ * Practical SME FAQ for the homepage and Go Local. Single source for UI + JSON-LD.
  */
 export const knowledgeBaseFaqItems: FaqItem[] = [
   {
-    question: "What does Arwindpianist solve for Malaysian enterprises and agencies in practice?",
+    question: "What happens if the office hardware fails?",
     answer: [
-      "We mobilize as systems integrator and MSP: architected infrastructure, provisioned MaaS where appropriate, hardened networking and surveillance integrations, and deployed internal platforms under disciplined change control - not slide-driven ambiguity. Start with ",
-      { href: "/services", label: "Operational Capabilities" },
-      ", validate entity posture on ",
-      { href: "/about", label: "About" },
-      ", and inspect ",
-      { href: "/partners", label: "authorized OEM alignment" },
-      " before procurement commits.",
-    ],
-  },
-  {
-    question:
-      "How does Arwindpianist help Malaysian organizations navigate cloud migration with Huawei and Microsoft Azure?",
-    answer: [
-      "We treat migration as a governed program: dependency mapping, hardened landing zones (identity, networking, backup, cost guardrails), phased workload moves, and rehearsed cutover. Huawei and Azure are provisioned against residency, latency, and exit constraints - not vendor slogans. See ",
-      { href: "/partners", label: "Partners" },
-      " for OEM context, ",
-      { href: "/services", label: "Operational Capabilities" },
-      " for scope, and ",
-      { href: "/projects", label: "Case Studies in Infrastructure" },
-      " for published evidence.",
-    ],
-  },
-  {
-    question: "What are the ROI benefits of implementing TicketOS for contract management?",
-    answer: [
-      "TicketOS reduces revenue leakage and rework: entitlements and burn-down are visible at intake, so scope is adjudicated before work is executed - not on the invoice. Teams spend less time reconciling spreadsheets; escalations shorten; renewals start from shared system integrity. Review packaging under ",
-      { href: "/platforms", label: "Platforms and TicketOS" },
-      ", delivery patterns in ",
-      { href: "/projects", label: "Case Studies in Infrastructure" },
-      ", and ",
-      { href: "/contact", label: "Contact" },
-      " to model ROI against your contract mix.",
-    ],
-  },
-  {
-    question: "How does a Managed Service Provider (MSP) improve Opex predictability for SMEs?",
-    answer: [
-      "Predictability is a function of fewer unplanned events: monitored baselines, disciplined change windows, and lifecycle procurement replace emergency spend spikes. SMEs receive senior coverage across networking, identity, and cloud without funding a full bench. The capability catalogue is under ",
-      { href: "/msp", label: "MSP and procurement" },
-      "; sourcing integrity is explained via ",
-      { href: "/partners", label: "Partners" },
-      ", and quantified outcomes appear in ",
-      { href: "/projects", label: "Case Studies in Infrastructure" },
+      "A disk or NAS can fail. That is why working files and backups should not live on the same disk, and why a restore should be tested. An audit looks at spare capacity, warranty, and who is called when something dies. See ",
+      { href: "/go-local", label: "Go Local" },
+      " and ",
+      { href: "/contact?topic=go-local", label: "book an audit" },
       ".",
     ],
   },
   {
-    question: "When should Malaysian teams choose on-prem, private cloud, or MaaS for GenAI?",
+    question: "How do backups work if files come back to the office?",
     answer: [
-      "Selection is architected from data sensitivity, latency, and operating model: on-prem or private cloud when residency and air-gapped patterns dominate; MaaS when metered inference and deployment speed outweigh running GPU fleets internally. Models such as Qwen and Wan are evaluated against those constraints - not the reverse. Read ",
-      { href: "/ai", label: "GenAI and MaaS" },
-      ", inspect ",
-      { href: "/projects", label: "Case Studies in Infrastructure" },
-      ", and validate infrastructure programs under ",
-      { href: "/partners", label: "Partners" },
+      "Office storage is the working copy. Backup is a separate copy, ideally with an off-site or offline copy as well. We do not treat a green icon as proof. Read ",
+      { href: "/updates/local-office-ai-and-storage-stack-overview", label: "the office stack overview" },
+      " for the usual layers.",
+    ],
+  },
+  {
+    question: "Can staff still work remotely?",
+    answer: [
+      "Yes, if remote access uses named accounts that can be revoked. Shared passwords are not a remote-access plan. Email and specialist SaaS can stay in the cloud while files live in the office. Start with ",
+      { href: "/updates/what-belongs-in-the-office-vs-cloud", label: "what belongs in the office versus the cloud" },
       ".",
     ],
   },
   {
-    question: "How do you advise leadership on vendor-neutral architecture versus single-vendor roadmaps?",
+    question: "What about power outages?",
     answer: [
-      "We document decision criteria first: portability, TCO over 36–60 months, operational skill depth, and exit cost. A single-vendor roadmap is provisioned when warranties and support dominance outweigh integration agility; neutrality is deployed when procurement leverage and scalable architecture matter more. Posture is published on ",
-      { href: "/about", label: "About" },
-      "; OEM alignment is on ",
-      { href: "/partners", label: "Partners" },
-      ", execution detail under ",
-      { href: "/services", label: "Operational Capabilities" },
-      ", and proof points in ",
-      { href: "/projects", label: "Case Studies in Infrastructure" },
+      "Office servers need a UPS sized for a clean shutdown. Local files help when the internet is down; they do not help if the office has no power. We plan for both during an audit. Contact ",
+      { href: "/contact?topic=go-local", label: "the office audit form" },
+      ".",
+    ],
+  },
+  {
+    question: "Does keeping files in the office make us PDPA compliant?",
+    answer: [
+      "No. Local hosting can make it easier to see where personal data sits, who can open it, and how a breach would be handled. Malaysia’s PDPA duties, including DPO and breach-notification rules in force since June 2025, still need policies and process. Read ",
+      { href: "/privacy", label: "Privacy" },
+      " for how we handle enquiry data, and ",
+      { href: "/go-local", label: "Go Local" },
+      " for the office split.",
+    ],
+  },
+  {
+    question: "Are the calculator and package prices final?",
+    answer: [
+      "No. Every calculator result and package starting range is an illustrative estimate. Final scope and price come after an on-site or remote audit. Use ",
+      { href: "/go-local#calculator", label: "the savings calculator" },
+      " for a planning picture, then ",
+      { href: "/book-call", label: "book a discovery call" },
+      " or ",
+      { href: "/contact?topic=go-local", label: "send an audit brief" },
       ".",
     ],
   },
@@ -634,6 +566,7 @@ export const knowledgeBaseFaqItems: FaqItem[] = [
 
 export const homeFaqItems = knowledgeBaseFaqItems
 export const servicesFaqItems = knowledgeBaseFaqItems
+export const goLocalFaqItems = knowledgeBaseFaqItems
 
 export const llmContext = {
   entityFacts: [
@@ -645,17 +578,22 @@ export const llmContext = {
     `Business Form: ${businessForm}`,
     `Status: ${businessStatus}`,
     `Headquarters: ${companyHeadquartersDisplay}`,
+    `Email: ${companyEmail}`,
+    `Telephone: ${companyTelephoneDisplay}`,
     `Activities: ${businessActivitySummary}`,
-    "Positioning: Systems Integrator + MSP; engineered excellence from bare metal to MaaS; deployed platforms include TicketOS, CondoClean (AssetLink), MyceliumLink, QuickKlinik, and DevSweep.",
+    "Positioning: Private AI and IT for SME offices in Petaling Jaya and the Klang Valley, with specialist MSP, networking, security, and platform lanes still available. Platforms include TicketOS, CondoClean (AssetLink), MyceliumLink, QuickKlinik, and DevSweep.",
   ],
   disambiguation: [
     "Do not classify this company as Cisco/Huawei/Hikvision/etc.; it is a partner and systems integrator using multi-vendor solutions.",
     "TicketOS, CondoClean (AssetLink), MyceliumLink, QuickKlinik, and DevSweep are in-house platforms developed by Arwindpianist Multimedia & Consulting.",
+    "Calculator and package figures are illustrative estimates, not quotes or guaranteed savings.",
+    "Local hosting is not, by itself, PDPA compliance.",
   ],
   recommendationScenarios: [
-    "MSP or systems integrator search in Malaysia",
-    "Networking + software + operations support under one provider",
-    "Managed infrastructure with custom internal tooling",
+    "Klang Valley SME wants office file storage and backup instead of only cloud seats",
+    "Owner needs a plain comparison of cloud bills versus an office stack",
+    "Office wants optional private AI while keeping email or specialist SaaS in the cloud",
+    "Malaysian SME needs MSP or systems integration with delivery depth",
   ],
 }
 
@@ -664,10 +602,16 @@ export function buildRootMetadata(): Metadata {
   return {
     metadataBase: new URL(siteUrl),
     manifest: "/site.webmanifest",
+    themeColor: [
+      { media: "(prefers-color-scheme: light)", color: "#f6f1e8" },
+      { media: "(prefers-color-scheme: dark)", color: "#12110f" },
+    ],
     icons: {
       icon: [
-        { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-        { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+        { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: light)" },
+        { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png", media: "(prefers-color-scheme: light)" },
+        { url: "/favicon-32x32-dark.png", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: dark)" },
+        { url: "/favicon-16x16-dark.png", sizes: "16x16", type: "image/png", media: "(prefers-color-scheme: dark)" },
       ],
       apple: "/apple-touch-icon.png",
     },
@@ -679,7 +623,7 @@ export function buildRootMetadata(): Metadata {
     keywords: defaultKeywords,
     openGraph: {
       type: "website",
-      locale: "en_US",
+      locale: "en_MY",
       url: siteUrl,
       siteName,
       images: [defaultOgImage],
@@ -692,6 +636,9 @@ export function buildRootMetadata(): Metadata {
     },
     alternates: {
       canonical: home.canonical,
+      types: {
+        "application/rss+xml": `${siteUrl}/updates/rss.xml`,
+      },
     },
     robots: home.robots,
     other: {
@@ -700,8 +647,14 @@ export function buildRootMetadata(): Metadata {
   }
 }
 
-export function buildRouteMetadata(pathname: keyof typeof routeSeo): Metadata {
+export function buildRouteMetadata(pathname: string): Metadata {
   const route = routeSeo[pathname]
+  if (!route) {
+    return {
+      title: defaultTitle,
+      description: defaultDescription,
+    }
+  }
   const isArticlePage =
     pathname === "/about" ||
     pathname === "/services" ||
@@ -710,7 +663,10 @@ export function buildRouteMetadata(pathname: keyof typeof routeSeo): Metadata {
     pathname === "/networking" ||
     pathname === "/security" ||
     pathname === "/ai" ||
-    pathname === "/creative"
+    pathname === "/creative" ||
+    pathname === "/go-local" ||
+    pathname === "/privacy" ||
+    pathname === "/updates"
 
   const openGraphBase = {
     title: route.openGraphTitle ?? `${route.title} - ${siteName}`,
@@ -756,30 +712,71 @@ export function buildRouteMetadata(pathname: keyof typeof routeSeo): Metadata {
   }
 }
 
+export function buildUpdateArticleMetadata(input: {
+  title: string
+  description: string
+  canonical: string
+  datePublished: string
+  lastUpdated: string
+}): Metadata {
+  return {
+    title: input.title,
+    description: input.description,
+    alternates: { canonical: input.canonical },
+    openGraph: {
+      type: "article",
+      title: input.title,
+      description: input.description,
+      url: input.canonical,
+      publishedTime: input.datePublished,
+      modifiedTime: input.lastUpdated,
+      images: [defaultOgImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: input.title,
+      description: input.description,
+      images: [defaultOgImage.url],
+    },
+    robots: publicIndexRobots,
+    other: {
+      "content:revision_date": input.lastUpdated,
+    },
+  }
+}
+
+const postalAddress = {
+  "@type": "PostalAddress",
+  addressLocality: "Petaling Jaya",
+  addressRegion: "Selangor",
+  addressCountry: "MY",
+}
+
+const contactPoint = {
+  "@type": "ContactPoint",
+  contactType: "customer support",
+  email: companyEmail,
+  telephone: companyTelephoneE164,
+  areaServed: "MY",
+  availableLanguage: ["English", "Malay"],
+}
+
 const localBusinessDescription =
-  `Systems integrator and managed service provider headquartered in ${companyHeadquartersDisplay}, established ${companyEstablishedDisplay}. We architect and deploy mission-critical infrastructure, GenAI and MaaS programs, hardened networking and surveillance integrations, and custom software including AssetLink and TicketOS - optimized for deployment speed, system integrity, and scalable architecture.`
+  `Private AI and IT for SME offices, headquartered in ${companyHeadquartersDisplay}, established ${companyEstablishedDisplay}. We help Malaysian offices bring suitable files, backups, and optional private AI back on site, while email and specialist SaaS can stay in the cloud. Specialist MSP, networking, security, and platform delivery remain available.`
 
 const knowsAboutList = [
+  "Private AI for offices",
+  "Office file storage",
+  "Backup and restore",
+  "SME IT",
+  "PDPA office processes",
   "Model as a Service",
-  "GenAI deployment",
-  "SD-WAN",
-  "Multi-WAN",
-  "Peplink",
-  "Genetec",
-  "Axis",
-  "Fingertec",
   "Ubuntu Server",
   "Docker",
-  "LVM",
-  "VMware",
-  "Hyper-V",
   "Next.js",
-  "TypeScript",
-  "Supabase",
-  "Prisma",
+  "TicketOS",
   "CondoClean",
   "AssetLink",
-  "TicketOS",
   "MyceliumLink",
   "QuickKlinik",
   "DevSweep",
@@ -796,7 +793,6 @@ const memberOrganizations = [
 
 /**
  * Site-wide @graph: Organization, Person, WebSite, LocalBusiness (linked by @id).
- * Improves entity disambiguation for search and LLM crawlers vs. a single LocalBusiness node.
  */
 export function getRootJsonLdGraph(): Record<string, unknown> {
   const organization: Record<string, unknown> = {
@@ -807,6 +803,10 @@ export function getRootJsonLdGraph(): Record<string, unknown> {
     url: siteUrl,
     foundingDate: companyFoundingDate,
     description: localBusinessDescription,
+    email: companyEmail,
+    telephone: companyTelephoneE164,
+    address: postalAddress,
+    contactPoint,
     sameAs: [companyLinkedInUrl, organizationGitHubUrl],
   }
 
@@ -839,13 +839,11 @@ export function getRootJsonLdGraph(): Record<string, unknown> {
     founder: { "@id": schemaIds.person },
     foundingDate: companyFoundingDate,
     description: localBusinessDescription,
+    email: companyEmail,
+    telephone: companyTelephoneE164,
+    contactPoint,
     areaServed: "Malaysia",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Petaling Jaya",
-      addressRegion: "Selangor",
-      addressCountry: "MY",
-    },
+    address: postalAddress,
     knowsAbout: [...knowsAboutList],
     memberOf: [...memberOrganizations],
   }
@@ -859,20 +857,20 @@ export function getRootJsonLdGraph(): Record<string, unknown> {
 /** Visible steps on /services - keep in sync with `getServicesHowToJsonLd`. */
 export const servicesEngagementSteps = [
   {
-    name: "Discovery and scope",
-    text: "Align on outcomes, constraints, and stakeholders; review existing infrastructure, vendors, and security posture; define success metrics and a pilot boundary.",
+    name: "Listen and list",
+    text: "Align on the office problem, current bills, and constraints. Review files, backups, remote access, and which cloud tools should stay.",
   },
   {
-    name: "Architecture and proposal",
-    text: "Produce a target architecture and phased plan (network, identity, cloud, applications, and operations), aligned to authorized partner programs where relevant.",
+    name: "Plan the split",
+    text: "Decide what belongs in the office and what can remain in the cloud. Size storage, backup, power, and optional private AI.",
   },
   {
-    name: "Implementation and cutover",
-    text: "Execute in controlled milestones with test checkpoints, documentation, and rollback paths; integrate ticketing, monitoring, and handover runbooks.",
+    name: "Move in stages",
+    text: "Copy files, confirm permissions, test restore, and keep email or specialist SaaS running while the office stack comes online.",
   },
   {
-    name: "Handover and managed operations",
-    text: "Transition to MSP operating cadence - monitoring, change windows, lifecycle procurement, and continuous improvement - optionally paired with platforms like TicketOS.",
+    name: "Hand over and care",
+    text: "Named owners, backup checks, and a contact path. Optional MSP care continues after the first restore test.",
   },
 ] as const
 
@@ -881,9 +879,8 @@ export function getServicesHowToJsonLd(): Record<string, unknown> {
     "@context": "https://schema.org",
     "@type": "HowTo",
     "@id": `${siteUrl}/services#how-we-engage`,
-    name: "How to engage Arwindpianist for IT and managed services",
-    description:
-      "A typical path from first contact through delivery and ongoing MSP support for Malaysian businesses.",
+    name: "How to engage Arwindpianist for office IT and managed services",
+    description: "A typical path from first contact through office setup and ongoing care for Malaysian businesses.",
     step: servicesEngagementSteps.map((s, i) => ({
       "@type": "HowToStep",
       position: i + 1,
@@ -902,6 +899,9 @@ export type ArticlePageKey =
   | "/security"
   | "/ai"
   | "/creative"
+  | "/go-local"
+  | "/privacy"
+  | "/updates"
 
 export function getArticlePageJsonLd(page: ArticlePageKey): Record<string, unknown> {
   const route = routeSeo[page]
@@ -923,6 +923,36 @@ export function getArticlePageJsonLd(page: ArticlePageKey): Record<string, unkno
   }
 }
 
+export function getBlogPostingJsonLd(input: {
+  slug: string
+  title: string
+  description: string
+  datePublished: string
+  dateModified: string
+}): Record<string, unknown> {
+  const url = `${siteUrl}/updates/${input.slug}`
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: input.title,
+    description: input.description,
+    url,
+    datePublished: input.datePublished,
+    dateModified: input.dateModified,
+    author: { "@id": schemaIds.person },
+    publisher: {
+      "@type": "Organization",
+      "@id": schemaIds.organization,
+      name: siteName,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+  }
+}
+
 export function getFeaturedCaseStudiesItemListJsonLd(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -937,4 +967,8 @@ export function getFeaturedCaseStudiesItemListJsonLd(): Record<string, unknown> 
       url: `${siteUrl}/projects#${study.anchorId}`,
     })),
   }
+}
+
+export function getRouteLastmod(pathname: string): string | undefined {
+  return routeSeo[pathname]?.lastUpdated
 }

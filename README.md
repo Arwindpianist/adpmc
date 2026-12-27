@@ -27,13 +27,16 @@ A modern, responsive portfolio website showcasing projects and skills with dynam
 
 ## Projects Included
 
-### Deployed Projects
-1. **AS Kitchen** - Restaurant website showcasing services and menu
-2. **PogoPass** - Password manager official website
-3. **KMTCS** - Official services and information website
-4. **TypeScript Tutor** - Interactive TypeScript learning platform
-5. **Sunrise 2025** - Modern web application with innovative design
-6. **GridHealth** - Enterprise system health monitoring platform
+Public case studies describe clients by the nature of their business. Named client brands are not listed here.
+
+### Published delivery (NDA-safe)
+1. Malaysian Corporate Training & Consulting Portal (2026)
+2. Enterprise Cyber-Resilience & Operations Simulator (2026)
+3. Enterprise Virtualization & Data Analytics Training Suites (2026)
+4. DevSweep open-source systems tooling (2026)
+5. Multi-Channel Automated Messaging & Event Platform (2026)
+6. Field Geospatial & LiDAR Analytics Pipeline (verified metrics)
+7. Large-Scale Asset & Fleet Telemetry (verified metrics)
 
 ### GitHub Projects
 - Automatically fetched from GitHub API
