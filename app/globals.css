@@ -702,7 +702,15 @@ body::before {
   }
 
   .article-measure {
-    max-width: 70ch;
+    font-size: 17px;
+    /* Inter's "0" is wide, so 54ch lands near 68 real characters per line. */
+    max-width: 54ch;
+  }
+
+  @media (min-width: 1024px) {
+    .article-measure {
+      font-size: 18px;
+    }
   }
 
   .prose-office h1,

@@ -7,14 +7,15 @@ import {
   clearAdminSession,
   clearLoginFailures,
   getAdminSession,
+  getLoginLockoutMinutes,
   getRequestIp,
-  isLoginRateLimited,
   recordLoginFailure,
   setAdminSession,
   verifyAdminCredentials,
 } from "@/lib/admin-auth"
 import { db } from "@/lib/db"
 import { slugRedirects, updates } from "@/lib/db/schema"
+import { parseMytInputValue, toMytInputValue } from "@/lib/format"
 import { revalidateUpdateSurfaces } from "@/lib/revalidate-updates"
 import { getAdminUpdateById, slugIsTaken } from "@/lib/updates"
 import { formDataToUpdateInput, updateFormSchema } from "@/lib/update-validation"
@@ -24,6 +25,7 @@ export type ActionState = {
   message: string
   fieldErrors?: Record<string, string[] | undefined>
   slug?: string
+  publishedAt?: string
 }
 
 async function requireAdminAction() {
@@ -41,19 +43,21 @@ function emptyToNull(value: string): string | null {
 
 export async function loginAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const ip = await getRequestIp()
-  if (isLoginRateLimited(ip)) {
-    return { ok: false, message: "Invalid email or password." }
+  const lockoutMinutes = await getLoginLockoutMinutes(ip)
+  if (lockoutMinutes > 0) {
+    const unit = lockoutMinutes === 1 ? "minute" : "minutes"
+    return { ok: false, message: `Too many attempts. Try again in ${lockoutMinutes} ${unit}.` }
   }
 
   const email = String(formData.get("email") ?? "")
   const password = String(formData.get("password") ?? "")
   const valid = await verifyAdminCredentials(email, password)
   if (!valid) {
-    recordLoginFailure(ip)
+    await recordLoginFailure(ip)
     return { ok: false, message: "Invalid email or password." }
   }
 
-  clearLoginFailures(ip)
+  await clearLoginFailures(ip)
   await setAdminSession(email.trim())
   redirect("/admin")
 }
@@ -85,7 +89,7 @@ export async function saveUpdateAction(_prev: ActionState, formData: FormData): 
     }
   }
 
-  const publishedAt = new Date(input.publishedAt)
+  const publishedAt = parseMytInputValue(input.publishedAt)
   const now = new Date()
   const keyPoints = input.keyPoints.length > 0 ? input.keyPoints : null
 
@@ -121,7 +125,9 @@ export async function saveUpdateAction(_prev: ActionState, formData: FormData): 
   }
 
   const reactivating = existing.status === "inactive" && input.status === "active"
-  const nextPublishedAt = reactivating ? now : publishedAt
+  // The form only carries minutes, so keep the stored instant when that minute is unchanged.
+  const unchanged = toMytInputValue(existing.publishedAt) === toMytInputValue(publishedAt)
+  const nextPublishedAt = reactivating ? now : unchanged ? new Date(existing.publishedAt) : publishedAt
   const nextLastMajor = input.markAsUpdated ? now : existing.lastMajorUpdateAt ? new Date(existing.lastMajorUpdateAt) : null
 
   if (existing.slug !== input.slug) {
@@ -150,13 +156,14 @@ export async function saveUpdateAction(_prev: ActionState, formData: FormData): 
 
   revalidateUpdateSurfaces([existing.slug, input.slug])
   if (intent === "view") redirect(`/updates/${input.slug}`)
-  return { ok: true, message: "Update saved.", slug: input.slug }
+  return { ok: true, message: "Update saved.", slug: input.slug, publishedAt: nextPublishedAt.toISOString() }
 }
 
 export async function toggleUpdateStatusAction(id: string, nextStatus: "active" | "inactive") {
   await requireAdminAction()
   const existing = await getAdminUpdateById(id)
   if (!existing) return { ok: false, message: "That update could not be found." }
+  if (nextStatus !== "active" && nextStatus !== "inactive") return { ok: false, message: "Choose Active or Inactive." }
 
   const now = new Date()
   await db

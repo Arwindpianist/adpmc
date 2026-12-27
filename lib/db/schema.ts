@@ -1,4 +1,4 @@
-import { pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core"
+import { index, integer, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core"
 
 export const updateCategoryEnum = pgEnum("update_category", ["focus", "notes", "offerings"])
 export const updateStatusEnum = pgEnum("update_status", ["active", "inactive"])
@@ -26,6 +26,24 @@ export const slugRedirects = pgTable("slug_redirects", {
   updateId: uuid("update_id")
     .notNull()
     .references(() => updates.id, { onDelete: "cascade" }),
+})
+
+export const loginAttempts = pgTable(
+  "login_attempts",
+  {
+    ip: text("ip").primaryKey(),
+    failedCount: integer("failed_count").notNull().default(0),
+    firstFailedAt: timestamp("first_failed_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    lastFailedAt: timestamp("last_failed_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    expiresAt: timestamp("expires_at", { withTimezone: true, mode: "date" }).notNull(),
+  },
+  (table) => [index("login_attempts_expires_at_idx").on(table.expiresAt)]
+)
+
+export const appMeta = pgTable("app_meta", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
 })
 
 export type UpdateRow = typeof updates.$inferSelect

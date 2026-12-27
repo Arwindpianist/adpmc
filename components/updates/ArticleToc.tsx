@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 type Heading = { id: string; text: string }
 
@@ -12,6 +12,20 @@ export default function ArticleToc({
   variant: "mobile" | "desktop"
 }) {
   const [activeId, setActiveId] = useState(headings[0]?.id ?? "")
+  const [headerHeight, setHeaderHeight] = useState(94)
+  const navRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (variant !== "desktop") return
+    const header = navRef.current?.closest(".site-shell")?.querySelector(":scope > header")
+    if (!header) return
+    const observer = new ResizeObserver(() => {
+      const height = Math.round(header.getBoundingClientRect().height)
+      if (height > 0) setHeaderHeight(height)
+    })
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [variant])
 
   useEffect(() => {
     if (headings.length === 0) return
@@ -72,7 +86,15 @@ export default function ArticleToc({
   }
 
   return (
-    <nav aria-label="On this page" className="surface-card-soft sticky top-28 p-4">
+    <nav
+      ref={navRef}
+      aria-label="On this page"
+      className="surface-card-soft theme-scrollbar sticky overflow-y-auto p-4"
+      style={{
+        top: `calc(${headerHeight}px + 1rem)`,
+        maxHeight: `calc(100vh - ${headerHeight}px - 2rem)`,
+      }}
+    >
       <p className="section-kicker">On this page</p>
       <div className="mt-3">{list}</div>
     </nav>

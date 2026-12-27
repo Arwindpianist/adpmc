@@ -8,6 +8,7 @@ import { deleteUpdateAction, toggleUpdateStatusAction } from "@/app/admin/action
 import UpdateBadges, { categoryLabel } from "@/components/updates/UpdateBadges"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import StatusSwitch from "@/components/admin/StatusSwitch"
 import { useToast } from "@/components/admin/ToastProvider"
 import { formatDisplayDate } from "@/lib/format"
 import type { UpdatePost } from "@/lib/updates"
@@ -15,15 +16,42 @@ import type { UpdatePost } from "@/lib/updates"
 const categories = ["all", "focus", "notes", "offerings"] as const
 const statuses = ["all", "active", "inactive"] as const
 
-export default function UpdatesAdminList({ posts }: { posts: UpdatePost[] }) {
+export default function UpdatesAdminList({ posts: serverPosts }: { posts: UpdatePost[] }) {
   const router = useRouter()
   const toast = useToast()
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState<(typeof categories)[number]>("all")
   const [status, setStatus] = useState<(typeof statuses)[number]>("all")
-  const [pendingId, setPendingId] = useState<string | null>(null)
+  const [overrides, setOverrides] = useState<Record<string, UpdatePost["status"]>>({})
+  const [togglingIds, setTogglingIds] = useState<string[]>([])
   const [confirmId, setConfirmId] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
+
+  const posts = useMemo(
+    () =>
+      serverPosts.map((post) => {
+        const next = overrides[post.id]
+        if (!next || next === post.status) return post
+        const now = new Date().toISOString()
+        return {
+          ...post,
+          status: next,
+          updatedAt: now,
+          ...(next === "active" ? { publishedAt: now, isNew: true } : {}),
+        }
+      }),
+    [overrides, serverPosts]
+  )
+
+  useEffect(() => {
+    setOverrides((current) => {
+      const remaining = Object.entries(current).filter(([id, next]) => {
+        const server = serverPosts.find((post) => post.id === id)
+        return server !== undefined && server.status !== next
+      })
+      return remaining.length === Object.keys(current).length ? current : Object.fromEntries(remaining)
+    })
+  }, [serverPosts])
   const deleteButtonRef = useRef<HTMLButtonElement | null>(null)
   const confirmButtonRef = useRef<HTMLButtonElement | null>(null)
 
@@ -52,24 +80,28 @@ export default function UpdatesAdminList({ posts }: { posts: UpdatePost[] }) {
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [confirmId])
 
-  function toggle(post: UpdatePost) {
+  async function toggle(post: UpdatePost) {
     const next = post.status === "active" ? "inactive" : "active"
-    setPendingId(post.id)
-    startTransition(async () => {
+    setOverrides((current) => ({ ...current, [post.id]: next }))
+    setTogglingIds((current) => [...current, post.id])
+    try {
       const result = await toggleUpdateStatusAction(post.id, next)
+      if (!result.ok) throw new Error(result.message)
       toast(result.message)
-      setPendingId(null)
       router.refresh()
-    })
+    } catch (error) {
+      setOverrides(({ [post.id]: _reverted, ...rest }) => rest)
+      toast(error instanceof Error && error.message ? error.message : "Could not change the status. Try again.")
+    } finally {
+      setTogglingIds((current) => current.filter((id) => id !== post.id))
+    }
   }
 
   function remove(id: string) {
-    setPendingId(id)
     startTransition(async () => {
       const result = await deleteUpdateAction(id)
       toast(result.message)
       setConfirmId(null)
-      setPendingId(null)
       router.refresh()
     })
   }
@@ -172,21 +204,23 @@ export default function UpdatesAdminList({ posts }: { posts: UpdatePost[] }) {
                   <Button asChild variant="secondary" size="sm">
                     <Link href={`/admin/updates/${post.id}`}>Edit</Link>
                   </Button>
-                  <Button asChild variant="ghost" size="sm">
-                    <Link href={`/updates/${post.slug}`}>View</Link>
-                  </Button>
-                  <label className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-3 text-sm">
-                    <input
-                      type="checkbox"
-                      role="switch"
-                      aria-checked={post.status === "active"}
-                      aria-label={`${post.title} is ${post.status}`}
-                      checked={post.status === "active"}
-                      disabled={pending && pendingId === post.id}
-                      onChange={() => toggle(post)}
-                    />
-                    {post.status === "active" ? "Active" : "Inactive"}
-                  </label>
+                  {post.status === "active" ? (
+                    <Button asChild variant="ghost" size="sm">
+                      <Link href={`/updates/${post.slug}`} prefetch={false}>
+                        View
+                      </Link>
+                    </Button>
+                  ) : (
+                    <Button type="button" variant="ghost" size="sm" disabled title="Inactive posts are hidden from the public site">
+                      Hidden
+                    </Button>
+                  )}
+                  <StatusSwitch
+                    checked={post.status === "active"}
+                    disabled={togglingIds.includes(post.id)}
+                    label={`${post.status === "active" ? "Active" : "Inactive"}: ${post.title}`}
+                    onChange={() => void toggle(post)}
+                  />
                   <Button
                     type="button"
                     variant="destructive"

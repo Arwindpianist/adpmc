@@ -1,5 +1,7 @@
 import { z } from "zod"
 
+import { parseMytInputValue } from "@/lib/format"
+
 const optionalUrl = z
   .string()
   .trim()
@@ -46,7 +48,7 @@ export const updateFormSchema = z
         message: "Add both a call-to-action label and URL, or leave both empty.",
       })
     }
-    const published = new Date(value.publishedAt)
+    const published = parseMytInputValue(value.publishedAt)
     if (Number.isNaN(published.getTime())) {
       ctx.addIssue({
         code: "custom",

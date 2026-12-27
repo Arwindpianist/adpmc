@@ -18,7 +18,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <Header />
-        <main id="main-content" className="min-w-0 overflow-x-hidden pb-6">
+        <main id="main-content" className="min-w-0 overflow-x-clip pb-6">
           {children}
         </main>
         <Footer />

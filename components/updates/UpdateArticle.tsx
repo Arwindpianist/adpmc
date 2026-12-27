@@ -14,7 +14,7 @@ export default function UpdateArticle({ post, related }: { post: UpdatePost; rel
 
   return (
     <article className="page-pad section-space">
-      <div className="mx-auto grid w-full site-width gap-8 lg:grid-cols-[minmax(0,1fr)_16.5rem] lg:items-start">
+      <div className="mx-auto grid w-full site-width gap-8 lg:grid-cols-[minmax(0,1fr)_16.5rem] lg:items-stretch">
         <div className="min-w-0 space-y-6">
           <DitherPanel pattern="aurora" className="surface-card px-5 py-8 md:px-6">
             <div className="flex flex-wrap items-center gap-3">
@@ -109,9 +109,9 @@ export default function UpdateArticle({ post, related }: { post: UpdatePost; rel
           </p>
         </div>
 
-        <div className="hidden lg:block">
+        <aside className="hidden self-stretch lg:block">
           <ArticleToc headings={post.headings} variant="desktop" />
-        </div>
+        </aside>
       </div>
     </article>
   )

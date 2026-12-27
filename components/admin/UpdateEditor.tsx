@@ -1,24 +1,21 @@
 "use client"
 
-import { useEffect, useMemo, useState, useTransition, type FormEvent } from "react"
+import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent } from "react"
 import Link from "next/link"
 
 import { saveUpdateAction, type ActionState } from "@/app/admin/actions"
+import StatusSwitch from "@/components/admin/StatusSwitch"
 import { useToast } from "@/components/admin/ToastProvider"
+import { useUnsavedChangesGuard } from "@/components/admin/useUnsavedChangesGuard"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { toMytInputValue } from "@/lib/format"
 import { markdownToSafeHtml } from "@/lib/markdown"
 import { slugifyTitle } from "@/lib/update-slug"
 import type { UpdatePost } from "@/lib/updates"
 
 const initialState: ActionState = { ok: false, message: "" }
-
-function toDatetimeLocal(iso?: string) {
-  const date = iso ? new Date(iso) : new Date()
-  const pad = (value: number) => String(value).padStart(2, "0")
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
-}
 
 function insertAround(textarea: HTMLTextAreaElement, before: string, after = "", placeholder = "") {
   const start = textarea.selectionStart
@@ -28,8 +25,9 @@ function insertAround(textarea: HTMLTextAreaElement, before: string, after = "",
   return { next, cursor: start + before.length + selected.length + after.length }
 }
 
-export default function UpdateEditor({ post }: { post?: UpdatePost }) {
+export default function UpdateEditor({ post, defaultPublishedAt }: { post?: UpdatePost; defaultPublishedAt?: string }) {
   const toast = useToast()
+  const formRef = useRef<HTMLFormElement>(null)
   const [state, setState] = useState<ActionState>(initialState)
   const [pending, startTransition] = useTransition()
   const [title, setTitle] = useState(post?.title ?? "")
@@ -43,10 +41,11 @@ export default function UpdateEditor({ post }: { post?: UpdatePost }) {
   const [ctaUrl, setCtaUrl] = useState(post?.ctaUrl ?? "")
   const [coverImageUrl, setCoverImageUrl] = useState(post?.coverImageUrl ?? "")
   const [status, setStatus] = useState<UpdatePost["status"]>(post?.status ?? "inactive")
-  const [publishedAt, setPublishedAt] = useState(toDatetimeLocal(post?.publishedAt))
-  const [markAsUpdated, setMarkAsUpdated] = useState(false)
+  const [publishedAt, setPublishedAt] = useState(() => toMytInputValue(post?.publishedAt ?? defaultPublishedAt ?? new Date()))
+  const [markAsUpdated, setMarkAsUpdated] = useState(Boolean(post))
   const [preview, setPreview] = useState(false)
   const [dirty, setDirty] = useState(false)
+  const setGuardBypass = useUnsavedChangesGuard(dirty, formRef)
 
   const previewHtml = useMemo(() => markdownToSafeHtml(body), [body])
   const fieldErrors = state.fieldErrors ?? {}
@@ -58,16 +57,6 @@ export default function UpdateEditor({ post }: { post?: UpdatePost }) {
   useEffect(() => {
     if (state.ok && state.message) toast(state.message)
   }, [state, toast])
-
-  useEffect(() => {
-    const onBeforeUnload = (event: BeforeUnloadEvent) => {
-      if (!dirty) return
-      event.preventDefault()
-      event.returnValue = ""
-    }
-    window.addEventListener("beforeunload", onBeforeUnload)
-    return () => window.removeEventListener("beforeunload", onBeforeUnload)
-  }, [dirty])
 
   function markDirty() {
     setDirty(true)
@@ -96,6 +85,7 @@ export default function UpdateEditor({ post }: { post?: UpdatePost }) {
 
   return (
     <form
+      ref={formRef}
       className="space-y-6 pb-28"
       onChange={markDirty}
       onSubmit={(event: FormEvent<HTMLFormElement>) => {
@@ -104,11 +94,25 @@ export default function UpdateEditor({ post }: { post?: UpdatePost }) {
         const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null
         const formData = new FormData(form)
         if (submitter?.name) formData.set(submitter.name, submitter.value)
+        if (publishedAt) formData.set("publishedAt", `${publishedAt}:00+08:00`)
+        const redirects = !post || formData.get("intent") === "view"
+        if (redirects) setGuardBypass(true)
         startTransition(async () => {
-          const result = await saveUpdateAction(initialState, formData)
-          if (result) {
-            setState(result)
-            if (result.ok) setDirty(false)
+          try {
+            const result = await saveUpdateAction(initialState, formData)
+            if (result) {
+              setGuardBypass(false)
+              setState(result)
+              if (result.ok) {
+                setDirty(false)
+                if (result.publishedAt) setPublishedAt(toMytInputValue(result.publishedAt))
+                setMarkAsUpdated(true)
+              }
+            }
+          } catch (error) {
+            const digest = (error as { digest?: unknown } | null)?.digest
+            if (!(typeof digest === "string" && digest.startsWith("NEXT_REDIRECT"))) setGuardBypass(false)
+            throw error
           }
         })
       }}
@@ -413,22 +417,16 @@ export default function UpdateEditor({ post }: { post?: UpdatePost }) {
         <h2 id="publishing-heading" className="card-title">
           Publishing
         </h2>
-        <label className="inline-flex min-h-11 items-center gap-3 text-sm font-medium text-heading">
-          <input
-            type="checkbox"
-            role="switch"
-            aria-checked={status === "active"}
-            checked={status === "active"}
-            onChange={(event) => {
-              setStatus(event.target.checked ? "active" : "inactive")
-              markDirty()
-            }}
-          />
-          Active
-        </label>
+        <StatusSwitch
+          checked={status === "active"}
+          onChange={(checked) => {
+            setStatus(checked ? "active" : "inactive")
+            markDirty()
+          }}
+        />
         <div>
           <label htmlFor="publishedAt" className="mb-2 block text-sm font-medium text-heading">
-            Publish date
+            Publish date (MYT)
           </label>
           <Input
             id="publishedAt"
@@ -441,15 +439,24 @@ export default function UpdateEditor({ post }: { post?: UpdatePost }) {
           {fieldErrors.publishedAt?.[0] ? <p className="mt-2 text-sm text-destructive">{fieldErrors.publishedAt[0]}</p> : null}
         </div>
         {post ? (
-          <label className="inline-flex min-h-11 items-center gap-3 text-sm font-medium text-heading">
-            <input
-              type="checkbox"
-              name="markAsUpdated"
-              checked={markAsUpdated}
-              onChange={(event) => setMarkAsUpdated(event.target.checked)}
-            />
-            Mark as updated
-          </label>
+          <div>
+            <label htmlFor="markAsUpdated" className="inline-flex min-h-11 items-center gap-3 text-sm font-medium text-heading">
+              <input
+                id="markAsUpdated"
+                type="checkbox"
+                name="markAsUpdated"
+                className="h-4 w-4 accent-primary"
+                checked={markAsUpdated}
+                aria-describedby="mark-as-updated-hint"
+                onChange={(event) => setMarkAsUpdated(event.target.checked)}
+              />
+              Mark as updated
+            </label>
+            <p id="mark-as-updated-hint" className="text-sm text-muted-foreground">
+              Shows an &ldquo;Updated&rdquo; badge and moves this post to the top. Untick it to save small fixes, like
+              typos, quietly.
+            </p>
+          </div>
         ) : null}
         <div>
           <label htmlFor="coverImageUrl" className="mb-2 block text-sm font-medium text-heading">
@@ -478,16 +485,7 @@ export default function UpdateEditor({ post }: { post?: UpdatePost }) {
             Save & view
           </Button>
           <Button asChild variant="ghost">
-            <Link
-              href="/admin"
-              onClick={(event) => {
-                if (dirty && !window.confirm("You have unsaved changes. Leave this page?")) {
-                  event.preventDefault()
-                }
-              }}
-            >
-              Cancel
-            </Link>
+            <Link href="/admin">Cancel</Link>
           </Button>
         </div>
       </div>

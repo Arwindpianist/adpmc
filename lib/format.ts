@@ -22,6 +22,25 @@ export function formatDisplayDate(isoDate: string): string {
   return `${day} ${MONTHS[month - 1]} ${year}`
 }
 
+// Malaysia has used a fixed UTC+08:00 offset with no daylight saving since 1982.
+const MYT_OFFSET_MS = 8 * 60 * 60 * 1000
+
+/** Format an instant as a datetime-local value in Asia/Kuala_Lumpur. */
+export function toMytInputValue(value: Date | string): string {
+  const date = value instanceof Date ? value : new Date(value)
+  return new Date(date.getTime() + MYT_OFFSET_MS).toISOString().slice(0, 16)
+}
+
+/** Parse a datetime-local value as Asia/Kuala_Lumpur, or an ISO string that carries its own offset. */
+export function parseMytInputValue(value: string): Date {
+  const trimmed = value.trim()
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(trimmed)) {
+    return new Date(`${trimmed}+08:00`)
+  }
+  if (/(Z|[+-]\d{2}:\d{2})$/i.test(trimmed)) return new Date(trimmed)
+  return new Date(Number.NaN)
+}
+
 export function isWithinDays(value: Date | string | null | undefined, days: number, now = new Date()): boolean {
   if (!value) return false
   const date = value instanceof Date ? value : new Date(value)

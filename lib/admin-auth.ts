@@ -1,6 +1,10 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
 import { cookies, headers } from "next/headers"
 import { compare } from "bcryptjs"
+import { eq, lt, sql } from "drizzle-orm"
+
+import { db } from "@/lib/db"
+import { loginAttempts } from "@/lib/db/schema"
 
 export const ADMIN_SESSION_COOKIE = "adpmc_admin_session"
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7
@@ -11,13 +15,6 @@ type SessionPayload = {
   email: string
   exp: number
 }
-
-type AttemptRecord = {
-  count: number
-  resetAt: number
-}
-
-const loginAttempts = new Map<string, AttemptRecord>()
 
 function requireEnv(name: string): string {
   const value = process.env[name]
@@ -91,28 +88,36 @@ export async function getRequestIp(): Promise<string> {
   return headerStore.get("x-real-ip") || "unknown"
 }
 
-export function isLoginRateLimited(ip: string): boolean {
-  const record = loginAttempts.get(ip)
-  if (!record) return false
-  if (record.resetAt < Date.now()) {
-    loginAttempts.delete(ip)
-    return false
-  }
-  return record.count >= LOGIN_MAX_FAILURES
+/** Minutes left on this IP's lockout, or 0 when another attempt is allowed. */
+export async function getLoginLockoutMinutes(ip: string): Promise<number> {
+  const [record] = await db.select().from(loginAttempts).where(eq(loginAttempts.ip, ip)).limit(1)
+  if (!record || record.failedCount < LOGIN_MAX_FAILURES) return 0
+  const remaining = record.expiresAt.getTime() - Date.now()
+  return remaining > 0 ? Math.ceil(remaining / 60_000) : 0
 }
 
-export function recordLoginFailure(ip: string) {
-  const now = Date.now()
-  const record = loginAttempts.get(ip)
-  if (!record || record.resetAt < now) {
-    loginAttempts.set(ip, { count: 1, resetAt: now + LOGIN_WINDOW_MS })
-    return
-  }
-  record.count += 1
+export async function recordLoginFailure(ip: string) {
+  const now = new Date()
+  const expiresAt = new Date(now.getTime() + LOGIN_WINDOW_MS)
+  const expired = sql`${loginAttempts.expiresAt} <= ${now.toISOString()}::timestamptz`
+
+  await db
+    .insert(loginAttempts)
+    .values({ ip, failedCount: 1, firstFailedAt: now, lastFailedAt: now, expiresAt })
+    .onConflictDoUpdate({
+      target: loginAttempts.ip,
+      set: {
+        failedCount: sql`case when ${expired} then 1 else ${loginAttempts.failedCount} + 1 end`,
+        firstFailedAt: sql`case when ${expired} then ${now.toISOString()}::timestamptz else ${loginAttempts.firstFailedAt} end`,
+        lastFailedAt: now,
+        expiresAt: sql`case when ${expired} then ${expiresAt.toISOString()}::timestamptz else ${loginAttempts.expiresAt} end`,
+      },
+    })
+  await db.delete(loginAttempts).where(lt(loginAttempts.expiresAt, now))
 }
 
-export function clearLoginFailures(ip: string) {
-  loginAttempts.delete(ip)
+export async function clearLoginFailures(ip: string) {
+  await db.delete(loginAttempts).where(eq(loginAttempts.ip, ip))
 }
 
 function decodePasswordHash(): string {

@@ -5,7 +5,7 @@ import { drizzle } from "drizzle-orm/neon-http"
 import { eq } from "drizzle-orm"
 import matter from "gray-matter"
 
-import { updates } from "../lib/db/schema.ts"
+import { appMeta, updates } from "../lib/db/schema.ts"
 import { loadLocalEnv } from "./load-env.ts"
 
 loadLocalEnv()
@@ -52,6 +52,13 @@ const seededSlugs = new Set([
   "local-office-ai-and-storage-stack-overview",
   "what-belongs-in-the-office-vs-cloud",
 ])
+const SEED_KEY = "updates_seeded"
+const seeded = await db.select({ key: appMeta.key }).from(appMeta).where(eq(appMeta.key, SEED_KEY)).limit(1)
+if (seeded.length > 0) {
+  console.log("Seed skipped: updates were already seeded")
+  process.exit(0)
+}
+
 const files = readdirSync(updatesDir).filter((file) => file.endsWith(".md") && seededSlugs.has(file.replace(/\.md$/, "")))
 let inserted = 0
 let skipped = 0
@@ -86,8 +93,10 @@ for (const filename of files) {
     createdAt: publishedAt,
     updatedAt: publishedAt,
     lastMajorUpdateAt: null,
-  })
+  }).onConflictDoNothing({ target: updates.slug })
   inserted += 1
 }
+
+await db.insert(appMeta).values({ key: SEED_KEY, value: new Date().toISOString() }).onConflictDoNothing()
 
 console.log(`Seed complete: inserted ${inserted}, skipped ${skipped}`)

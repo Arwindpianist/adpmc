@@ -6,5 +6,5 @@ import { getAdminSession } from "@/lib/admin-auth"
 export default async function NewUpdatePage() {
   const session = await getAdminSession()
   if (!session) redirect("/admin/login")
-  return <UpdateEditor />
+  return <UpdateEditor defaultPublishedAt={new Date().toISOString()} />
 }
