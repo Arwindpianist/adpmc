@@ -2,9 +2,8 @@ import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 
 import { prefersMarkdown } from "@/lib/accept"
-import { markdownNotFoundBody } from "@/lib/page-markdown"
+import { markdownNotFoundBody } from "@/lib/markdown-not-found"
 import { markdownHeaders, varyWithAccept } from "@/lib/http-vary"
-import { getPublishedUpdateSlugs } from "@/lib/updates"
 
 const knownPages = new Set([
   "/",
@@ -38,12 +37,18 @@ function normalizePath(pathname: string): string {
   return pathname || "/"
 }
 
+function isAdminPath(pathname: string): boolean {
+  return pathname === "/admin" || pathname.startsWith("/admin/")
+}
+
+function isUpdateArticlePath(pathname: string): boolean {
+  return /^\/updates\/[^/]+$/.test(pathname)
+}
+
 function isKnownPath(pathname: string): boolean {
   if (knownPages.has(pathname)) return true
-  const updateMatch = pathname.match(/^\/updates\/([^/]+)$/)
-  if (updateMatch) {
-    return getPublishedUpdateSlugs().includes(updateMatch[1])
-  }
+  if (isAdminPath(pathname)) return true
+  if (isUpdateArticlePath(pathname)) return true
   if (pathname.startsWith("/markdown/")) return true
   return false
 }
@@ -53,7 +58,7 @@ function markdownRewriteTarget(pathname: string): string | null {
   if (pathname === "/go-local") return "/markdown/go-local"
   if (pathname === "/updates") return "/markdown/updates"
   const updateMatch = pathname.match(/^\/updates\/([^/]+)$/)
-  if (updateMatch && getPublishedUpdateSlugs().includes(updateMatch[1])) {
+  if (updateMatch) {
     return `/markdown/updates/${updateMatch[1]}`
   }
   return null
@@ -79,6 +84,10 @@ async function htmlWithAcceptVary(request: NextRequest): Promise<NextResponse> {
   responseHeaders.set("Vary", varyWithAccept(responseHeaders.get("Vary")))
   responseHeaders.delete("content-encoding")
   responseHeaders.delete("content-length")
+  const location = responseHeaders.get("location")
+  if (location) {
+    responseHeaders.set("location", new URL(location, request.url).toString())
+  }
 
   return new NextResponse(upstream.body, {
     status: upstream.status,
@@ -96,6 +105,10 @@ export async function proxy(request: NextRequest) {
   const accept = request.headers.get("accept")
   const wantsMarkdown = prefersMarkdown(accept)
   const known = isKnownPath(pathname)
+
+  if (isAdminPath(pathname)) {
+    return withAcceptVary(NextResponse.next())
+  }
 
   if (wantsMarkdown) {
     const target = markdownRewriteTarget(pathname)

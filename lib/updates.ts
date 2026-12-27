@@ -1,133 +1,172 @@
-import { readdirSync, readFileSync } from "node:fs"
-import { join } from "node:path"
-import matter from "gray-matter"
+import { desc, eq } from "drizzle-orm"
+import { unstable_cache } from "next/cache"
 
-import { estimateReadingMinutes } from "@/lib/format"
-import { escapeXml, markdownToSafeHtml } from "@/lib/markdown"
+import { db } from "@/lib/db"
+import { slugRedirects, updates, type UpdateRow } from "@/lib/db/schema"
+import { estimateReadingMinutes, isWithinDays, toIsoDate } from "@/lib/format"
+import { extractMarkdownHeadings, markdownToSafeHtml } from "@/lib/markdown"
+import { escapeXml } from "@/lib/markdown"
 import { siteName, siteUrl } from "@/lib/site-seo"
 
 export type UpdateCategory = "focus" | "notes" | "offerings"
+export type UpdateStatus = "active" | "inactive"
 
-export type UpdateFrontmatter = {
+export type UpdatePost = {
+  id: string
+  slug: string
   title: string
-  date: string
-  updated: string
   category: UpdateCategory
   summary: string
-  status: string
-  pinned: boolean
-  draft: boolean
-  related?: string
-  cta?: string
-}
-
-export type UpdatePost = UpdateFrontmatter & {
-  slug: string
   body: string
   html: string
+  keyPoints: string[]
+  ctaLabel: string | null
+  ctaUrl: string | null
+  coverImageUrl: string | null
+  status: UpdateStatus
+  publishedAt: string
+  createdAt: string
+  updatedAt: string
+  lastMajorUpdateAt: string | null
+  date: string
+  updated: string
+  sortAt: string
+  sortDate: string
   readingMinutes: number
+  isNew: boolean
+  isUpdated: boolean
+  headings: { id: string; text: string }[]
 }
 
-const updatesDir = join(process.cwd(), "content", "updates")
+export const UPDATES_CACHE_TAG = "updates"
 
-function isProduction(): boolean {
-  return process.env.NODE_ENV === "production"
+function laterDate(a: Date, b: Date | null): Date {
+  if (!b) return a
+  return b.getTime() > a.getTime() ? b : a
 }
 
-function asString(value: unknown, fallback = ""): string {
-  if (typeof value === "string") return value
-  if (value instanceof Date) return value.toISOString().slice(0, 10)
-  if (typeof value === "number") return String(value)
-  return fallback
-}
-
-function asBoolean(value: unknown, fallback = false): boolean {
-  if (typeof value === "boolean") return value
-  if (value === "true") return true
-  if (value === "false") return false
-  return fallback
-}
-
-function parseCategory(value: unknown): UpdateCategory {
-  if (value === "focus" || value === "notes" || value === "offerings") return value
-  return "notes"
-}
-
-function readPostFile(filename: string): UpdatePost | null {
-  if (!filename.endsWith(".md")) return null
-  const slug = filename.replace(/\.md$/, "")
-  const raw = readFileSync(join(updatesDir, filename), "utf8")
-  const parsed = matter(raw)
-  const data = parsed.data as Record<string, unknown>
-  const post: UpdatePost = {
-    slug,
-    title: asString(data.title, slug),
-    date: asString(data.date),
-    updated: asString(data.updated, asString(data.date)),
-    category: parseCategory(data.category),
-    summary: asString(data.summary),
-    status: asString(data.status, "available"),
-    pinned: asBoolean(data.pinned),
-    draft: asBoolean(data.draft),
-    related: asString(data.related) || undefined,
-    cta: asString(data.cta) || undefined,
-    body: parsed.content.trim(),
-    html: markdownToSafeHtml(parsed.content).replace(/^\s*<h1>[\s\S]*?<\/h1>/, ""),
-    readingMinutes: estimateReadingMinutes(parsed.content),
+export function mapUpdateRow(row: UpdateRow, now = new Date()): UpdatePost {
+  const publishedAt = row.publishedAt
+  const lastMajorUpdateAt = row.lastMajorUpdateAt
+  const sortAt = laterDate(publishedAt, lastMajorUpdateAt)
+  const keyPoints = (row.keyPoints ?? []).map((item) => item.trim()).filter(Boolean)
+  const body = row.body.trim()
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    category: row.category,
+    summary: row.summary,
+    body,
+    html: markdownToSafeHtml(body).replace(/^\s*<h1>[\s\S]*?<\/h1>/, ""),
+    keyPoints,
+    ctaLabel: row.ctaLabel,
+    ctaUrl: row.ctaUrl,
+    coverImageUrl: row.coverImageUrl,
+    status: row.status,
+    publishedAt: publishedAt.toISOString(),
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+    lastMajorUpdateAt: lastMajorUpdateAt ? lastMajorUpdateAt.toISOString() : null,
+    date: toIsoDate(publishedAt),
+    updated: toIsoDate(lastMajorUpdateAt ?? row.updatedAt ?? publishedAt),
+    sortAt: sortAt.toISOString(),
+    sortDate: toIsoDate(sortAt),
+    readingMinutes: estimateReadingMinutes(body),
+    isNew: isWithinDays(publishedAt, 14, now),
+    isUpdated: isWithinDays(lastMajorUpdateAt, 14, now),
+    headings: extractMarkdownHeadings(body, 2),
   }
-  return post
 }
 
-function readAllPosts(): UpdatePost[] {
-  let files: string[] = []
-  try {
-    files = readdirSync(updatesDir)
-  } catch {
-    return []
+function sortByActivity(posts: UpdatePost[]): UpdatePost[] {
+  return [...posts].sort((a, b) => b.sortAt.localeCompare(a.sortAt))
+}
+
+async function loadActiveUpdates(): Promise<UpdatePost[]> {
+  const rows = await db.select().from(updates).where(eq(updates.status, "active"))
+  return sortByActivity(rows.map((row) => mapUpdateRow(row)))
+}
+
+const getCachedActiveUpdates = unstable_cache(loadActiveUpdates, ["active-updates"], {
+  tags: [UPDATES_CACHE_TAG],
+  revalidate: 3600,
+})
+
+export async function getPublishedUpdates(): Promise<UpdatePost[]> {
+  return getCachedActiveUpdates()
+}
+
+export async function getPublishedUpdateSlugs(): Promise<string[]> {
+  const posts = await getPublishedUpdates()
+  return posts.map((post) => post.slug)
+}
+
+export async function getUpdateBySlug(slug: string): Promise<UpdatePost | undefined> {
+  const posts = await getPublishedUpdates()
+  return posts.find((post) => post.slug === slug)
+}
+
+export async function getLatestUpdates(limit = 3): Promise<UpdatePost[]> {
+  const posts = await getPublishedUpdates()
+  return posts.slice(0, limit)
+}
+
+export async function getRelatedUpdates(post: UpdatePost, limit = 3): Promise<UpdatePost[]> {
+  const posts = await getPublishedUpdates()
+  const sameCategory = posts.filter((item) => item.category === post.category && item.slug !== post.slug)
+  if (sameCategory.length >= 2) return sameCategory.slice(0, limit)
+  const extras = posts.filter((item) => item.slug !== post.slug && item.category !== post.category)
+  return [...sameCategory, ...extras].slice(0, limit)
+}
+
+export async function resolvePublicUpdate(slug: string): Promise<
+  | { type: "post"; post: UpdatePost }
+  | { type: "redirect"; slug: string }
+  | { type: "missing" }
+> {
+  const post = await getUpdateBySlug(slug)
+  if (post) return { type: "post", post }
+
+  const redirectRows = await db
+    .select({
+      oldSlug: slugRedirects.oldSlug,
+      updateId: slugRedirects.updateId,
+      currentSlug: updates.slug,
+      status: updates.status,
+    })
+    .from(slugRedirects)
+    .innerJoin(updates, eq(slugRedirects.updateId, updates.id))
+    .where(eq(slugRedirects.oldSlug, slug))
+    .limit(1)
+
+  const redirect = redirectRows[0]
+  if (redirect?.status === "active") {
+    return { type: "redirect", slug: redirect.currentSlug }
   }
-  return files
-    .map(readPostFile)
-    .filter((post): post is UpdatePost => Boolean(post))
+  return { type: "missing" }
 }
 
-function isPublished(post: UpdatePost): boolean {
-  if (isProduction() && post.draft) return false
-  return !post.draft
+export async function getAllUpdatesForAdmin() {
+  const rows = await db.select().from(updates).orderBy(desc(updates.updatedAt))
+  return rows.map((row) => mapUpdateRow(row))
 }
 
-function sortNewestFirst(posts: UpdatePost[]): UpdatePost[] {
-  return [...posts].sort((a, b) => {
-    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1
-    return b.date.localeCompare(a.date)
-  })
+export async function getAdminUpdateById(id: string) {
+  const rows = await db.select().from(updates).where(eq(updates.id, id)).limit(1)
+  return rows[0] ? mapUpdateRow(rows[0]) : undefined
 }
 
-/** Published posts, newest first. Drafts are excluded in production and also hidden in development unless needed later. */
-export function getPublishedUpdates(): UpdatePost[] {
-  return sortNewestFirst(readAllPosts().filter(isPublished))
-}
-
-export function getPublishedUpdateSlugs(): string[] {
-  return getPublishedUpdates().map((post) => post.slug)
-}
-
-export function getUpdateBySlug(slug: string): UpdatePost | undefined {
-  return getPublishedUpdates().find((post) => post.slug === slug)
-}
-
-export function getRelatedUpdate(post: UpdatePost): UpdatePost | undefined {
-  if (!post.related) return undefined
-  return getUpdateBySlug(post.related)
-}
-
-export function getLatestUpdates(limit = 3): UpdatePost[] {
-  return [...getPublishedUpdates()]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, limit)
-}
-
-export function getUpdateLastmod(slug: string): string | undefined {
-  return getUpdateBySlug(slug)?.updated
+export async function slugIsTaken(slug: string, excludeId?: string) {
+  const existing = await db.select({ id: updates.id }).from(updates).where(eq(updates.slug, slug)).limit(1)
+  if (existing[0] && existing[0].id !== excludeId) return true
+  const redirects = await db
+    .select({ updateId: slugRedirects.updateId })
+    .from(slugRedirects)
+    .where(eq(slugRedirects.oldSlug, slug))
+    .limit(1)
+  if (redirects[0] && redirects[0].updateId !== excludeId) return true
+  return false
 }
 
 export function updateMarkdownSource(post: UpdatePost): string {
@@ -148,8 +187,8 @@ export function updateMarkdownSource(post: UpdatePost): string {
   return frontmatter.join("\n")
 }
 
-export function buildUpdatesRssXml(): string {
-  const posts = [...getPublishedUpdates()].sort((a, b) => b.date.localeCompare(a.date))
+export async function buildUpdatesRssXml(): Promise<string> {
+  const posts = await getPublishedUpdates()
   const items = posts
     .map((post) => {
       const link = `${siteUrl}/updates/${post.slug}`
@@ -158,7 +197,7 @@ export function buildUpdatesRssXml(): string {
         `      <title>${escapeXml(post.title)}</title>`,
         `      <link>${link}</link>`,
         `      <guid>${link}</guid>`,
-        `      <pubDate>${new Date(`${post.date}T00:00:00+08:00`).toUTCString()}</pubDate>`,
+        `      <pubDate>${new Date(post.sortAt).toUTCString()}</pubDate>`,
         `      <description>${escapeXml(post.summary)}</description>`,
         "    </item>",
       ].join("\n")
@@ -180,8 +219,8 @@ export function buildUpdatesRssXml(): string {
   ].join("\n")
 }
 
-export function getUpdateSeo(slug: string) {
-  const post = getUpdateBySlug(slug)
+export async function getUpdateSeo(slug: string) {
+  const post = await getUpdateBySlug(slug)
   if (!post) return undefined
   return {
     canonical: `${siteUrl}/updates/${post.slug}`,
@@ -191,3 +230,10 @@ export function getUpdateSeo(slug: string) {
     datePublished: post.date,
   }
 }
+
+export { slugifyTitle } from "@/lib/update-slug"
+
+export async function listRedirectsForUpdate(updateId: string) {
+  return db.select().from(slugRedirects).where(eq(slugRedirects.updateId, updateId))
+}
+

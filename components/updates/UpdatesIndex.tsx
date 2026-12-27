@@ -6,6 +6,7 @@ import Link from "next/link"
 import { DitherPanel } from "@/components/site/site-dither"
 import { Button } from "@/components/ui/button"
 import type { DitherPattern } from "@/components/ui/dither"
+import UpdateBadges from "@/components/updates/UpdateBadges"
 import { formatDisplayDate } from "@/lib/format"
 import type { FocusContent } from "@/lib/focus"
 import type { UpdatePost } from "@/lib/updates"
@@ -76,9 +77,12 @@ export default function UpdatesIndex({
         <div className="card-grid lg:grid-cols-2 xl:grid-cols-3">
           {filtered.map((post, index) => (
             <DitherPanel key={post.slug} pattern={postPatterns[index % postPatterns.length]} className="surface-card-soft p-5 md:p-6">
-              <p className="text-[13px] uppercase tracking-[0.16em] text-primary">
-                {formatDisplayDate(post.date)} · {categoryLabels[post.category]}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-[13px] uppercase tracking-[0.16em] text-primary">
+                  {formatDisplayDate(post.sortDate)} · {categoryLabels[post.category]}
+                </p>
+                <UpdateBadges post={post} />
+              </div>
               <h2 className="card-title mt-3">
                 <Link href={`/updates/${post.slug}`} className="inline-flex min-h-11 items-center">
                   {post.title}
@@ -89,9 +93,9 @@ export default function UpdatesIndex({
                 <Button asChild variant="secondary" size="sm">
                   <Link href={`/updates/${post.slug}`}>Read update</Link>
                 </Button>
-                {post.cta && post.cta !== `/updates/${post.slug}` ? (
+                {post.ctaUrl && post.ctaUrl !== `/updates/${post.slug}` ? (
                   <Button asChild variant="ghost" size="sm">
-                    <Link href={post.cta}>{updateSecondaryCtaLabel(post.cta)}</Link>
+                    <Link href={post.ctaUrl}>{post.ctaLabel || updateSecondaryCtaLabel(post.ctaUrl)}</Link>
                   </Button>
                 ) : null}
               </div>

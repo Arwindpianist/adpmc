@@ -18,15 +18,15 @@ import {
   siteName,
   siteUrl,
 } from "@/lib/site-seo"
-import { getPublishedUpdates, getUpdateBySlug, updateMarkdownSource } from "@/lib/updates"
+import { getPublishedUpdates, resolvePublicUpdate, updateMarkdownSource } from "@/lib/updates"
 
 function faqMarkdown(items: typeof homeFaqItems): string {
   return items.map((item) => `### ${item.question}\n\n${faqAnswerPlainText(item)}`).join("\n\n")
 }
 
-export function homeMarkdown(): string {
+export async function homeMarkdown(): Promise<string> {
   const focus = getFocus()
-  const updates = getPublishedUpdates()
+  const updates = (await getPublishedUpdates())
     .slice(0, 3)
     .map((post) => `- [${post.title}](${siteUrl}/updates/${post.slug}) — ${post.summary}`)
     .join("\n")
@@ -128,9 +128,9 @@ export function goLocalMarkdown(): string {
   ].join("\n")
 }
 
-export function updatesIndexMarkdown(): string {
+export async function updatesIndexMarkdown(): Promise<string> {
   const focus = getFocus()
-  const posts = getPublishedUpdates()
+  const posts = (await getPublishedUpdates())
     .map(
       (post) =>
         `- [${post.title}](${siteUrl}/updates/${post.slug}) (${post.date}, ${post.category}, ${post.status}) — ${post.summary}`
@@ -153,20 +153,10 @@ export function updatesIndexMarkdown(): string {
   ].join("\n")
 }
 
-export function updatePostMarkdown(slug: string): string | undefined {
-  const post = getUpdateBySlug(slug)
-  if (!post) return undefined
-  return updateMarkdownSource(post)
+export async function updatePostMarkdown(slug: string): Promise<string | { redirect: string } | undefined> {
+  const resolved = await resolvePublicUpdate(slug)
+  if (resolved.type === "redirect") return { redirect: resolved.slug }
+  if (resolved.type === "missing") return undefined
+  return updateMarkdownSource(resolved.post)
 }
 
-export const markdownNotFoundBody = [
-  "# Not found",
-  "",
-  "This path is not a published page.",
-  "",
-  `- Sitemap: ${siteUrl}/sitemap.xml`,
-  `- Agent index: ${siteUrl}/llms.txt`,
-  `- Go Local: ${siteUrl}/go-local`,
-  `- Updates: ${siteUrl}/updates`,
-  "",
-].join("\n")

@@ -16,9 +16,9 @@ import { officeStackLayers } from "@/lib/go-local-content"
 import { authorizedPartnerCards } from "@/lib/partner-ecosystem"
 import { getLatestUpdates } from "@/lib/updates"
 
-export default function HomePage() {
+export default async function HomePage() {
   const focus = getFocus()
-  const latest = getLatestUpdates(3)
+  const latest = await getLatestUpdates(3)
   const problemPatterns = ["glow", "aurora", "waves"] as const
   const stackPatterns: DitherPattern[] = ["contour", "clouds", "meridian", "ridgeline"]
   const updatePatterns = ["veil", "dunes", "moonrise"] as const
@@ -173,7 +173,7 @@ export default function HomePage() {
                   </Link>
                 </h3>
                 <p className="mt-3 hidden text-sm leading-6 text-muted-foreground md:block">{post.summary}</p>
-                <p className="mt-3 text-[13px] text-muted-foreground">{formatDisplayDate(post.date)}</p>
+                <p className="mt-3 text-[13px] text-muted-foreground">{formatDisplayDate(post.sortDate)}</p>
               </DitherPanel>
             ))}
           </div>
