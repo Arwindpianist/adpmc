@@ -183,6 +183,7 @@ export async function sendTestCampaignAction(input: CampaignInput): Promise<CrmR
   const origin = await emailOrigin()
   const message = buildMessage(
     {
+      kind: "campaign",
       subject: `[Test] ${parsed.data.subject}`,
       previewText: parsed.data.previewText,
       bodyMarkdown: parsed.data.bodyMarkdown,

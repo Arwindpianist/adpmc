@@ -55,6 +55,8 @@ export default function CampaignComposer({
   const previewHtml = useMemo(() => {
     if (!preview) return ""
     return renderEmail({
+      kind: "campaign",
+      assetBase: "",
       subject: subject || "Untitled email",
       previewText,
       bodyMarkdown: body || "Your email body will appear here.",

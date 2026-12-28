@@ -217,6 +217,7 @@ export async function processCampaignBatch(id: string, origin: string): Promise<
   const batch = recipients.slice(0, Math.min(BATCH_SIZE, capacity))
   const button = await campaignButton(campaign.linkedUpdateId)
   const content = {
+    kind: "campaign" as const,
     subject: campaign.subject,
     previewText: campaign.previewText,
     bodyMarkdown: campaign.bodyMarkdown,

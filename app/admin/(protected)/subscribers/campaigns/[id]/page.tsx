@@ -33,6 +33,8 @@ export default async function CampaignPage({
 
   const [sends, button, { send }] = await Promise.all([listCampaignSends(id), campaignButton(row.linkedUpdateId), searchParams])
   const { html } = renderEmail({
+    kind: "campaign",
+    assetBase: "",
     subject: row.subject,
     previewText: row.previewText,
     bodyMarkdown: row.bodyMarkdown,
