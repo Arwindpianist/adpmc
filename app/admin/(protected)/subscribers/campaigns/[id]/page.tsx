@@ -10,7 +10,7 @@ import { siteUrl } from "@/lib/site-seo"
 
 import { composerData } from "../composer-data"
 
-export const maxDuration = 120
+export const maxDuration = 60
 
 export default async function CampaignPage({
   params,

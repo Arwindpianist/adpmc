@@ -39,3 +39,5 @@ next-env.d.ts
 # large video files - only exclude the promo file
 public/videos/TicketOS Promo.webp
 public/videos/TicketOS-Promo.webp
+.cursor/
+.cursor/plans/copy_interaction_pass_72bcb359.plan.md

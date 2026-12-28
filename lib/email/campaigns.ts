@@ -12,7 +12,7 @@ export const BATCH_SIZE = 10
 export const BATCH_PAUSE_MS = 2000
 export const DAILY_SEND_LIMIT = 200
 
-const LEASE_MS = 5 * 60_000
+const LEASE_MS = 90_000
 const STALE_CLAIM_MS = LEASE_MS
 
 export function toCampaignView(row: EmailCampaignRow, now = new Date()): CampaignView {
@@ -223,7 +223,8 @@ export async function processCampaignBatch(id: string, origin: string): Promise<
     button,
   }
 
-  const deadline = Date.now() + 40_000
+  // Leaves headroom inside the 60s function limit for the email in flight.
+  const deadline = now.getTime() + 25_000
   for (const recipient of batch) {
     if (Date.now() > deadline) break
     const [claim] = await db

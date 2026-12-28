@@ -34,7 +34,7 @@ function getTransporter(auth: { user: string; pass: string }) {
       maxConnections: 1,
       connectionTimeout: 10_000,
       greetingTimeout: 10_000,
-      socketTimeout: 20_000,
+      socketTimeout: 15_000,
       auth,
     })
   }
