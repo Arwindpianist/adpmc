@@ -12,7 +12,7 @@
     "postbuild": "node --experimental-strip-types scripts/postbuild.ts",
     "db:migrate": "node --experimental-strip-types scripts/migrate.ts",
     "db:seed": "node --experimental-strip-types scripts/seed.ts",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

@@ -712,13 +712,20 @@ export function buildRouteMetadata(pathname: string): Metadata {
   }
 }
 
+/** Stable URL for an article's generated social image (rewritten in next.config.mjs). */
+export function updateSocialImageUrl(slug: string): string {
+  return `${siteUrl}/updates/${slug}/opengraph-image`
+}
+
 export function buildUpdateArticleMetadata(input: {
+  slug: string
   title: string
   description: string
   canonical: string
   datePublished: string
   lastUpdated: string
 }): Metadata {
+  const image = { url: updateSocialImageUrl(input.slug), width: 1200, height: 630, alt: input.title, type: "image/png" }
   return {
     title: input.title,
     description: input.description,
@@ -730,13 +737,12 @@ export function buildUpdateArticleMetadata(input: {
       url: input.canonical,
       publishedTime: input.datePublished,
       modifiedTime: input.lastUpdated,
-      images: [defaultOgImage],
     },
     twitter: {
       card: "summary_large_image",
       title: input.title,
       description: input.description,
-      images: [defaultOgImage.url],
+      images: [image],
     },
     robots: publicIndexRobots,
     other: {
@@ -938,6 +944,7 @@ export function getBlogPostingJsonLd(input: {
     headline: input.title,
     description: input.description,
     url,
+    image: updateSocialImageUrl(input.slug),
     datePublished: input.datePublished,
     dateModified: input.dateModified,
     author: { "@id": schemaIds.person },

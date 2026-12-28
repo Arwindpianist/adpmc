@@ -10,8 +10,9 @@ import { useUnsavedChangesGuard } from "@/components/admin/useUnsavedChangesGuar
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import ArticleBody from "@/components/updates/ArticleBody"
 import { toMytInputValue } from "@/lib/format"
-import { markdownToSafeHtml } from "@/lib/markdown"
+import { renderArticle } from "@/lib/markdown"
 import { slugifyTitle } from "@/lib/update-slug"
 import type { UpdatePost } from "@/lib/updates"
 
@@ -47,12 +48,10 @@ export default function UpdateEditor({ post, defaultPublishedAt }: { post?: Upda
   const [dirty, setDirty] = useState(false)
   const setGuardBypass = useUnsavedChangesGuard(dirty, formRef)
 
-  const previewHtml = useMemo(() => markdownToSafeHtml(body), [body])
+  const previewArticle = useMemo(() => renderArticle(body), [body])
+  const wordCount = useMemo(() => body.trim().split(/\s+/).filter(Boolean).length, [body])
+  const needsHeadings = wordCount >= 400 && previewArticle.headings.length === 0
   const fieldErrors = state.fieldErrors ?? {}
-
-  useEffect(() => {
-    if (!slugTouched) setSlug(slugifyTitle(title))
-  }, [slugTouched, title])
 
   useEffect(() => {
     if (state.ok && state.message) toast(state.message)
@@ -148,7 +147,10 @@ export default function UpdateEditor({ post, defaultPublishedAt }: { post?: Upda
             id="title"
             name="title"
             value={title}
-            onChange={(event) => setTitle(event.target.value)}
+            onChange={(event) => {
+              setTitle(event.target.value)
+              if (!slugTouched) setSlug(slugifyTitle(event.target.value))
+            }}
             required
             aria-invalid={Boolean(fieldErrors.title?.[0])}
             aria-describedby={fieldErrors.title?.[0] ? "title-error" : undefined}
@@ -319,12 +321,34 @@ export default function UpdateEditor({ post, defaultPublishedAt }: { post?: Upda
               value={body}
               onChange={(event) => setBody(event.target.value)}
               className="min-h-[28rem] font-mono text-sm"
+              aria-describedby="body-help"
             />
             {fieldErrors.body?.[0] ? <p className="mt-2 text-sm text-destructive">{fieldErrors.body[0]}</p> : null}
+            <div id="body-help" className="mt-3 space-y-1.5 text-sm leading-relaxed text-muted-foreground">
+              <p>
+                <code className="text-heading">## Heading</code> lines build the table of contents.
+              </p>
+              <p>
+                Start a quote with <code className="text-heading">&gt; [!NOTE]</code>,{" "}
+                <code className="text-heading">&gt; [!TIP]</code> or <code className="text-heading">&gt; [!QUOTE]</code>{" "}
+                for a callout.
+              </p>
+              <p>
+                End with <code className="text-heading">Warm regards,</code> followed by{" "}
+                <code className="text-heading">**Your Name**</code> and an optional role line for an author card.
+              </p>
+            </div>
+            <p aria-live="polite" className={needsHeadings ? "mt-3 rounded-lg border border-border bg-secondary px-3 py-2 text-sm text-heading" : ""}>
+              {needsHeadings
+                ? "This post is getting long. Adding a few ## headings would give readers a table of contents."
+                : ""}
+            </p>
           </div>
-          <div className={!preview ? "hidden xl:block" : ""}>
+          <div className={!preview ? "hidden min-w-0 xl:block" : "min-w-0"}>
             <p className="mb-2 text-sm font-medium text-heading">Preview</p>
-            <div className="prose-office article-measure min-h-[28rem] rounded-[12px] border border-border bg-card p-4" dangerouslySetInnerHTML={{ __html: previewHtml }} />
+            <div className="min-h-[28rem] rounded-[12px] border border-border bg-card p-4">
+              <ArticleBody html={previewArticle.html} signOff={previewArticle.signOff} />
+            </div>
           </div>
         </div>
         <div>

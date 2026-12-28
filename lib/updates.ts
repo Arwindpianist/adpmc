@@ -4,8 +4,7 @@ import { unstable_cache } from "next/cache"
 import { db } from "@/lib/db"
 import { slugRedirects, updates, type UpdateRow } from "@/lib/db/schema"
 import { estimateReadingMinutes, isWithinDays, toIsoDate } from "@/lib/format"
-import { extractMarkdownHeadings, markdownToSafeHtml } from "@/lib/markdown"
-import { escapeXml } from "@/lib/markdown"
+import { escapeXml, renderArticle, type ArticleSignOff } from "@/lib/markdown"
 import { siteName, siteUrl } from "@/lib/site-seo"
 
 export type UpdateCategory = "focus" | "notes" | "offerings"
@@ -36,6 +35,7 @@ export type UpdatePost = {
   isNew: boolean
   isUpdated: boolean
   headings: { id: string; text: string }[]
+  signOff: ArticleSignOff | null
 }
 
 export const UPDATES_CACHE_TAG = "updates"
@@ -51,6 +51,7 @@ export function mapUpdateRow(row: UpdateRow, now = new Date()): UpdatePost {
   const sortAt = laterDate(publishedAt, lastMajorUpdateAt)
   const keyPoints = (row.keyPoints ?? []).map((item) => item.trim()).filter(Boolean)
   const body = row.body.trim()
+  const rendered = renderArticle(body)
   return {
     id: row.id,
     slug: row.slug,
@@ -58,7 +59,7 @@ export function mapUpdateRow(row: UpdateRow, now = new Date()): UpdatePost {
     category: row.category,
     summary: row.summary,
     body,
-    html: markdownToSafeHtml(body).replace(/^\s*<h1>[\s\S]*?<\/h1>/, ""),
+    html: rendered.html,
     keyPoints,
     ctaLabel: row.ctaLabel,
     ctaUrl: row.ctaUrl,
@@ -75,7 +76,8 @@ export function mapUpdateRow(row: UpdateRow, now = new Date()): UpdatePost {
     readingMinutes: estimateReadingMinutes(body),
     isNew: isWithinDays(publishedAt, 14, now),
     isUpdated: isWithinDays(lastMajorUpdateAt, 14, now),
-    headings: extractMarkdownHeadings(body, 2),
+    headings: rendered.headings,
+    signOff: rendered.signOff,
   }
 }
 
@@ -88,7 +90,7 @@ async function loadActiveUpdates(): Promise<UpdatePost[]> {
   return sortByActivity(rows.map((row) => mapUpdateRow(row)))
 }
 
-const getCachedActiveUpdates = unstable_cache(loadActiveUpdates, ["active-updates"], {
+const getCachedActiveUpdates = unstable_cache(loadActiveUpdates, ["active-updates-v2"], {
   tags: [UPDATES_CACHE_TAG],
   revalidate: 3600,
 })
@@ -115,7 +117,7 @@ export async function getLatestUpdates(limit = 3): Promise<UpdatePost[]> {
 export async function getRelatedUpdates(post: UpdatePost, limit = 3): Promise<UpdatePost[]> {
   const posts = await getPublishedUpdates()
   const sameCategory = posts.filter((item) => item.category === post.category && item.slug !== post.slug)
-  if (sameCategory.length >= 2) return sameCategory.slice(0, limit)
+  if (sameCategory.length >= limit) return sameCategory.slice(0, limit)
   const extras = posts.filter((item) => item.slug !== post.slug && item.category !== post.category)
   return [...sameCategory, ...extras].slice(0, limit)
 }

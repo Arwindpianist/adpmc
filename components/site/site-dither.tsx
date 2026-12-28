@@ -68,7 +68,7 @@ export function DitherPanel({
       className={cn("relative isolate overflow-hidden [&>*:not([data-dither-layer])]:relative [&>*:not([data-dither-layer])]:z-10", className, contentClassName)}
       {...props}
     >
-      <div data-dither-layer className="pointer-events-none absolute inset-0">
+      <div data-dither-layer aria-hidden className="pointer-events-none absolute inset-0">
         <SiteDither pattern={pattern} intensity={intensity} interactive={interactive} />
       </div>
       <div
@@ -77,6 +77,29 @@ export function DitherPanel({
         className="pointer-events-none absolute inset-0 z-[1] bg-[color-mix(in_srgb,var(--card)_72%,transparent)]"
       />
       {children}
+    </div>
+  )
+}
+
+/** A standalone decorative dither area with no content layered on top. */
+export function DitherAccent({
+  pattern,
+  className,
+  intensity = 0.55,
+}: {
+  pattern: DitherPattern
+  className?: string
+  intensity?: number
+}) {
+  return (
+    <div
+      aria-hidden
+      className={cn(
+        "pointer-events-none relative isolate overflow-hidden bg-[color-mix(in_srgb,var(--card)_90%,var(--primary)_10%)]",
+        className
+      )}
+    >
+      <SiteDither pattern={pattern} intensity={intensity} />
     </div>
   )
 }

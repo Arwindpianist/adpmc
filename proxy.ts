@@ -49,6 +49,7 @@ function isKnownPath(pathname: string): boolean {
   if (knownPages.has(pathname)) return true
   if (isAdminPath(pathname)) return true
   if (isUpdateArticlePath(pathname)) return true
+  if (/^\/updates\/[^/]+\/opengraph-image(-[a-z0-9]+)?$/.test(pathname)) return true
   if (pathname.startsWith("/markdown/")) return true
   return false
 }

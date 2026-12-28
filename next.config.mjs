@@ -7,6 +7,11 @@ const nextConfig = {
         source: "/updates/:slug.md",
         destination: "/markdown/updates/:slug",
       },
+      {
+        // Next.js suffixes metadata routes that live inside the (site) route group.
+        source: "/updates/:slug/opengraph-image",
+        destination: "/updates/:slug/opengraph-image-s7pzs1",
+      },
     ]
   },
   images: {

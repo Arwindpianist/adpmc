@@ -19,11 +19,11 @@ export default function UpdateBadges({
   return (
     <div className="flex flex-wrap gap-2">
       {showUpdated ? (
-        <Badge variant="secondary" className="normal-case tracking-normal">
+        <Badge variant="secondary" className="px-2.5 py-0.5 text-xs normal-case tracking-normal">
           Updated {formatDisplayDate(updatedAt)}
         </Badge>
       ) : (
-        <Badge className="normal-case tracking-normal">New</Badge>
+        <Badge className="px-2.5 py-0.5 text-xs normal-case tracking-normal">New</Badge>
       )}
     </div>
   )

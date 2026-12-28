@@ -44,7 +44,9 @@ export default function UpdatesAdminList({ posts: serverPosts }: { posts: Update
     [overrides, serverPosts]
   )
 
-  useEffect(() => {
+  const [syncedPosts, setSyncedPosts] = useState(serverPosts)
+  if (syncedPosts !== serverPosts) {
+    setSyncedPosts(serverPosts)
     setOverrides((current) => {
       const remaining = Object.entries(current).filter(([id, next]) => {
         const server = serverPosts.find((post) => post.id === id)
@@ -52,7 +54,7 @@ export default function UpdatesAdminList({ posts: serverPosts }: { posts: Update
       })
       return remaining.length === Object.keys(current).length ? current : Object.fromEntries(remaining)
     })
-  }, [serverPosts])
+  }
   const deleteButtonRef = useRef<HTMLButtonElement | null>(null)
   const confirmButtonRef = useRef<HTMLButtonElement | null>(null)
 

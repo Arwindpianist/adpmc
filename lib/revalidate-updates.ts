@@ -17,6 +17,7 @@ export function revalidateUpdateSurfaces(slugs: string[] = []) {
   for (const slug of slugs.filter(Boolean)) {
     revalidatePath(`/updates/${slug}`)
     revalidatePath(`/updates/${slug}.md`)
+    revalidatePath(`/updates/${slug}/opengraph-image-s7pzs1`)
     revalidatePath(`/markdown/updates/${slug}`)
   }
 }

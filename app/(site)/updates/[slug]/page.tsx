@@ -1,7 +1,7 @@
 import { notFound, permanentRedirect } from "next/navigation"
 
 import UpdateArticle from "@/components/updates/UpdateArticle"
-import { getBlogPostingJsonLd } from "@/lib/site-seo"
+import { getBlogPostingJsonLd, getBreadcrumbTrailJsonLd } from "@/lib/site-seo"
 import { getPublishedUpdateSlugs, getRelatedUpdates, resolvePublicUpdate } from "@/lib/updates"
 
 type UpdatePageProps = {
@@ -32,9 +32,17 @@ export default async function UpdatePostPage({ params }: UpdatePageProps) {
     dateModified: post.updated,
   })
 
+  const breadcrumb = getBreadcrumbTrailJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Focus & Updates", path: "/updates" },
+    { name: post.title, path: `/updates/${post.slug}` },
+  ])
+  const serialize = (value: Record<string, unknown>) => JSON.stringify(value).replace(/</g, "\\u003c")
+
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(breadcrumb) }} />
       <UpdateArticle post={post} related={related} />
     </>
   )

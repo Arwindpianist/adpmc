@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   if (resolved.type !== "post") notFound()
   const post = resolved.post
   return buildUpdateArticleMetadata({
+    slug: post.slug,
     title: post.title,
     description: post.summary,
     canonical: `${siteUrl}/updates/${post.slug}`,
