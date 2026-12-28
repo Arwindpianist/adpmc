@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import ArticleBody from "@/components/updates/ArticleBody"
 import ArticleShare from "@/components/updates/ArticleShare"
 import ArticleToc from "@/components/updates/ArticleToc"
+import BackToTop from "@/components/updates/BackToTop"
 import ReadingProgress from "@/components/updates/ReadingProgress"
 import UpdateBadges, { categoryLabel } from "@/components/updates/UpdateBadges"
 import UpdateCard from "@/components/updates/UpdateCard"
@@ -15,7 +16,18 @@ import type { UpdatePost } from "@/lib/updates"
 import { cn } from "@/lib/utils"
 
 const quietLink =
-  "inline-flex min-h-11 items-center gap-2 rounded-md px-1 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+  "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-1 text-[13px] text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-2 sm:text-sm"
+
+function QuietLabel({ short, full }: { short: string; full: string }) {
+  return (
+    <>
+      <span aria-hidden className="sm:hidden">
+        {short}
+      </span>
+      <span className="sr-only sm:not-sr-only">{full}</span>
+    </>
+  )
+}
 
 const crumbLink =
   "inline-flex min-h-8 items-center rounded-sm text-muted-foreground underline-offset-4 hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -68,13 +80,15 @@ export default function UpdateArticle({ post, related }: { post: UpdatePost; rel
                 </li>
               </ol>
             </nav>
-            <h1 className={cn("article-title mt-1 sm:mt-4", longTitle && "article-title-long")}>{post.title}</h1>
+            <h1 tabIndex={-1} className={cn("article-title mt-1 sm:mt-4", longTitle && "article-title-long")}>
+              {post.title}
+            </h1>
             {post.summary ? <p className="article-lead mt-2.5 sm:mt-5">{post.summary}</p> : null}
             <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border pt-2.5 leading-5 text-[13px] text-muted-foreground sm:mt-6 sm:gap-x-4 sm:pt-5 sm:text-sm">
               <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
                 {categoryLabel(post.category)}
               </span>
-              <UpdateBadges post={post} />
+              <UpdateBadges post={updatedAt ? { ...post, isUpdated: false } : post} />
               {post.signOff ? (
                 <span>
                   By <span className="font-medium text-heading">{post.signOff.name}</span>
@@ -125,10 +139,11 @@ export default function UpdateArticle({ post, related }: { post: UpdatePost; rel
               aria-labelledby="article-cta-heading"
               className="surface-card grid overflow-hidden md:grid-cols-[minmax(0,1fr)_11rem]"
             >
+              <DitherAccent pattern="horizon" intensity={0.7} className="h-16 border-b border-border md:hidden" />
               <DitherAccent
                 pattern="sunset"
                 intensity={0.6}
-                className="h-12 border-b border-border md:order-last md:h-auto md:border-b-0 md:border-l"
+                className="hidden border-l border-border md:order-last md:block"
               />
               <div className="min-w-0 bg-card p-5 sm:p-8">
                 <p className="section-kicker">Next step</p>
@@ -144,21 +159,21 @@ export default function UpdateArticle({ post, related }: { post: UpdatePost; rel
               </div>
             </section>
 
-            <div className="flex flex-wrap items-center justify-between gap-x-4 rounded-[16px] border border-border bg-card px-4 py-1">
-              <div className="flex flex-wrap gap-x-4">
+            <div className="grid grid-cols-[repeat(3,minmax(0,auto))] items-center justify-between gap-1 rounded-[16px] border border-border bg-card px-2 py-1 sm:flex sm:flex-wrap sm:justify-between sm:gap-x-4 sm:px-4">
+              <div className="contents sm:flex sm:flex-wrap sm:gap-x-4">
                 <a href={`/updates/${post.slug}.md`} className={quietLink}>
-                  <FileText size={16} aria-hidden />
-                  View as Markdown
+                  <FileText size={16} aria-hidden className="shrink-0" />
+                  <QuietLabel short="Markdown" full="View as Markdown" />
                 </a>
                 <a href="/updates/rss.xml" className={quietLink}>
-                  <Rss size={16} aria-hidden />
-                  Subscribe via RSS
+                  <Rss size={16} aria-hidden className="shrink-0" />
+                  <QuietLabel short="RSS" full="Subscribe via RSS" />
                 </a>
               </div>
-              <a href="#article-top" className={quietLink}>
-                <ArrowUp size={16} aria-hidden />
-                Back to top
-              </a>
+              <BackToTop className={quietLink}>
+                <ArrowUp size={16} aria-hidden className="shrink-0" />
+                <QuietLabel short="Top" full="Back to top" />
+              </BackToTop>
             </div>
           </div>
 

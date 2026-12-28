@@ -818,6 +818,18 @@ body::before {
   .article-page {
     padding-top: 24px;
     padding-bottom: 48px;
+    /* Larger than the header, so a native jump to #article-top lands at the top of the page. */
+    scroll-margin-top: 100vh;
+  }
+
+  .article-title:focus {
+    outline: none;
+  }
+
+  .article-title:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 
   .article-title {
@@ -1037,6 +1049,29 @@ body::before {
 
   .article-prose .article-feature-body p {
     margin-block: 0.6rem 0;
+  }
+
+  @media (max-width: 639.98px) {
+    .article-prose .article-feature {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .article-prose .article-feature::before {
+      position: static;
+    }
+
+    .article-prose .article-feature-label {
+      padding-top: 0;
+    }
+
+    .article-prose .article-feature-body {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
   }
 
   .article-prose .article-callout {

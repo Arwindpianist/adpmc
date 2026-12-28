@@ -5,9 +5,23 @@ import Lenis from "lenis"
 
 const mq = "(min-width: 768px)"
 
-function scrollToHash(lenis: Lenis | null, hash: string) {
+function scrollToHash(lenis: Lenis | null, hash: string, immediate = false, focus = false) {
   const id = hash.replace(/^#/, "")
   if (!id) return
+  if (id === "article-top") {
+    const article = [...document.querySelectorAll<HTMLElement>("#article-top")].find(
+      (node) => node.getClientRects().length > 0
+    )
+    if (!article) return
+    if (focus) article.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true })
+    if (lenis) {
+      lenis.scrollTo(0, { immediate, force: true })
+    } else {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      window.scrollTo({ top: 0, behavior: immediate || reduce ? "instant" : "smooth" })
+    }
+    return
+  }
   const el = document.getElementById(id)
   if (!el) return
   if (lenis) {
@@ -50,17 +64,23 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
       if (!url.hash) return
       event.preventDefault()
       history.pushState(null, "", url.hash)
-      scrollToHash(lenis, url.hash)
+      scrollToHash(lenis, url.hash, false, true)
     }
 
     const onHash = () => scrollToHash(lenis, window.location.hash)
+    const onArticleTop = () => {
+      if (window.location.hash === "#article-top") scrollToHash(lenis, "#article-top", true)
+    }
 
     const m = window.matchMedia(mq)
     start()
     m.addEventListener("change", start)
     document.addEventListener("click", onClick)
     window.addEventListener("hashchange", onHash)
-    if (window.location.hash) {
+    window.addEventListener("article-top-ready", onArticleTop)
+    if (window.location.hash === "#article-top") {
+      onArticleTop()
+    } else if (window.location.hash) {
       window.setTimeout(onHash, 50)
     }
 
@@ -68,6 +88,7 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
       m.removeEventListener("change", start)
       document.removeEventListener("click", onClick)
       window.removeEventListener("hashchange", onHash)
+      window.removeEventListener("article-top-ready", onArticleTop)
       lenis?.destroy()
       lenis = null
     }
