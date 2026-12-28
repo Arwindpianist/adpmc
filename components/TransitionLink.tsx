@@ -13,8 +13,19 @@ type ViewTransitionDocument = Document & {
   startViewTransition?: (updateCallback: () => void) => { finished: Promise<void> }
 }
 
-const isModifiedEvent = (event: React.MouseEvent<HTMLAnchorElement>) =>
+export const isModifiedEvent = (event: React.MouseEvent<HTMLAnchorElement>) =>
   event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0
+
+export function pushWithTransition(router: { push: (href: string) => void }, href: string) {
+  const transitionDocument = document as ViewTransitionDocument
+  if (!transitionDocument.startViewTransition) {
+    router.push(href)
+    return
+  }
+  transitionDocument.startViewTransition(() => {
+    router.push(href)
+  })
+}
 
 const TransitionLink = React.forwardRef<HTMLAnchorElement, TransitionLinkProps>(
   ({ href, onClick, target, disableTransition = false, ...props }, ref) => {
@@ -38,9 +49,7 @@ const TransitionLink = React.forwardRef<HTMLAnchorElement, TransitionLinkProps>(
       }
 
       event.preventDefault()
-      transitionDocument.startViewTransition(() => {
-        router.push(href)
-      })
+      pushWithTransition(router, href)
     }
 
     return <Link ref={ref} href={href} target={target} onClick={handleClick} {...props} />

@@ -72,8 +72,14 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
       if (window.location.hash === "#article-top") scrollToHash(lenis, "#article-top", true)
     }
 
+    const onScrollLock = (event: Event) => {
+      if ((event as CustomEvent<boolean>).detail) lenis?.stop()
+      else lenis?.start()
+    }
+
     const m = window.matchMedia(mq)
     start()
+    window.addEventListener("site-scroll-lock", onScrollLock)
     m.addEventListener("change", start)
     document.addEventListener("click", onClick)
     window.addEventListener("hashchange", onHash)
@@ -86,6 +92,7 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
 
     return () => {
       m.removeEventListener("change", start)
+      window.removeEventListener("site-scroll-lock", onScrollLock)
       document.removeEventListener("click", onClick)
       window.removeEventListener("hashchange", onHash)
       window.removeEventListener("article-top-ready", onArticleTop)
