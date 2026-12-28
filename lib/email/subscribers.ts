@@ -44,6 +44,7 @@ export function toSubscriberView(row: SubscriberRow): SubscriberView {
     name: row.name ?? "",
     status: row.status,
     source: row.source,
+    ref: row.ref,
     tags: row.tags,
     notes: row.notes ?? "",
     createdAt: row.createdAt.toISOString(),
@@ -133,6 +134,7 @@ export async function requestSubscription(input: {
   email: string
   name: string | null
   source: SubscriberSource
+  ref?: string | null
 }): Promise<{ subscriber: SubscriberRow; token: string } | null> {
   const now = new Date()
   const token = newToken()
@@ -145,6 +147,7 @@ export async function requestSubscription(input: {
       email: input.email,
       name: input.name,
       source: input.source,
+      ref: input.ref ?? null,
       status: "pending",
       consentAt: now,
       confirmTokenHash,
@@ -159,6 +162,7 @@ export async function requestSubscription(input: {
         confirmedAt: null,
         updatedAt: now,
         ...(input.name ? { name: sql`coalesce(${subscribers.name}, ${input.name})` } : {}),
+        ...(input.ref ? { ref: sql`coalesce(${subscribers.ref}, ${input.ref})` } : {}),
       },
       setWhere: sql`${subscribers.status} = 'unsubscribed' or (${subscribers.status} = 'pending' and (${subscribers.consentAt} is null or ${subscribers.consentAt} < ${cooldown}::timestamptz))`,
     })

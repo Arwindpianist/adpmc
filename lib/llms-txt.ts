@@ -23,6 +23,7 @@ const PUBLIC_SITEMAP_PATHS = [
   "/go-local",
   "/msp",
   "/networking",
+  "/newsletter",
   "/partners",
   "/platforms",
   "/privacy",

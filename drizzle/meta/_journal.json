@@ -22,6 +22,13 @@
       "when": 1767043200000,
       "tag": "0002_email_crm",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1767129600000,
+      "tag": "0003_newsletter_and_campaign_name",
+      "breakpoints": true
     }
   ]
 }

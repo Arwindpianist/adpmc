@@ -91,6 +91,7 @@ type RouteSeo = {
   twitterTitle?: string
   twitterDescription?: string
   robots?: Metadata["robots"]
+  ogImage?: { url: string; width: number; height: number; alt: string; type: string }
 }
 
 export const routeSeo: Record<string, RouteSeo> = {
@@ -133,6 +134,26 @@ export const routeSeo: Record<string, RouteSeo> = {
     openGraphDescription: "Monthly focus and published notes for Malaysian SME offices.",
     twitterTitle: "Focus & Updates",
     twitterDescription: "Monthly focus and published notes for Malaysian SME offices.",
+    robots: publicIndexRobots,
+  },
+  "/newsletter": {
+    canonical: `${siteUrl}/newsletter`,
+    title: "Go Local newsletter",
+    description:
+      "Join the Go Local newsletter from Arwindpianist: practical notes on bringing servers, storage and AI back to the office. About 1–2 emails a month.",
+    keywords: ["Go Local newsletter", "office IT newsletter", "private AI", "SME IT Malaysia"],
+    lastUpdated: "2026-12-28",
+    openGraphTitle: "Join the Go Local newsletter",
+    openGraphDescription: "Practical notes on office servers, storage and AI: costs, hardware and what actually works. 1–2 emails a month.",
+    twitterTitle: "Join the Go Local newsletter",
+    twitterDescription: "Practical notes on office servers, storage and AI: costs, hardware and what actually works. 1–2 emails a month.",
+    ogImage: {
+      url: `${siteUrl}/og/newsletter.png`,
+      width: 1200,
+      height: 630,
+      alt: "Join the Go Local newsletter from Arwindpianist",
+      type: "image/png",
+    },
     robots: publicIndexRobots,
   },
   "/privacy": {
@@ -672,7 +693,7 @@ export function buildRouteMetadata(pathname: string): Metadata {
     title: route.openGraphTitle ?? `${route.title} - ${siteName}`,
     description: route.openGraphDescription ?? route.description,
     url: route.canonical,
-    images: [defaultOgImage],
+    images: [route.ogImage ?? defaultOgImage],
   }
 
   const openGraph: NonNullable<Metadata["openGraph"]> = isArticlePage
@@ -699,7 +720,7 @@ export function buildRouteMetadata(pathname: string): Metadata {
       card: "summary_large_image",
       title: route.twitterTitle ?? route.title,
       description: route.twitterDescription ?? route.description,
-      images: [defaultOgImage.url],
+      images: [route.ogImage ?? defaultOgImage.url],
     },
     robots:
       route.robots ?? {

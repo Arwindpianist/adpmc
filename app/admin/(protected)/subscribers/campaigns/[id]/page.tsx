@@ -4,7 +4,7 @@ import { z } from "zod"
 import CampaignComposer from "@/components/admin/crm/CampaignComposer"
 import CampaignDetail from "@/components/admin/crm/CampaignDetail"
 import { getAdminSession } from "@/lib/admin-auth"
-import { BATCH_PAUSE_MS, campaignButton, getCampaign, listCampaignSends, toCampaignView } from "@/lib/email/campaigns"
+import { campaignButton, getCampaign, listCampaignSends, toCampaignView } from "@/lib/email/campaigns"
 import { renderEmail } from "@/lib/email/template"
 import { siteUrl } from "@/lib/site-seo"
 
@@ -48,7 +48,6 @@ export default async function CampaignPage({
       initial={campaign}
       sends={sends.map((item) => ({ id: item.id, toEmail: item.toEmail, status: item.status, error: item.error }))}
       html={html}
-      pauseMs={BATCH_PAUSE_MS}
       autoStart={send === "1" && (campaign.status === "paused" || campaign.status === "sending")}
     />
   )

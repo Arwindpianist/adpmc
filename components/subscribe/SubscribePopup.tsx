@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
+import { usePathname } from "next/navigation"
 import { X } from "lucide-react"
 
 import { DitherAccent } from "@/components/site/site-dither"
@@ -11,6 +12,9 @@ const STORAGE_KEY = "adpmc-subscribe-dismissed-at"
 const DISMISS_MS = 30 * 24 * 60 * 60 * 1000
 const DELAY_MS = 20_000
 const SCROLL_TRIGGER = 0.45
+const CARD_VISIBLE = 0.5
+
+export const isNewsletterPath = (pathname: string) => pathname === "/newsletter" || pathname.startsWith("/newsletter/")
 
 function isSuppressed(): boolean {
   if (document.cookie.split("; ").some((cookie) => cookie.startsWith(`${SUBSCRIBED_COOKIE}=`))) return true
@@ -31,40 +35,71 @@ export function rememberSubscribeDismissal() {
 }
 
 export default function SubscribePopup() {
+  const pathname = usePathname()
+  const hidden = isNewsletterPath(pathname)
   const [open, setOpen] = useState(false)
   const panelRef = useRef<HTMLElement>(null)
   const returnFocusRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
-    if (isSuppressed()) return
+    if (hidden || isSuppressed()) return
     let done = false
     let triggered = false
+    const observed = new Set<Element>()
+
+    // A card taller than the screen can't reach 50% of itself, so half the screen also counts.
+    const cardVisible = (card: Element) => {
+      const rect = card.getBoundingClientRect()
+      if (rect.height <= 0) return false
+      const shown = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0)
+      return shown >= Math.min(rect.height, window.innerHeight) * CARD_VISIBLE
+    }
+
+    const observer = new IntersectionObserver(
+      () => {
+        if (triggered) show()
+      },
+      { threshold: [0, 0.25, CARD_VISIBLE, 0.75, 1] }
+    )
+
+    const observeCards = () => {
+      for (const card of observed) {
+        if (card.isConnected) continue
+        observer.unobserve(card)
+        observed.delete(card)
+      }
+      for (const card of document.querySelectorAll("[data-subscribe-card]")) {
+        if (observed.has(card)) continue
+        observed.add(card)
+        observer.observe(card)
+      }
+    }
+
     const cleanup = () => {
       done = true
       window.clearTimeout(timer)
       window.removeEventListener("scroll", onScroll)
+      observer.disconnect()
     }
-    const inlineCardVisible = () =>
-      [...document.querySelectorAll("[data-subscribe-card]")].some((card) => {
-        const rect = card.getBoundingClientRect()
-        return rect.height > 0 && rect.top < window.innerHeight && rect.bottom > 0
-      })
     const show = () => {
       if (done) return
       triggered = true
-      // Wait while the inline signup card is already on screen.
-      if (inlineCardVisible()) return
+      observeCards()
+      // Wait while an inline signup card is substantially on screen.
+      if ([...observed].some(cardVisible)) return
       cleanup()
       if (!isSuppressed()) setOpen(true)
     }
     const onScroll = () => {
+      observeCards()
       const max = document.documentElement.scrollHeight - window.innerHeight
       if (triggered || (max > 0 && window.scrollY / max >= SCROLL_TRIGGER)) show()
     }
     const timer = window.setTimeout(show, DELAY_MS)
+    observeCards()
     window.addEventListener("scroll", onScroll, { passive: true })
     return cleanup
-  }, [])
+  }, [hidden, pathname])
 
   const close = useCallback(() => {
     rememberSubscribeDismissal()
@@ -88,7 +123,7 @@ export default function SubscribePopup() {
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [open, close])
 
-  if (!open) return null
+  if (!open || hidden) return null
 
   return (
     <section

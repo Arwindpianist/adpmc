@@ -8,15 +8,24 @@ import { deleteUpdateAction, toggleUpdateStatusAction } from "@/app/admin/action
 import UpdateBadges, { categoryLabel } from "@/components/updates/UpdateBadges"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { EmailUpdateButton } from "@/components/admin/crm/EmailUpdateSheet"
+import { Pill } from "@/components/admin/crm/ui"
 import StatusSwitch from "@/components/admin/StatusSwitch"
 import { useToast } from "@/components/admin/ToastProvider"
-import { formatDisplayDate } from "@/lib/format"
+import type { EmailedUpdate } from "@/lib/email/shared"
+import { formatDayMonth, formatDisplayDate } from "@/lib/format"
 import type { UpdatePost } from "@/lib/updates"
 
 const categories = ["all", "focus", "notes", "offerings"] as const
 const statuses = ["all", "active", "inactive"] as const
 
-export default function UpdatesAdminList({ posts: serverPosts }: { posts: UpdatePost[] }) {
+export default function UpdatesAdminList({
+  posts: serverPosts,
+  emailed,
+}: {
+  posts: UpdatePost[]
+  emailed: Record<string, EmailedUpdate>
+}) {
   const router = useRouter()
   const toast = useToast()
   const [query, setQuery] = useState("")
@@ -202,6 +211,12 @@ export default function UpdatesAdminList({ posts: serverPosts }: { posts: Update
                       {post.status}
                     </span>
                     <UpdateBadges post={post} />
+                    {emailed[post.id] ? (
+                      <Pill tone="teal">
+                        Emailed {formatDayMonth(emailed[post.id].date)} · {emailed[post.id].people}{" "}
+                        {emailed[post.id].people === 1 ? "person" : "people"}
+                      </Pill>
+                    ) : null}
                   </div>
                   <h2 className="card-title mt-3">{post.title}</h2>
                   <p className="mt-2 text-sm text-muted-foreground">Last edited {formatDisplayDate(post.updatedAt)}</p>
@@ -221,6 +236,7 @@ export default function UpdatesAdminList({ posts: serverPosts }: { posts: Update
                       Hidden
                     </Button>
                   )}
+                  <EmailUpdateButton updateId={post.id} title={post.title} active={post.status === "active"} />
                   <StatusSwitch
                     checked={post.status === "active"}
                     busy={togglingIds.includes(post.id)}

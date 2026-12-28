@@ -25,6 +25,7 @@ const knownPages = new Set([
   "/oauth/zoho/callback",
   "/go-local",
   "/updates",
+  "/newsletter",
   "/privacy",
   "/subscribe/confirm",
   "/unsubscribe",

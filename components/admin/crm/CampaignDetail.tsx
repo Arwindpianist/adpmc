@@ -1,16 +1,18 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 
-import { pauseCampaignAction, processCampaignBatchAction, retryCampaignAction } from "@/app/admin/crm-actions"
+import { retryCampaignAction } from "@/app/admin/crm-actions"
+import { useCampaignRunner } from "@/components/admin/crm/CampaignRunner"
 import { EmailPreview, Pill } from "@/components/admin/crm/ui"
 import { useToast } from "@/components/admin/ToastProvider"
 import { Button } from "@/components/ui/button"
 import {
   audienceLabel,
+  campaignName,
   campaignStatusLabel,
+  campaignTone,
   pauseMessage,
   SEND_STATUS_LABELS,
   type CampaignView,
@@ -20,101 +22,65 @@ import { formatDisplayDate } from "@/lib/format"
 
 export type SendView = { id: string; toEmail: string; status: SendStatus; error: string | null }
 
-export function campaignTone(campaign: CampaignView) {
-  if (campaign.status === "failed") return "red" as const
-  if (campaign.status === "sent" && campaign.sentCount > 0) return "green" as const
-  if (campaign.status === "draft") return "muted" as const
-  return "teal" as const
-}
-
 export default function CampaignDetail({
   initial,
   sends,
   html,
-  pauseMs,
   autoStart,
+  embedded = false,
 }: {
   initial: CampaignView
   sends: SendView[]
   html: string
-  pauseMs: number
   autoStart: boolean
+  embedded?: boolean
 }) {
-  const router = useRouter()
   const toast = useToast()
-  const [campaign, setCampaign] = useState(initial)
-  const [running, setRunning] = useState(false)
-  const [error, setError] = useState("")
-  const active = useRef(false)
-  const stopRequested = useRef(false)
-  const mounted = useRef(true)
+  const { runs, start, pause, watch } = useCampaignRunner()
+  const run = runs[initial.id]
+  const running = run?.running ?? false
+  const elsewhere = run?.elsewhere ?? false
+  const [retryError, setRetryError] = useState("")
+  const [seenInitial, setSeenInitial] = useState(initial)
+  const [preferInitial, setPreferInitial] = useState(!embedded && !running && !elsewhere)
 
-  const run = useCallback(async () => {
-    if (active.current) return
-    active.current = true
-    stopRequested.current = false
-    setRunning(true)
-    setError("")
-    setCampaign((current) => ({ ...current, status: "sending", pauseReason: null }))
-    try {
-      while (mounted.current && !stopRequested.current) {
-        const result = await processCampaignBatchAction(initial.id)
-        if (!result) throw new Error("Campaign not found.")
-        if (!mounted.current) return
-        setCampaign(result.campaign)
-        if (result.done) break
-        if (stopRequested.current) break
-        await new Promise((resolve) => window.setTimeout(resolve, pauseMs))
-      }
-      if (stopRequested.current && mounted.current) {
-        await pauseCampaignAction(initial.id)
-        setCampaign((current) => (current.status === "sending" ? { ...current, status: "paused", pauseReason: "interrupted" } : current))
-      }
-    } catch {
-      if (mounted.current) {
-        setError("Sending stopped unexpectedly. Resume to continue.")
-        setCampaign((current) => ({ ...current, status: "paused", pauseReason: "interrupted" }))
-      }
-    } finally {
-      active.current = false
-      if (mounted.current) {
-        setRunning(false)
-        router.refresh()
-      }
-    }
-  }, [initial.id, pauseMs, router])
+  if (seenInitial !== initial) {
+    setSeenInitial(initial)
+    setPreferInitial(!running && !elsewhere)
+  }
+  if (preferInitial && (running || elsewhere)) setPreferInitial(false)
 
-  useEffect(() => {
-    mounted.current = true
-    return () => {
-      mounted.current = false
-    }
-  }, [])
+  const campaign = run && !preferInitial ? run.campaign : initial
+  const error = retryError || run?.error || ""
 
   const autoStarted = useRef(false)
   useEffect(() => {
     if (!autoStart || autoStarted.current) return
     const timer = window.setTimeout(() => {
       autoStarted.current = true
-      window.history.replaceState(null, "", window.location.pathname)
-      void run()
+      if (!embedded) window.history.replaceState(null, "", window.location.pathname)
+      if (initial.status === "sending") watch(initial)
+      else start(initial)
     }, 0)
     return () => window.clearTimeout(timer)
-  }, [autoStart, run])
+  }, [autoStart, embedded, initial, start, watch])
+
+  useEffect(() => {
+    if (initial.status === "sending" && !running && !elsewhere && (!run || preferInitial)) watch(initial)
+  }, [elsewhere, initial, preferInitial, run, running, watch])
 
   async function retry() {
-    setError("")
+    setRetryError("")
     try {
       const result = await retryCampaignAction(initial.id)
       if (!result.ok || !result.campaign) {
-        setError(result.message)
+        setRetryError(result.message)
         return
       }
       toast(result.message)
-      setCampaign(result.campaign)
-      void run()
+      start(result.campaign)
     } catch {
-      setError("Could not retry. Please try again.")
+      setRetryError("Could not retry. Please try again.")
     }
   }
 
@@ -122,15 +88,20 @@ export default function CampaignDetail({
   const total = Math.max(campaign.recipientCount, processed)
   const percent = total ? Math.round((processed / total) * 100) : 0
   const unfinished = campaign.status === "sending" || campaign.status === "paused"
-  const shown: CampaignView = !running && campaign.status === "sending" ? { ...campaign, status: "paused", pauseReason: "interrupted" } : campaign
+  const shown: CampaignView =
+    !running && !elsewhere && campaign.status === "sending" ? { ...campaign, status: "paused", pauseReason: "interrupted" } : campaign
+  const Heading = embedded ? "h3" : "h1"
 
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/admin/subscribers/campaigns" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">
-          Back to campaigns
+        <Link
+          href={embedded ? `/admin/subscribers/campaigns/${campaign.id}` : "/admin/subscribers/campaigns"}
+          className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4"
+        >
+          {embedded ? "Open campaign page" : "Back to campaigns"}
         </Link>
-        <h1 className="section-title mt-2 break-words">{campaign.subject}</h1>
+        <Heading className={embedded ? "card-title mt-2 break-words" : "section-title mt-2 break-words"}>{campaignName(campaign)}</Heading>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <Pill tone={campaignTone(shown)}>{campaignStatusLabel(shown)}</Pill>
           <span>{audienceLabel(campaign.audience)}</span>
@@ -161,6 +132,7 @@ export default function CampaignDetail({
             {campaign.sentCount} sent · {campaign.failedCount} failed
             {campaign.dryRunCount > 0 ? ` · ${campaign.dryRunCount} dry run` : ""}
           </p>
+          {elsewhere ? <p className="font-medium text-heading">Sending in another tab</p> : null}
           {shown.status === "paused" ? <p className="font-medium text-heading">{pauseMessage(shown.pauseReason)}</p> : null}
         </div>
         {error ? (
@@ -169,16 +141,22 @@ export default function CampaignDetail({
           </p>
         ) : null}
         <div className="flex flex-wrap gap-3">
-          {running ? (
-            <Button type="button" variant="secondary" onClick={() => (stopRequested.current = true)}>
+          {elsewhere ? null : running ? (
+            <Button type="button" variant="secondary" onClick={() => pause(initial.id)}>
               Pause
             </Button>
           ) : unfinished ? (
-            <Button type="button" onClick={() => void run()}>
+            <Button
+              type="button"
+              onClick={() => {
+                setRetryError("")
+                start(campaign)
+              }}
+            >
               Resume
             </Button>
           ) : null}
-          {!running && !unfinished && campaign.failedCount > 0 ? (
+          {!running && !elsewhere && !unfinished && campaign.failedCount > 0 ? (
             <Button type="button" variant="secondary" onClick={() => void retry()}>
               Retry failed
             </Button>
@@ -186,13 +164,15 @@ export default function CampaignDetail({
         </div>
       </section>
 
-      <section className="surface-card space-y-4 p-5 md:p-6" aria-labelledby="sent-content-heading">
-        <h2 id="sent-content-heading" className="card-title">
-          Content
-        </h2>
-        {campaign.previewText ? <p className="text-sm text-muted-foreground">Preview text: {campaign.previewText}</p> : null}
-        <EmailPreview html={html} title="Campaign content" />
-      </section>
+      {embedded ? null : (
+        <section className="surface-card space-y-4 p-5 md:p-6" aria-labelledby="sent-content-heading">
+          <h2 id="sent-content-heading" className="card-title">
+            Content
+          </h2>
+          {campaign.previewText ? <p className="text-sm text-muted-foreground">Preview text: {campaign.previewText}</p> : null}
+          <EmailPreview html={html} title="Campaign content" />
+        </section>
+      )}
 
       {sends.length > 0 ? (
         <section className="surface-card space-y-4 p-5 md:p-6" aria-labelledby="recipients-heading">

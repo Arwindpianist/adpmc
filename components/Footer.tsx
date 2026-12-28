@@ -12,6 +12,7 @@ import {
 const primaryLinks = [
   { href: "/go-local", label: "Go Local" },
   { href: "/updates", label: "Focus & Updates" },
+  { href: "/newsletter", label: "Join the newsletter" },
   { href: "/platforms", label: "Business Apps" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },

@@ -5,11 +5,13 @@ import { z } from "zod"
 
 import { getAdminSession } from "@/lib/admin-auth"
 import { db } from "@/lib/db"
-import { emailCampaigns, subscribers } from "@/lib/db/schema"
+import { emailCampaigns, subscribers, updates } from "@/lib/db/schema"
 import {
+  audienceCounts,
   campaignButton,
   countAudience,
   DAILY_SEND_LIMIT,
+  emailedUpdates,
   getCampaign,
   pauseCampaign,
   processCampaignBatch,
@@ -19,8 +21,16 @@ import {
   toCampaignView,
   type BatchResult,
 } from "@/lib/email/campaigns"
-import type { SendResult } from "@/lib/email/sender"
-import { audienceTag, parseTags, type CampaignInput, type CampaignView, type CrmResult } from "@/lib/email/shared"
+import { isDryRun, type SendResult } from "@/lib/email/sender"
+import {
+  audienceTag,
+  parseTags,
+  type AudienceCounts,
+  type CampaignInput,
+  type CampaignView,
+  type CrmResult,
+  type EmailedUpdate,
+} from "@/lib/email/shared"
 import {
   buildMessage,
   emailOrigin,
@@ -141,6 +151,12 @@ export async function sendOneOffAction(id: string, input: { subject: string; bod
 
 const campaignSchema = z.object({
   id: idSchema.nullish(),
+  name: z
+    .string()
+    .trim()
+    .max(200, "Keep the campaign name under 200 characters.")
+    .nullish()
+    .transform((value) => value || null),
   subject: subjectSchema,
   previewText: z.string().trim().max(200, "Keep the preview text under 200 characters."),
   bodyMarkdown: bodySchema,
@@ -195,7 +211,10 @@ export async function sendTestCampaignAction(input: CampaignInput): Promise<CrmR
   return sendMessage(await sendAndLog(null, message), `Test email sent to ${to}.`)
 }
 
-export async function startCampaignAction(input: CampaignInput, expectedCount: number): Promise<CrmResult & { id?: string }> {
+export async function startCampaignAction(
+  input: CampaignInput,
+  expectedCount: number
+): Promise<CrmResult & { id?: string; campaign?: CampaignView }> {
   await requireAdmin()
   const saved = await saveDraft(input)
   if ("error" in saved) return { ok: false, message: saved.error }
@@ -210,13 +229,49 @@ export async function startCampaignAction(input: CampaignInput, expectedCount: n
   }
   const started = await startCampaign(saved.id)
   if (!started) return { ok: false, id: saved.id, message: "This campaign could not be started." }
-  return { ok: true, id: started.id, message: "Sending started." }
+  return { ok: true, id: started.id, message: "Sending started.", campaign: toCampaignView(started) }
 }
 
-export async function processCampaignBatchAction(id: string): Promise<BatchResult | null> {
+export async function processCampaignBatchAction(id: string, lease?: string | null): Promise<BatchResult | null> {
   await requireAdmin()
   if (!idSchema.safeParse(id).success) return null
-  return processCampaignBatch(id, await emailOrigin())
+  return processCampaignBatch(id, await emailOrigin(), typeof lease === "string" ? lease : null)
+}
+
+export async function getCampaignViewAction(id: string): Promise<CampaignView | null> {
+  await requireAdmin()
+  if (!idSchema.safeParse(id).success) return null
+  const row = await getCampaign(id)
+  return row ? toCampaignView(row) : null
+}
+
+export async function getAudienceCountsAction(): Promise<AudienceCounts> {
+  await requireAdmin()
+  return audienceCounts()
+}
+
+export type UpdateEmailContext = {
+  post: { id: string; slug: string; title: string; summary: string }
+  audience: AudienceCounts
+  dailyLimit: number
+  dryRun: boolean
+  earlier: EmailedUpdate | null
+}
+
+export async function getUpdateEmailContextAction(updateId: string): Promise<UpdateEmailContext | null> {
+  await requireAdmin()
+  if (!idSchema.safeParse(updateId).success) return null
+  const [[post], audience, emailed] = await Promise.all([
+    db
+      .select({ id: updates.id, slug: updates.slug, title: updates.title, summary: updates.summary })
+      .from(updates)
+      .where(and(eq(updates.id, updateId), eq(updates.status, "active")))
+      .limit(1),
+    audienceCounts(),
+    emailedUpdates(updateId),
+  ])
+  if (!post) return null
+  return { post, audience, dailyLimit: DAILY_SEND_LIMIT, dryRun: isDryRun(), earlier: emailed[updateId] ?? null }
 }
 
 export async function retryCampaignAction(id: string): Promise<CrmResult & { campaign?: CampaignView }> {

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent } f
 import Link from "next/link"
 
 import { saveUpdateAction, type ActionState } from "@/app/admin/actions"
+import { EmailUpdateButton } from "@/components/admin/crm/EmailUpdateSheet"
 import StatusSwitch from "@/components/admin/StatusSwitch"
 import { useToast } from "@/components/admin/ToastProvider"
 import { useUnsavedChangesGuard } from "@/components/admin/useUnsavedChangesGuard"
@@ -46,6 +47,7 @@ export default function UpdateEditor({ post, defaultPublishedAt }: { post?: Upda
   const [markAsUpdated, setMarkAsUpdated] = useState(Boolean(post))
   const [preview, setPreview] = useState(false)
   const [dirty, setDirty] = useState(false)
+  const [saved, setSaved] = useState(post ? { status: post.status, title: post.title } : null)
   const setGuardBypass = useUnsavedChangesGuard(dirty, formRef)
 
   const previewArticle = useMemo(() => renderArticle(body), [body])
@@ -104,6 +106,7 @@ export default function UpdateEditor({ post, defaultPublishedAt }: { post?: Upda
               setState(result)
               if (result.ok) {
                 setDirty(false)
+                setSaved({ status: formData.get("status") === "active" ? "active" : "inactive", title: String(formData.get("title") ?? "") })
                 if (result.publishedAt) setPublishedAt(toMytInputValue(result.publishedAt))
                 setMarkAsUpdated(true)
               }
@@ -124,9 +127,17 @@ export default function UpdateEditor({ post, defaultPublishedAt }: { post?: Upda
         <input key={`hidden-point-${index}`} type="hidden" name="keyPoints" value={point} />
       ))}
 
-      <div>
-        <p className="section-kicker">{post ? "Edit update" : "New update"}</p>
-        <h1 className="section-title mt-2">{post ? post.title : "Create an update"}</h1>
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="min-w-0">
+          <p className="section-kicker">{post ? "Edit update" : "New update"}</p>
+          <h1 className="section-title mt-2 break-words">{post ? post.title : "Create an update"}</h1>
+        </div>
+        {post && saved?.status === "active" ? (
+          <div className="flex shrink-0 flex-col items-start gap-1.5 md:items-end">
+            <EmailUpdateButton updateId={post.id} title={saved.title} label="Email subscribers" />
+            {dirty ? <p className="text-xs text-muted-foreground">Uses the last saved version.</p> : null}
+          </div>
+        ) : null}
       </div>
 
       {state.message && !state.ok ? (
@@ -509,7 +520,7 @@ export default function UpdateEditor({ post, defaultPublishedAt }: { post?: Upda
             Save & view
           </Button>
           <Button asChild variant="ghost">
-            <Link href="/admin">Cancel</Link>
+            <Link href="/admin/updates">Cancel</Link>
           </Button>
         </div>
       </div>

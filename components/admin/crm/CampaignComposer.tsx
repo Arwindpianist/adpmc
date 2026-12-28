@@ -1,18 +1,19 @@
 "use client"
 
-import { useMemo, useRef, useState, useTransition } from "react"
+import { useEffect, useMemo, useRef, useState, useTransition } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 
-import { saveCampaignDraftAction, sendTestCampaignAction, startCampaignAction } from "@/app/admin/crm-actions"
+import { getAudienceCountsAction, saveCampaignDraftAction, sendTestCampaignAction, startCampaignAction } from "@/app/admin/crm-actions"
 import { CrmDialog, EmailPreview, labelClass, selectClass } from "@/components/admin/crm/ui"
 import { useToast } from "@/components/admin/ToastProvider"
 import { useUnsavedChangesGuard } from "@/components/admin/useUnsavedChangesGuard"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { audienceTag, type CampaignInput, type CampaignView } from "@/lib/email/shared"
+import { audienceTag, truncateAtWord, type AudienceCounts, type CampaignInput, type CampaignView } from "@/lib/email/shared"
 import { readFullPostButton, renderEmail } from "@/lib/email/template"
+import { formatDisplayDate, toIsoDate } from "@/lib/format"
 import { siteUrl } from "@/lib/site-seo"
 
 type PostOption = { id: string; slug: string; title: string; summary: string }
@@ -21,32 +22,57 @@ function people(count: number) {
   return `${count} ${count === 1 ? "person" : "people"}`
 }
 
+function fromUpdate(post: PostOption) {
+  return {
+    name: `${post.title} – ${formatDisplayDate(toIsoDate(new Date()))}`,
+    subject: post.title,
+    previewText: truncateAtWord(post.summary, 200),
+    bodyMarkdown: `## ${post.title}\n\n${post.summary}`,
+    linkedUpdateId: post.id,
+  }
+}
+
+export type EmbeddedComposer = {
+  post: PostOption
+  onDirtyChange: (dirty: boolean) => void
+  onStarted: (campaign: CampaignView) => void
+  onCancel: () => void
+}
+
 export default function CampaignComposer({
   draft,
-  audience: counts,
+  audience: initialCounts,
   posts,
   dailyLimit,
+  embedded,
 }: {
   draft?: CampaignView
-  audience: { all: number; tags: { tag: string; count: number }[] }
+  audience: AudienceCounts
   posts: PostOption[]
   dailyLimit: number
+  embedded?: EmbeddedComposer
 }) {
   const router = useRouter()
   const toast = useToast()
   const formRef = useRef<HTMLFormElement>(null)
+  const [seed] = useState(() => draft ?? (embedded ? { ...fromUpdate(embedded.post), audience: "all_confirmed" } : undefined))
+  const [freshCounts, setFreshCounts] = useState<AudienceCounts | null>(null)
+  const counts = freshCounts ?? initialCounts
   const [id, setId] = useState<string | null>(draft?.id ?? null)
-  const [audience, setAudience] = useState(draft?.audience ?? "all_confirmed")
-  const [subject, setSubject] = useState(draft?.subject ?? "")
-  const [previewText, setPreviewText] = useState(draft?.previewText ?? "")
-  const [body, setBody] = useState(draft?.bodyMarkdown ?? "")
-  const [linkedUpdateId, setLinkedUpdateId] = useState<string | null>(draft?.linkedUpdateId ?? null)
-  const [preview, setPreview] = useState(false)
+  const [audience, setAudience] = useState(seed?.audience ?? "all_confirmed")
+  const [name, setName] = useState(seed?.name ?? "")
+  const [subject, setSubject] = useState(seed?.subject ?? "")
+  const [previewText, setPreviewText] = useState(seed?.previewText ?? "")
+  const [body, setBody] = useState(seed?.bodyMarkdown ?? "")
+  const [linkedUpdateId, setLinkedUpdateId] = useState<string | null>(seed?.linkedUpdateId ?? null)
+  const [preview, setPreview] = useState(Boolean(embedded))
   const [confirming, setConfirming] = useState(false)
   const [error, setError] = useState("")
   const [dirty, setDirty] = useState(false)
   const [pending, startTransition] = useTransition()
   const setGuardBypass = useUnsavedChangesGuard(dirty, formRef)
+  const onDirtyChange = embedded?.onDirtyChange
+  useEffect(() => onDirtyChange?.(dirty), [dirty, onDirtyChange])
 
   const tag = audienceTag(audience)
   const recipientCount = tag ? (counts.tags.find((item) => item.tag === tag)?.count ?? 0) : counts.all
@@ -65,7 +91,7 @@ export default function CampaignComposer({
     }).html
   }, [body, linked, preview, previewText, subject])
 
-  const input: CampaignInput = { id, subject, previewText, bodyMarkdown: body, linkedUpdateId: linked?.id ?? null, audience }
+  const input: CampaignInput = { id, name, subject, previewText, bodyMarkdown: body, linkedUpdateId: linked?.id ?? null, audience }
 
   function valid() {
     setError("")
@@ -97,19 +123,23 @@ export default function CampaignComposer({
     const post = posts.find((item) => item.id === postId)
     setLinkedUpdateId(post?.id ?? null)
     if (post) {
-      setSubject(post.title)
-      setPreviewText(post.summary.slice(0, 200))
-      setBody(`## ${post.title}\n\n${post.summary}`)
+      const filled = fromUpdate(post)
+      setName(filled.name)
+      setSubject(filled.subject)
+      setPreviewText(filled.previewText)
+      setBody(filled.bodyMarkdown)
     }
     setDirty(true)
   }
 
   return (
     <form ref={formRef} className="space-y-6" onSubmit={(event) => event.preventDefault()} onChange={() => setDirty(true)}>
-      <div>
-        <p className="section-kicker">{draft ? "Edit draft" : "New email"}</p>
-        <h1 className="section-title mt-2">Compose an email</h1>
-      </div>
+      {embedded ? null : (
+        <div>
+          <p className="section-kicker">{draft ? "Edit draft" : "New email"}</p>
+          <h1 className="section-title mt-2">Compose an email</h1>
+        </div>
+      )}
 
       <section className="surface-card space-y-4 p-5 md:p-6" aria-labelledby="audience-heading">
         <h2 id="audience-heading" className="card-title">
@@ -145,6 +175,14 @@ export default function CampaignComposer({
         <h2 id="content-heading" className="card-title">
           Content
         </h2>
+        {embedded ? (
+          linked ? (
+            <p className="break-words text-sm text-muted-foreground">
+              Includes a "Read the full post" button to{" "}
+              <span className="break-all text-heading">{readFullPostButton(linked.slug).url}</span>
+            </p>
+          ) : null
+        ) : (
         <div className="max-w-xl">
           <label htmlFor="campaign-update" className={labelClass}>
             Start from an update
@@ -166,6 +204,13 @@ export default function CampaignComposer({
           <p id="campaign-update-hint" className="mt-1.5 text-sm text-muted-foreground">
             Fills in the subject and summary and adds a "Read the full post" button.
           </p>
+        </div>
+        )}
+        <div>
+          <label htmlFor="campaign-name" className={labelClass}>
+            Campaign name <span className="font-normal text-muted-foreground">(only shown in admin)</span>
+          </label>
+          <Input id="campaign-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={200} />
         </div>
         <div>
           <label htmlFor="campaign-subject" className={labelClass}>
@@ -251,9 +296,15 @@ export default function CampaignComposer({
           >
             Save draft
           </Button>
-          <Button asChild variant="ghost">
-            <Link href="/admin/subscribers/campaigns">Cancel</Link>
-          </Button>
+          {embedded ? (
+            <Button type="button" variant="ghost" onClick={embedded.onCancel}>
+              Cancel
+            </Button>
+          ) : (
+            <Button asChild variant="ghost">
+              <Link href="/admin/subscribers/campaigns">Cancel</Link>
+            </Button>
+          )}
         </div>
       </section>
 
@@ -274,10 +325,17 @@ export default function CampaignComposer({
                 if (!result.ok || !result.id) {
                   setConfirming(false)
                   setError(result.message)
-                  router.refresh()
+                  if (embedded) setFreshCounts(await getAudienceCountsAction())
+                  else router.refresh()
                   return
                 }
                 setGuardBypass(true)
+                if (embedded && result.campaign) {
+                  setDirty(false)
+                  setConfirming(false)
+                  embedded.onStarted(result.campaign)
+                  return
+                }
                 router.push(`/admin/subscribers/campaigns/${result.id}?send=1`)
               })
             }

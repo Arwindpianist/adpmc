@@ -1,9 +1,9 @@
-import { and, asc, count, desc, eq, gte, inArray, lt, lte, notExists, or, isNull, sql } from "drizzle-orm"
+import { and, asc, count, desc, eq, gt, gte, inArray, isNotNull, lt, lte, notExists, or, isNull, sql } from "drizzle-orm"
 
 import { db } from "@/lib/db"
 import { emailCampaigns, emailSends, subscribers, updates, type EmailCampaignRow } from "@/lib/db/schema"
 import { isDryRun, sendEmail } from "@/lib/email/sender"
-import { audienceTag, type CampaignView } from "@/lib/email/shared"
+import { audienceTag, campaignName, type AudienceCounts, type CampaignView, type EmailedUpdate } from "@/lib/email/shared"
 import { buildMessage } from "@/lib/email/subscribers"
 import { readFullPostButton } from "@/lib/email/template"
 import { toIsoDate } from "@/lib/format"
@@ -19,6 +19,7 @@ export function toCampaignView(row: EmailCampaignRow, now = new Date()): Campaig
   const interrupted = row.status === "sending" && (!row.leaseUntil || row.leaseUntil <= now)
   return {
     id: row.id,
+    name: row.name,
     subject: row.subject,
     previewText: row.previewText,
     bodyMarkdown: row.bodyMarkdown,
@@ -49,7 +50,7 @@ export async function countAudience(audience: string): Promise<number> {
   return row?.value ?? 0
 }
 
-export async function audienceCounts(): Promise<{ all: number; tags: { tag: string; count: number }[] }> {
+export async function audienceCounts(): Promise<AudienceCounts> {
   const rows = await db.select({ tags: subscribers.tags }).from(subscribers).where(eq(subscribers.status, "confirmed"))
   const tags = new Map<string, number>()
   for (const row of rows) for (const tag of row.tags) tags.set(tag, (tags.get(tag) ?? 0) + 1)
@@ -70,6 +71,35 @@ export async function getCampaign(id: string): Promise<EmailCampaignRow | null> 
 
 export async function listCampaignSends(id: string) {
   return db.select().from(emailSends).where(eq(emailSends.campaignId, id)).orderBy(desc(emailSends.sentAt))
+}
+
+/** The latest campaign that really delivered email for each linked update. */
+export async function emailedUpdates(updateId?: string): Promise<Record<string, EmailedUpdate>> {
+  const rows = await db
+    .select({
+      id: emailCampaigns.id,
+      name: emailCampaigns.name,
+      subject: emailCampaigns.subject,
+      updateId: emailCampaigns.linkedUpdateId,
+      sentCount: emailCampaigns.sentCount,
+      date: sql<Date>`coalesce(${emailCampaigns.sentAt}, ${emailCampaigns.startedAt}, ${emailCampaigns.createdAt})`.mapWith(
+        emailCampaigns.createdAt
+      ),
+    })
+    .from(emailCampaigns)
+    .where(
+      and(
+        updateId ? eq(emailCampaigns.linkedUpdateId, updateId) : isNotNull(emailCampaigns.linkedUpdateId),
+        gt(emailCampaigns.sentCount, 0)
+      )
+    )
+    .orderBy(desc(sql`coalesce(${emailCampaigns.sentAt}, ${emailCampaigns.startedAt}, ${emailCampaigns.createdAt})`))
+  const result: Record<string, EmailedUpdate> = {}
+  for (const row of rows) {
+    if (!row.updateId || result[row.updateId]) continue
+    result[row.updateId] = { campaignId: row.id, name: campaignName(row), date: row.date.toISOString(), people: row.sentCount }
+  }
+  return result
 }
 
 export async function campaignButton(linkedUpdateId: string | null) {
@@ -159,12 +189,21 @@ export async function pauseCampaign(id: string): Promise<void> {
     .where(and(eq(emailCampaigns.id, id), eq(emailCampaigns.status, "sending")))
 }
 
-export type BatchResult = { campaign: CampaignView; done: boolean; busy?: boolean }
+export type BatchResult = {
+  campaign: CampaignView
+  done: boolean
+  busy?: boolean
+  /** Another sender holds the lease. */
+  locked?: boolean
+  /** Pass back on the next batch to keep ownership of the lease. */
+  lease?: string
+}
 
 /** Send one throttled batch. Safe to call repeatedly until done. */
-export async function processCampaignBatch(id: string, origin: string): Promise<BatchResult | null> {
+export async function processCampaignBatch(id: string, origin: string, heldLease?: string | null): Promise<BatchResult | null> {
   const now = new Date()
   const lease = new Date(now.getTime() + LEASE_MS)
+  const held = heldLease ? new Date(heldLease) : null
   const [campaign] = await db
     .update(emailCampaigns)
     .set({ status: "sending", pauseReason: null, leaseUntil: lease })
@@ -172,8 +211,15 @@ export async function processCampaignBatch(id: string, origin: string): Promise<
       and(
         eq(emailCampaigns.id, id),
         or(
-          eq(emailCampaigns.status, "paused"),
-          and(eq(emailCampaigns.status, "sending"), or(isNull(emailCampaigns.leaseUntil), lte(emailCampaigns.leaseUntil, now)))
+          held ? undefined : eq(emailCampaigns.status, "paused"),
+          and(
+            eq(emailCampaigns.status, "sending"),
+            or(
+              isNull(emailCampaigns.leaseUntil),
+              lte(emailCampaigns.leaseUntil, now),
+              held && !Number.isNaN(held.getTime()) ? eq(emailCampaigns.leaseUntil, held) : undefined
+            )
+          )
         )
       )
     )
@@ -183,7 +229,8 @@ export async function processCampaignBatch(id: string, origin: string): Promise<
     const current = await getCampaign(id)
     if (!current) return null
     const view = toCampaignView(current)
-    return { campaign: view, done: current.status !== "sending", busy: current.status === "sending" }
+    const locked = current.status === "sending"
+    return { campaign: view, done: !locked, busy: locked, locked }
   }
 
   await db
@@ -285,15 +332,21 @@ export async function processCampaignBatch(id: string, origin: string): Promise<
     return { campaign: toCampaignView(paused), done: true }
   }
 
-  // Release the lease so the next batch can claim it. If the tab closed meanwhile, stay paused.
-  const [released] = await db
+  // Keep the lease between batches so only this sender can continue. If paused meanwhile, stay paused.
+  const nextLease = new Date(Math.max(Date.now() + LEASE_MS, lease.getTime() + 1))
+  const [renewed] = await db
     .update(emailCampaigns)
-    .set({ leaseUntil: null })
-    .where(and(eq(emailCampaigns.id, id), eq(emailCampaigns.status, "sending")))
+    .set({ leaseUntil: nextLease })
+    .where(and(eq(emailCampaigns.id, id), eq(emailCampaigns.status, "sending"), eq(emailCampaigns.leaseUntil, lease)))
     .returning()
-  if (!released) {
+  if (!renewed) {
     const current = (await getCampaign(id)) ?? campaign
     return { campaign: toCampaignView(current), done: true }
   }
-  return { campaign: { ...toCampaignView(released), status: "sending", pauseReason: null }, done: false, busy: !next }
+  return {
+    campaign: { ...toCampaignView(renewed), status: "sending", pauseReason: null },
+    done: false,
+    busy: !next,
+    lease: nextLease.toISOString(),
+  }
 }

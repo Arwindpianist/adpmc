@@ -4,6 +4,8 @@ import UpdateEditor from "@/components/admin/UpdateEditor"
 import { getAdminSession } from "@/lib/admin-auth"
 import { getAdminUpdateById } from "@/lib/updates"
 
+export const maxDuration = 60
+
 type PageProps = {
   params: Promise<{ id: string }>
 }

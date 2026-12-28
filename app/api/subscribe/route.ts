@@ -2,7 +2,7 @@ import { after, NextResponse, type NextRequest } from "next/server"
 import { z } from "zod"
 
 import { getRequestIp } from "@/lib/admin-auth"
-import type { SubscribeState } from "@/lib/email/shared"
+import { sanitizeRef, type SubscribeState } from "@/lib/email/shared"
 import { allowSignupAttempt, emailOrigin, normalizeEmail, requestSubscription, sendConfirmation } from "@/lib/email/subscribers"
 
 const SUCCESS: SubscribeState = { ok: true, message: "Check your inbox to confirm" }
@@ -10,7 +10,7 @@ const SUCCESS: SubscribeState = { ok: true, message: "Check your inbox to confir
 const subscribeSchema = z.object({
   email: z.string().trim().max(254).pipe(z.email()),
   name: z.string().trim().max(60),
-  source: z.enum(["updates_popup", "article_inline"]),
+  source: z.enum(["updates_popup", "article_inline", "newsletter_page"]),
 })
 
 async function subscribe(formData: FormData): Promise<SubscribeState> {
@@ -40,6 +40,7 @@ async function subscribe(formData: FormData): Promise<SubscribeState> {
       email: normalizeEmail(parsed.data.email),
       name: parsed.data.name || null,
       source: parsed.data.source,
+      ref: parsed.data.source === "newsletter_page" ? sanitizeRef(String(formData.get("ref") ?? "")) : null,
     })
     if (request) {
       after(async () => {

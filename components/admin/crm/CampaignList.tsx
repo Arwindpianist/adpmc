@@ -5,11 +5,10 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 
 import { deleteCampaignDraftAction } from "@/app/admin/crm-actions"
-import { campaignTone } from "@/components/admin/crm/CampaignDetail"
 import { CrmDialog, Pill } from "@/components/admin/crm/ui"
 import { useToast } from "@/components/admin/ToastProvider"
 import { Button } from "@/components/ui/button"
-import { audienceLabel, campaignStatusLabel, pauseMessage, type CampaignView } from "@/lib/email/shared"
+import { audienceLabel, campaignName, campaignStatusLabel, campaignTone, pauseMessage, type CampaignView } from "@/lib/email/shared"
 import { formatDisplayDate } from "@/lib/format"
 
 export default function CampaignList({ campaigns }: { campaigns: CampaignView[] }) {
@@ -44,7 +43,7 @@ export default function CampaignList({ campaigns }: { campaigns: CampaignView[] 
               <li key={campaign.id} className="surface-card flex flex-col gap-4 p-5 lg:flex-row lg:items-center lg:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="break-words text-base font-semibold text-heading">{campaign.subject}</h2>
+                    <h2 className="break-words text-base font-semibold text-heading">{campaignName(campaign)}</h2>
                     <Pill tone={campaignTone(campaign)}>{campaignStatusLabel(campaign)}</Pill>
                   </div>
                   <p className="mt-1.5 text-sm text-muted-foreground">

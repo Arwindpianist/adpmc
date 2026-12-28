@@ -58,6 +58,7 @@ export default function SubscribersAdmin({ subscribers }: { subscribers: Subscri
   const [status, setStatus] = useState<"all" | SubscriberStatus>("all")
   const [source, setSource] = useState<"all" | SubscriberSource>("all")
   const [tag, setTag] = useState("all")
+  const [ref, setRef] = useState("all")
   const [modal, setModal] = useState<Modal | null>(null)
   const [error, setError] = useState("")
   const [pending, startTransition] = useTransition()
@@ -70,15 +71,22 @@ export default function SubscribersAdmin({ subscribers }: { subscribers: Subscri
 
   const tags = useMemo(() => [...new Set(subscribers.flatMap((subscriber) => subscriber.tags))].sort(), [subscribers])
 
+  const refs = useMemo(
+    () => [...new Set(subscribers.flatMap((subscriber) => (subscriber.ref ? [subscriber.ref] : [])))].sort(),
+    [subscribers]
+  )
+
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase()
     return subscribers.filter((subscriber) => {
       if (status !== "all" && subscriber.status !== status) return false
       if (source !== "all" && subscriber.source !== source) return false
       if (tag !== "all" && !subscriber.tags.includes(tag)) return false
-      return !needle || `${subscriber.email} ${subscriber.name}`.toLowerCase().includes(needle)
+      if (ref === "none" && subscriber.ref) return false
+      if (ref.startsWith("ref:") && subscriber.ref !== ref.slice(4)) return false
+      return !needle || `${subscriber.email} ${subscriber.name} ${subscriber.ref ?? ""}`.toLowerCase().includes(needle)
     })
-  }, [query, source, status, subscribers, tag])
+  }, [query, ref, source, status, subscribers, tag])
 
   function open(next: Modal) {
     setError("")
@@ -150,7 +158,7 @@ export default function SubscribersAdmin({ subscribers }: { subscribers: Subscri
         ))}
       </dl>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <Field id="sub-search" label="Search">
           <Input id="sub-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Email or name" />
         </Field>
@@ -170,6 +178,17 @@ export default function SubscribersAdmin({ subscribers }: { subscribers: Subscri
             {SOURCES.map((item) => (
               <option key={item} value={item}>
                 {SOURCE_LABELS[item]}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field id="sub-ref" label="Ref">
+          <select id="sub-ref" className={selectClass} value={ref} onChange={(event) => setRef(event.target.value)}>
+            <option value="all">All refs</option>
+            <option value="none">No ref</option>
+            {refs.map((item) => (
+              <option key={item} value={`ref:${item}`}>
+                {item}
               </option>
             ))}
           </select>
@@ -210,7 +229,8 @@ export default function SubscribersAdmin({ subscribers }: { subscribers: Subscri
                     </Pill>
                   </div>
                   <p className="mt-1.5 text-sm text-muted-foreground">
-                    {subscriber.name || "No name"} · {SOURCE_LABELS[subscriber.source]} · Joined{" "}
+                    {subscriber.name || "No name"} · {SOURCE_LABELS[subscriber.source]} ·{" "}
+                    {subscriber.ref ? <>Ref: {subscriber.ref} · </> : null}Joined{" "}
                     <time dateTime={subscriber.createdAt}>{formatDisplayDate(subscriber.createdAt)}</time>
                   </p>
                   {subscriber.tags.length > 0 ? (

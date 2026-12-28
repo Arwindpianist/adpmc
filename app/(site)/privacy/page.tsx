@@ -29,8 +29,8 @@ export default function PrivacyPage() {
         <section className="space-y-3">
           <h2 className="section-title">Email updates</h2>
           <p className="text-muted-foreground">
-            When you sign up for email updates, we store your email address, your first name if you give one, and when
-            you agreed and confirmed. We use these only to send our updates and to reply to you. Emails are delivered
+            When you sign up for email updates, we store your email address, your first name if you give one, when you
+            agreed and confirmed, and which page or shared link you signed up from. We use these only to send our updates and to reply to you. Emails are delivered
             through Zoho Mail. You can unsubscribe at any time with the link in each update, or ask us to delete your
             details.
           </p>

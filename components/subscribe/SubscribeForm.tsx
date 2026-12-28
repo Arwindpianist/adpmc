@@ -5,7 +5,7 @@ import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import type { SubscribeState } from "@/lib/email/shared"
+import { sanitizeRef, type SubscribeState } from "@/lib/email/shared"
 import { cn } from "@/lib/utils"
 
 export const SUBSCRIBE_HEADING = "Get Go Local updates in your inbox"
@@ -16,7 +16,7 @@ export default function SubscribeForm({
   compact = false,
   onSubscribed,
 }: {
-  source: "updates_popup" | "article_inline"
+  source: "updates_popup" | "article_inline" | "newsletter_page"
   compact?: boolean
   onSubscribed?: () => void
 }) {
@@ -28,6 +28,10 @@ export default function SubscribeForm({
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
     formData.set("source", source)
+    if (source === "newsletter_page") {
+      const ref = sanitizeRef(new URLSearchParams(window.location.search).get("ref"))
+      if (ref) formData.set("ref", ref)
+    }
     startTransition(async () => {
       try {
         const response = await fetch("/api/subscribe", { method: "POST", body: formData })

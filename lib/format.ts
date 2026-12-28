@@ -22,8 +22,25 @@ export function formatDisplayDate(isoDate: string): string {
   return `${day} ${MONTHS[month - 1]} ${year}`
 }
 
+/** Day and month in Asia/Kuala_Lumpur, e.g. "28 Dec". */
+export function formatDayMonth(value: Date | string): string {
+  const [, month, day] = toIsoDate(value).split("-").map(Number)
+  return `${day} ${MONTHS[month - 1]}`
+}
+
 // Malaysia has used a fixed UTC+08:00 offset with no daylight saving since 1982.
 const MYT_OFFSET_MS = 8 * 60 * 60 * 1000
+
+export function mytHour(value: Date = new Date()): number {
+  return new Date(value.getTime() + MYT_OFFSET_MS).getUTCHours()
+}
+
+/** Date and 24-hour time in Asia/Kuala_Lumpur, e.g. "28 Dec, 14:05". */
+export function formatDateTime(value: Date | string): string {
+  const date = value instanceof Date ? value : new Date(value)
+  const time = new Date(date.getTime() + MYT_OFFSET_MS).toISOString().slice(11, 16)
+  return `${formatDayMonth(date)}, ${time}`
+}
 
 /** Format an instant as a datetime-local value in Asia/Kuala_Lumpur. */
 export function toMytInputValue(value: Date | string): string {

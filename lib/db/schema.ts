@@ -48,7 +48,7 @@ export const appMeta = pgTable("app_meta", {
 })
 
 export const subscriberStatusEnum = pgEnum("subscriber_status", ["pending", "confirmed", "unsubscribed"])
-export const subscriberSourceEnum = pgEnum("subscriber_source", ["updates_popup", "article_inline", "admin_manual"])
+export const subscriberSourceEnum = pgEnum("subscriber_source", ["updates_popup", "article_inline", "admin_manual", "newsletter_page"])
 export const campaignStatusEnum = pgEnum("campaign_status", ["draft", "sending", "paused", "sent", "failed"])
 export const emailSendStatusEnum = pgEnum("email_send_status", ["sending", "sent", "failed", "dry_run"])
 
@@ -60,6 +60,7 @@ export const subscribers = pgTable(
     name: text("name"),
     status: subscriberStatusEnum("status").notNull().default("pending"),
     source: subscriberSourceEnum("source").notNull(),
+    ref: text("ref"),
     tags: text("tags").array().notNull().default(sql`'{}'::text[]`),
     consentAt: timestamp("consent_at", { withTimezone: true, mode: "date" }),
     confirmedAt: timestamp("confirmed_at", { withTimezone: true, mode: "date" }),
@@ -78,6 +79,7 @@ export const subscribers = pgTable(
 
 export const emailCampaigns = pgTable("email_campaigns", {
   id: uuid("id").defaultRandom().primaryKey(),
+  name: text("name"),
   subject: text("subject").notNull(),
   previewText: text("preview_text").notNull().default(""),
   bodyMarkdown: text("body_markdown").notNull(),

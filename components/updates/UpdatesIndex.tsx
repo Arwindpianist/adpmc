@@ -58,6 +58,9 @@ export default function UpdatesIndex({
                 <Link href={focus.ctaHref}>{focus.ctaLabel}</Link>
               </Button>
               <Button asChild variant="secondary">
+                <Link href="/newsletter">Join the newsletter</Link>
+              </Button>
+              <Button asChild variant="secondary">
                 <a href="/updates/rss.xml">RSS feed</a>
               </Button>
             </div>

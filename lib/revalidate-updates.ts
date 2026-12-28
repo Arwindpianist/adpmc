@@ -6,6 +6,7 @@ export function revalidateUpdateSurfaces(slugs: string[] = []) {
   revalidateTag(UPDATES_CACHE_TAG, { expire: 0 })
   revalidatePath("/")
   revalidatePath("/updates")
+  revalidatePath("/newsletter")
   revalidatePath("/updates/rss.xml")
   revalidatePath("/sitemap.xml")
   revalidatePath("/llms.txt")

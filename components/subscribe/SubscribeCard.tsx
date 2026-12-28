@@ -1,14 +1,16 @@
 "use client"
 
 import { useId } from "react"
+import { usePathname } from "next/navigation"
 
 import { DitherAccent } from "@/components/site/site-dither"
 import SubscribeForm, { SUBSCRIBE_COPY, SUBSCRIBE_HEADING } from "@/components/subscribe/SubscribeForm"
-import { rememberSubscribeDismissal } from "@/components/subscribe/SubscribePopup"
+import { isNewsletterPath, rememberSubscribeDismissal } from "@/components/subscribe/SubscribePopup"
 import { cn } from "@/lib/utils"
 
 export default function SubscribeCard({ className, nested = false }: { className?: string; nested?: boolean }) {
   const id = useId()
+  if (isNewsletterPath(usePathname())) return null
   return (
     <section
       aria-labelledby={id}

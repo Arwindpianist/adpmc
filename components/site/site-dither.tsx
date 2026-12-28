@@ -41,7 +41,7 @@ export function SiteDither({
       interactive={interactive}
       dotSize={dotSize}
       speed={speed}
-      fps={fps}
+      fps={Math.min(fps, 24)}
       className={className}
     />
   )

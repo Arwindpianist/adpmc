@@ -12,13 +12,14 @@ export async function GET() {
   const session = await getAdminSession()
   if (!session) return new Response("Unauthorized", { status: 401 })
   const rows = await listSubscribers()
-  const header = ["email", "name", "status", "source", "tags", "consent_at", "confirmed_at", "unsubscribed_at", "created_at", "notes"]
+  const header = ["email", "name", "status", "source", "ref", "tags", "consent_at", "confirmed_at", "unsubscribed_at", "created_at", "notes"]
   const lines = rows.map((row) =>
     [
       row.email,
       row.name,
       row.status,
       row.source,
+      row.ref,
       row.tags.join("; "),
       row.consentAt?.toISOString(),
       row.confirmedAt?.toISOString(),

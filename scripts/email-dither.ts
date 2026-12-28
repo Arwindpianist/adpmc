@@ -329,3 +329,50 @@ write("dither-header.png", encodePng(1200, 240, renderDither(1200, 240, header, 
 write("dither-footer.png", encodePng(1200, 48, renderDither(1200, 48, waves, 0.7), DITHER_PALETTE))
 const logo = renderLogo(64)
 write("logo.png", encodePng(64, 64, logo.pixels, logo.palette))
+
+/** Bake the /newsletter social card around one static horizon frame. */
+async function writeNewsletterOg() {
+  const { createElement: h } = await import("react")
+  const { ImageResponse } = await import("next/og.js")
+  const dataUrl = (png: Buffer) => `data:image/png;base64,${png.toString("base64")}`
+  const panelW = 400
+  const panelH = 530
+  // Scale the field up so the horizon fills this tall panel.
+  const tall: Field = (u, v, w, h, t) => Math.max(horizon(u, v * 0.75, w * 2.4, h * 2.4, t), waves(u, v, w * 2, h * 2, t) * 0.35)
+  const frame = encodePng(panelW, panelH, renderDither(panelW, panelH, tall, 0.9), DITHER_PALETTE)
+  const mark = renderLogo(96)
+  const box = (style: Record<string, string | number>, ...children: unknown[]) =>
+    h("div", { style: { display: "flex", ...style } }, ...(children as never[]))
+
+  const card = box(
+    { width: "100%", height: "100%", background: "#f6f1e8", padding: 48 },
+    box(
+      { flex: 1, background: "#fffaf3", border: "2px solid #e3dccf", borderRadius: 28, overflow: "hidden" },
+      box(
+        { flex: 1, flexDirection: "column", justifyContent: "space-between", padding: 52 },
+        box(
+          { alignItems: "center" },
+          h("img", { src: dataUrl(encodePng(96, 96, mark.pixels, mark.palette)), width: 48, height: 48 }),
+          box({ marginLeft: 16, color: "#0f6b66", fontSize: 22, letterSpacing: 3, textTransform: "uppercase" }, "Newsletter")
+        ),
+        box(
+          { flexDirection: "column" },
+          box({ color: "#1c1915", fontSize: 64, lineHeight: 1.1, letterSpacing: -1.5 }, "Join the Go Local newsletter"),
+          box({ marginTop: 20, color: "#5c564e", fontSize: 26, lineHeight: 1.35 }, "Office servers, storage and AI, explained plainly.")
+        ),
+        box({ color: "#0f6b66", fontSize: 22 }, "arwindpianist.com/newsletter")
+      ),
+      box(
+        { width: panelW, background: "#e4ece4", borderLeft: "2px solid #e3dccf" },
+        h("img", { src: dataUrl(frame), width: panelW, height: panelH })
+      )
+    )
+  )
+  const response = new ImageResponse(card, { width: 1200, height: 630 })
+  const png = Buffer.from(await response.arrayBuffer())
+  mkdirSync("public/og", { recursive: true })
+  writeFileSync("public/og/newsletter.png", png)
+  console.log(`public/og/newsletter.png ${(png.length / 1024).toFixed(1)} KB`)
+}
+
+await writeNewsletterOg()
