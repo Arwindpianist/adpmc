@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: agents.map((userAgent) => ({
       userAgent,
       allow: "/",
-      disallow: ["/admin", "/admin/"],
+      disallow: ["/admin", "/admin/", "/subscribe", "/unsubscribe", "/api/unsubscribe"],
     })),
     sitemap: `${siteUrl}/sitemap.xml`,
     host: siteUrl,

@@ -15,6 +15,13 @@
       "when": 1766956800000,
       "tag": "0001_login_attempts_and_meta",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1767043200000,
+      "tag": "0002_email_crm",
+      "breakpoints": true
     }
   ]
 }

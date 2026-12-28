@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 import Link from "next/link"
 
 import { DitherAccent } from "@/components/site/site-dither"
+import SubscribeCard from "@/components/subscribe/SubscribeCard"
 import { Button } from "@/components/ui/button"
 import UpdateCard from "@/components/updates/UpdateCard"
 import type { FocusContent } from "@/lib/focus"
@@ -98,6 +99,7 @@ export default function UpdatesIndex({
         {filtered.length === 0 ? (
           <p className="surface-card-soft p-5 text-muted-foreground">No updates in this category yet.</p>
         ) : null}
+        <SubscribeCard />
       </div>
     </div>
   )

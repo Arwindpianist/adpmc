@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowUp, FileText, Rss } from "lucide-react"
 
 import { DitherAccent } from "@/components/site/site-dither"
+import SubscribeCard from "@/components/subscribe/SubscribeCard"
 import { Button } from "@/components/ui/button"
 import ArticleBody from "@/components/updates/ArticleBody"
 import ArticleShare from "@/components/updates/ArticleShare"
@@ -130,7 +131,8 @@ export default function UpdateArticle({ post, related }: { post: UpdatePost; rel
 
             <div data-reading-body className="surface-card article-card-pad py-5 sm:py-10 lg:py-12">
               <ArticleBody html={post.html} signOff={post.signOff} className="mx-auto" />
-              <div className="article-measure mx-auto mt-10 border-t border-border pt-6">
+              <SubscribeCard nested className="article-measure mx-auto mt-10" />
+              <div className="article-measure mx-auto mt-8 border-t border-border pt-6">
                 <ArticleShare url={canonical} title={post.title} />
               </div>
             </div>

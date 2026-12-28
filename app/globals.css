@@ -1252,3 +1252,24 @@ body::before {
     display: none;
   }
 }
+
+@keyframes subscribe-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.subscribe-popup {
+  animation: subscribe-popup-in 240ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subscribe-popup {
+    animation: none;
+  }
+}

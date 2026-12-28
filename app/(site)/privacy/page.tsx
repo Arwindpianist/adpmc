@@ -27,6 +27,15 @@ export default function PrivacyPage() {
           </p>
         </section>
         <section className="space-y-3">
+          <h2 className="section-title">Email updates</h2>
+          <p className="text-muted-foreground">
+            When you sign up for email updates, we store your email address, your first name if you give one, and when
+            you agreed and confirmed. We use these only to send our updates and to reply to you. Emails are delivered
+            through Zoho Mail. You can unsubscribe at any time with the link in each update, or ask us to delete your
+            details.
+          </p>
+        </section>
+        <section className="space-y-3">
           <h2 className="section-title">Consultation bookings and payments</h2>
           <p className="text-muted-foreground">
             Booking a discovery call collects your name, email, phone number, agenda, and chosen slot. Payment for the

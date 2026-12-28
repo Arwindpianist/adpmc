@@ -26,6 +26,8 @@ const knownPages = new Set([
   "/go-local",
   "/updates",
   "/privacy",
+  "/subscribe/confirm",
+  "/unsubscribe",
 ])
 
 const SKIP_PROXY_HEADER = "x-adpmc-skip-proxy"

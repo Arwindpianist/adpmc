@@ -7,7 +7,10 @@ import { logoutAction } from "@/app/admin/actions"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-const tabs = [{ href: "/admin", label: "Updates" }] as const
+const tabs = [
+  { href: "/admin", label: "Updates", prefix: "/admin/updates" },
+  { href: "/admin/subscribers", label: "Subscribers", prefix: "/admin/subscribers" },
+] as const
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -32,7 +35,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           </div>
           <nav aria-label="Admin" className="flex gap-2 overflow-x-auto px-4 pb-4 lg:flex-col">
             {tabs.map((tab) => {
-              const active = pathname === tab.href || pathname.startsWith("/admin/updates")
+              const active = pathname === tab.href || pathname.startsWith(tab.prefix)
               return (
                 <Link
                   key={tab.href}
