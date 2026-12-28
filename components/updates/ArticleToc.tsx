@@ -29,24 +29,35 @@ export default function ArticleToc({
 
   useEffect(() => {
     if (headings.length === 0) return
+    const scope: ParentNode = navRef.current?.closest("article") ?? document
     const elements = headings
-      .map((heading) => document.getElementById(heading.id))
+      .map((heading) => scope.querySelector<HTMLElement>(`#${CSS.escape(heading.id)}`))
       .filter((node): node is HTMLElement => Boolean(node))
+    if (elements.length === 0) return
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id)
-        }
-      },
-      { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.25, 0.5, 1] }
-    )
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const line = window.innerHeight * 0.3
+      let current = elements[0]
+      for (const element of elements) {
+        if (element.getBoundingClientRect().top > line) break
+        current = element
+      }
+      setActiveId(current.id)
+    }
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
 
-    for (const element of elements) observer.observe(element)
-    return () => observer.disconnect()
+    update()
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+    return () => {
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
   }, [headings])
 
   if (headings.length === 0) return null
@@ -78,7 +89,7 @@ export default function ArticleToc({
         <summary className="flex min-h-11 cursor-pointer list-none items-center font-medium text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           On this page
         </summary>
-        <nav aria-label="On this page" className="mt-3">
+        <nav ref={navRef} aria-label="On this page" className="mt-3">
           {list}
         </nav>
       </details>

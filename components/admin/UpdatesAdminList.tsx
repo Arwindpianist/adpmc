@@ -24,6 +24,7 @@ export default function UpdatesAdminList({ posts: serverPosts }: { posts: Update
   const [status, setStatus] = useState<(typeof statuses)[number]>("all")
   const [overrides, setOverrides] = useState<Record<string, UpdatePost["status"]>>({})
   const [togglingIds, setTogglingIds] = useState<string[]>([])
+  const togglingRef = useRef(new Set<string>())
   const [confirmId, setConfirmId] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
 
@@ -81,6 +82,8 @@ export default function UpdatesAdminList({ posts: serverPosts }: { posts: Update
   }, [confirmId])
 
   async function toggle(post: UpdatePost) {
+    if (togglingRef.current.has(post.id)) return
+    togglingRef.current.add(post.id)
     const next = post.status === "active" ? "inactive" : "active"
     setOverrides((current) => ({ ...current, [post.id]: next }))
     setTogglingIds((current) => [...current, post.id])
@@ -93,6 +96,7 @@ export default function UpdatesAdminList({ posts: serverPosts }: { posts: Update
       setOverrides(({ [post.id]: _reverted, ...rest }) => rest)
       toast(error instanceof Error && error.message ? error.message : "Could not change the status. Try again.")
     } finally {
+      togglingRef.current.delete(post.id)
       setTogglingIds((current) => current.filter((id) => id !== post.id))
     }
   }
@@ -217,7 +221,7 @@ export default function UpdatesAdminList({ posts: serverPosts }: { posts: Update
                   )}
                   <StatusSwitch
                     checked={post.status === "active"}
-                    disabled={togglingIds.includes(post.id)}
+                    busy={togglingIds.includes(post.id)}
                     label={`${post.status === "active" ? "Active" : "Inactive"}: ${post.title}`}
                     onChange={() => void toggle(post)}
                   />

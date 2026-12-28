@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils"
 export default function StatusSwitch({
   checked,
   onChange,
-  disabled = false,
+  busy = false,
   label,
 }: {
   checked: boolean
   onChange: (checked: boolean) => void
-  disabled?: boolean
+  busy?: boolean
   label?: string
 }) {
   const id = useId()
@@ -22,7 +22,7 @@ export default function StatusSwitch({
       htmlFor={id}
       className={cn(
         "inline-flex min-h-11 cursor-pointer items-center gap-3 rounded-full px-2 text-sm font-medium text-heading",
-        disabled && "cursor-wait opacity-70"
+        busy && "cursor-wait opacity-70"
       )}
     >
       <span className="relative inline-flex shrink-0">
@@ -32,9 +32,13 @@ export default function StatusSwitch({
           role="switch"
           className="peer sr-only"
           checked={checked}
-          disabled={disabled}
+          aria-busy={busy || undefined}
+          aria-disabled={busy || undefined}
           aria-label={label}
-          onChange={(event) => onChange(event.target.checked)}
+          onChange={(event) => {
+            if (busy) return
+            onChange(event.target.checked)
+          }}
         />
         <span
           aria-hidden
